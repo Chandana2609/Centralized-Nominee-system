@@ -113,18 +113,18 @@ SecureNominee/
 
 # Frontend Routes
 
-| Page | Route | Status |
-|------|-------|--------|
-| Login | `/login` | ✅ |
-| Registration | `/register` | ✅ |
-| OTP Verification | `/otp` | ✅ |
-| Dashboard | `/dashboard` | ✅ |
-| Nominee Management | `/nominees` | ✅ |
-| Add Nominee | Modal inside `/nominees` | ✅ |
-| Partner Access | `/partner-access` | ✅ |
-| Add New Partner | Modal inside `/partner-access` | ✅ |
-| Settings | `/settings` | ✅ |
-| Terms & Privacy | `/terms` | ✅ |
+| Page | Route | 
+|------|-------|
+| Login | `/login` | 
+| Registration | `/register` | 
+| OTP Verification | `/otp` | 
+| Dashboard | `/dashboard` | 
+| Nominee Management | `/nominees` | 
+| Add Nominee | Modal inside `/nominees` | 
+| Partner Access | `/partner-access` | 
+| Add New Partner | Modal inside `/partner-access` | 
+| Settings | `/settings` | 
+| Terms & Privacy | `/terms` | 
 
 ---
 
