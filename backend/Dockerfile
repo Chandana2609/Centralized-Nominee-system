@@ -1,5 +1,5 @@
 # ---------- Build Stage ----------
-FROM golang:1.23 AS builder
+FROM golang:1.25 AS builder
 
 WORKDIR /app
 
@@ -25,6 +25,7 @@ RUN apk --no-cache add ca-certificates
 
 # Copy binary
 COPY --from=builder /app/server .
+RUN chmod +x server
 
 EXPOSE 8080
 
