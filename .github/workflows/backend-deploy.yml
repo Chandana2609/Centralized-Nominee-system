@@ -2,10 +2,12 @@ name: Deploy Backend to EC2
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
     paths:
       - "backend/**"
       - ".github/workflows/backend-deploy.yml"
+
   workflow_dispatch:
 
 jobs:
@@ -15,6 +17,7 @@ jobs:
     env:
       BACKEND_IMAGE: securenominee-backend:latest
       BACKEND_CONTAINER_NAME: securenominee-backend
+      PROJECT_DIR: SecureNominee
 
     steps:
       - name: Checkout Repository
@@ -33,7 +36,7 @@ jobs:
           username: ${{ vars.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
           source: "backend.tar.gz"
-          target: "/home/${{ vars.EC2_USERNAME }}/SecureNominee"
+          target: "/home/${{ vars.EC2_USERNAME }}/${{ env.PROJECT_DIR }}"
 
       - name: Deploy Backend
         uses: appleboy/ssh-action@v1.2.0
@@ -54,10 +57,8 @@ jobs:
           script: |
             set -e
 
-            PROJECT_DIR="SecureNominee"
-            
-            mkdir -p "$PROJECT_DIR"
-            cd "$PROJECT_DIR"
+            mkdir -p SecureNominee
+            cd SecureNominee
 
             cat > .env.backend << EOF
             DB_HOST=${DB_HOST}
@@ -69,15 +70,16 @@ jobs:
 
             gunzip -c backend.tar.gz | sudo docker load
 
-            sudo docker stop "$BACKEND_CONTAINER_NAME"  || true
-            sudo docker rm "$BACKEND_CONTAINER_NAME" || true
+            sudo docker stop securenominee-backend || true
+            sudo docker rm securenominee-backend || true
 
             sudo docker run -d \
-              --name "$BACKEND_CONTAINER_NAME" \
+              --name securenominee-backend \
               --env-file .env.backend \
               -p 8105:8080 \
               --restart unless-stopped \
-              "$BACKEND_IMAGE"
+              securenominee-backend:latest
 
-            rm -f backend.tar.gz || true
+            rm -f backend.tar.gz
+
             sudo docker image prune -f
