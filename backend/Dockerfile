@@ -25,6 +25,10 @@ RUN apk --no-cache add ca-certificates
 
 # Copy binary
 COPY --from=builder /app/server .
+
+# Copy SQL migration files
+COPY --from=builder /app/migrations ./migrations
+
 RUN chmod +x server
 
 EXPOSE 8080
