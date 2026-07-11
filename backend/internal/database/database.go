@@ -17,7 +17,7 @@ func Connect(cfg *config.Config) (*pgxpool.Pool, error) {
 	}
 
 	connectionString := fmt.Sprintf(
-		"host=%s port=%s dbname=%s user=%s password=%s sslmode=disable",
+		"host=%s port=%s dbname=%s user=%s password=%s sslmode=require",
 		cfg.DBHost,
 		cfg.DBPort,
 		cfg.DBName,
