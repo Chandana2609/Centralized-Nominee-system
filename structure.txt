@@ -1,0 +1,92 @@
+﻿SecureNominee/
+├── .github/
+│   └── workflows/
+│       ├── backend-deploy.yml
+│       └── backend-tests.yml
+├── backend/
+│   ├── cmd/
+│   │   └── server/
+│   │       └── main.go
+│   ├── internal/
+│   │   ├── config/
+│   │   │   └── config.go
+│   │   ├── database/
+│   │   │   ├── database.go
+│   │   │   └── migrate.go
+│   │   ├── handler/
+│   │   │   └── auth_handler.go
+│   │   ├── middleware/
+│   │   │   └── auth_middleware.go
+│   │   ├── model/
+│   │   │   ├── nominee.go
+│   │   │   └── user.go
+│   │   ├── repository/
+│   │   │   ├── nominee_repository.go
+│   │   │   └── user_repository.go
+│   │   ├── routes/
+│   │   │   └── router.go
+│   │   ├── service/
+│   │   │   ├── auth_service.go
+│   │   │   └── nominee_service.go
+│   │   ├── store/
+│   │   └── utils/
+│   │       ├── hash.go
+│   │       └── jwt.go
+│   ├── migrations/
+│   │   └── 001_initial_schema.sql
+│   ├── tests/
+│   ├── .dockerignore
+│   ├── .env
+│   ├── Dockerfile
+│   └── go.mod
+├── docs/
+│   └── architecture.md
+├── frontend/
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── (dashboard)/
+│   │   │   │   ├── dashboard/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── nominees/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── partner-access/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── settings/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── {dashboard,nominees,partner-access,settings}/
+│   │   │   │   └── layout.tsx
+│   │   │   ├── login/
+│   │   │   │   └── page.tsx
+│   │   │   ├── otp/
+│   │   │   │   └── page.tsx
+│   │   │   ├── register/
+│   │   │   │   └── page.tsx
+│   │   │   ├── terms/
+│   │   │   │   └── page.tsx
+│   │   │   ├── globals.css
+│   │   │   ├── layout.tsx
+│   │   │   └── page.tsx
+│   │   ├── components/
+│   │   │   ├── dashboard/
+│   │   │   │   ├── BarChart.tsx
+│   │   │   │   └── StatCard.tsx
+│   │   │   ├── layout/
+│   │   │   │   ├── Navbar.tsx
+│   │   │   │   └── Sidebar.tsx
+│   │   │   ├── nominees/
+│   │   │   │   └── AddNomineeModal.tsx
+│   │   │   └── partners/
+│   │   │       └── AddPartnerModal.tsx
+│   │   ├── lib/
+│   │   │   └── mock-data.ts
+│   │   └── types/
+│   │       └── index.ts
+│   ├── next-env.d.ts
+│   ├── next.config.ts
+│   ├── package.json
+│   ├── postcss.config.mjs
+│   ├── tailwind.config.ts
+│   └── tsconfig.json
+├── .gitignore
+├── README.md
+└── structure.txt

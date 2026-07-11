@@ -15,6 +15,9 @@ type Config struct {
 	DBName     string
 	DBUser     string
 	DBPassword string
+
+	JWTSecret string
+	JWTExpiry string
 }
 
 // Load reads configuration from a .env file when present and falls back to
@@ -29,6 +32,9 @@ func Load() (*Config, error) {
 		DBName:     strings.TrimSpace(os.Getenv("DB_NAME")),
 		DBUser:     strings.TrimSpace(os.Getenv("DB_USER")),
 		DBPassword: strings.TrimSpace(os.Getenv("DB_PASSWORD")),
+
+		JWTSecret: strings.TrimSpace(os.Getenv("JWT_SECRET")),
+		JWTExpiry: strings.TrimSpace(os.Getenv("JWT_EXPIRY")),
 	}
 
 	if err := validateRequired("DB_HOST", cfg.DBHost); err != nil {
@@ -46,7 +52,12 @@ func Load() (*Config, error) {
 	if err := validateRequired("DB_PASSWORD", cfg.DBPassword); err != nil {
 		return nil, err
 	}
-
+	if err := validateRequired("JWT_SECRET", cfg.JWTSecret); err != nil {
+		return nil, err
+	}
+	if err := validateRequired("JWT_EXPIRY", cfg.JWTExpiry); err != nil {
+		return nil, err
+	}
 	return cfg, nil
 }
 

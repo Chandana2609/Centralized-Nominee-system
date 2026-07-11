@@ -30,7 +30,7 @@ func main() {
 
 	// Create the Gin engine and register all HTTP routes.
 	router := gin.Default()
-	routes.Register(router, db)
+	routes.Register(router, db, cfg)
 
 	server := &http.Server{
 		Addr:    ":8080",
