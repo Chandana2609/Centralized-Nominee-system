@@ -24,6 +24,10 @@ func main() {
 	}
 	defer db.Close()
 
+	if err := database.RunMigrations(db); err != nil {
+		log.Fatalf("migration failed: %v", err)
+	}
+
 	// Create the Gin engine and register all HTTP routes.
 	router := gin.Default()
 	routes.Register(router, db)
