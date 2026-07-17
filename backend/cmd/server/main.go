@@ -3,7 +3,9 @@ package main
 import (
 	"log"
 	"net/http"
+	"time"
 
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 	"github.com/jadalachandana/SecureNominee/backend/internal/config"
 	"github.com/jadalachandana/SecureNominee/backend/internal/database"
@@ -30,6 +32,28 @@ func main() {
 
 	// Create the Gin engine and register all HTTP routes.
 	router := gin.Default()
+	router.Use(cors.New(cors.Config{
+	AllowOrigins: []string{
+		"https://main.d1n8pnljtfqe0a.amplifyapp.com",
+	},
+	AllowMethods: []string{
+		"GET",
+		"POST",
+		"PUT",
+		"DELETE",
+		"OPTIONS",
+	},
+	AllowHeaders: []string{
+		"Origin",
+		"Content-Type",
+		"Authorization",
+	},
+	ExposeHeaders: []string{
+		"Content-Length",
+	},
+	AllowCredentials: true,
+	MaxAge: 12 * time.Hour,
+}))
 	routes.Register(router, db, cfg)
 
 	server := &http.Server{
