@@ -8,18 +8,26 @@ import (
 
 	"github.com/jadalachandana/SecureNominee/backend/internal/config"
 	"github.com/jadalachandana/SecureNominee/backend/internal/handler"
+	"github.com/jadalachandana/SecureNominee/backend/internal/middleware"
 	"github.com/jadalachandana/SecureNominee/backend/internal/repository"
 	"github.com/jadalachandana/SecureNominee/backend/internal/service"
 )
 
 func Register(router *gin.Engine, db *pgxpool.Pool, cfg *config.Config) {
 
+	// Repositories
 	userRepo := repository.NewUserRepository(db)
+	nomineeRepo := repository.NewNomineeRepository(db)
 
+	// Services
 	authService := service.NewAuthService(userRepo, cfg)
+	nomineeService := service.NewNomineeService(nomineeRepo)
 
+	// Handlers
 	authHandler := handler.NewAuthHandler(authService)
+	nomineeHandler := handler.NewNomineeHandler(nomineeService)
 
+	// Health Check
 	router.GET("/health", func(ctx *gin.Context) {
 		ctx.JSON(http.StatusOK, gin.H{
 			"status":  "ok",
@@ -27,7 +35,17 @@ func Register(router *gin.Engine, db *pgxpool.Pool, cfg *config.Config) {
 		})
 	})
 
+	// Public Routes
 	router.POST("/register", authHandler.Register)
-
 	router.POST("/login", authHandler.Login)
+
+	// Protected Routes
+	protected := router.Group("/")
+	protected.Use(middleware.AuthMiddleware(cfg))
+	{
+		protected.POST("/nominees", nomineeHandler.CreateNominee)
+		protected.GET("/nominees", nomineeHandler.GetNominees)
+		protected.PUT("/nominees/:id", nomineeHandler.UpdateNominee)
+		protected.DELETE("/nominees/:id", nomineeHandler.DeleteNominee)
+	}
 }
