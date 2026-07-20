@@ -13,16 +13,43 @@ export default function LoginPage() {
   const [showFeedback, setShowFeedback] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    setShowFeedback(true);
-    setLoading(true);
-    setTimeout(() => {
-      setShowFeedback(false);
+  const handleLogin = async (e: React.FormEvent) => {
+  e.preventDefault();
+
+  setLoading(true);
+
+  try {
+    const response = await fetch("http://13.206.185.109:8105/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email,
+        password,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.error || "Login failed");
       setLoading(false);
-      router.push("/otp");
-    }, 1500);
-  };
+      return;
+    }
+
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("email", email);
+
+    setLoading(false);
+
+    router.replace("/dashboard");alert(data.error || "Login failed");
+  } catch (error) {
+    console.error(error);
+    alert("Unable to connect to backend.");
+    setLoading(false);
+  }
+ };
 
   return (
     <div

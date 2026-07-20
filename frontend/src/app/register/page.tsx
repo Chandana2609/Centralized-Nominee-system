@@ -18,6 +18,7 @@ export default function RegisterPage() {
     lastName: "",
     workEmail: "",
     password: "",
+    phone: "",
     agreed: false,
   });
   const [loading, setLoading] = useState(false);
@@ -27,14 +28,43 @@ export default function RegisterPage() {
 
   const strength = getPasswordStrength(form.password);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
+  const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+
+  setLoading(true);
+
+  try {
+    const response = await fetch("http://13.206.185.109:8105/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        full_name: form.firstName + " " + form.lastName,
+        email: form.workEmail,
+        password: form.password,
+        phone: form.phone,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.error || "Registration failed");
       setLoading(false);
-      router.push("/otp");
-    }, 1500);
-  };
+      return;
+    }
+
+    alert("Registration successful!");
+
+    router.replace("/login");
+  } catch (err) {
+    console.error(err);
+    alert("Unable to connect to backend.");
+  }
+
+  setLoading(false);
+};
 
   const inputCls =
     "w-full px-4 py-3 bg-[#1e2235] border border-[#2e3352] rounded-lg text-white placeholder:text-[#6b7280] text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all";
@@ -183,7 +213,23 @@ export default function RegisterPage() {
                 />
               </div>
             </div>
+           <div>
+  <label
+    className="block text-sm text-[#8B949E] mb-1.5"
+    style={{ fontFamily: "Inter" }}
+  >
+    Phone Number
+  </label>
 
+  <input
+    type="text"
+    placeholder="9876543210"
+    value={form.phone}
+    onChange={(e) => set("phone", e.target.value)}
+    className={inputCls}
+    style={{ fontFamily: "Inter" }}
+  />
+</div>
             {/* Password */}
             <div>
               <label className="block text-sm text-[#8B949E] mb-1.5" style={{ fontFamily: "Inter" }}>

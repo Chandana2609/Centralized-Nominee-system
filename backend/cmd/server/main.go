@@ -34,8 +34,9 @@ func main() {
 	router := gin.Default()
 	router.Use(cors.New(cors.Config{
 	AllowOrigins: []string{
-		"https://main.d1n8pnljtfqe0a.amplifyapp.com",
-	},
+    "http://localhost:3000",
+    "https://main.d1n8pnljtfqe0a.amplifyapp.com",
+},
 	AllowMethods: []string{
 		"GET",
 		"POST",
