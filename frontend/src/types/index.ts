@@ -4,13 +4,14 @@ export type NomineeStatus = "Verified" | "Pending" | "Rejected";
 
 export interface Nominee {
   id: string;
-  fullName: string;
-  dateOfBirth: string;
-  email: string;
+  nomineeName: string;
+  relationship: string;
+  dob: string;
   phone: string;
+  email: string;
+  address: string;
   nomineeType: NomineeType;
   shareAllocation: number;
-  status: NomineeStatus;
   createdAt: string;
 }
 
@@ -59,14 +60,15 @@ export interface User {
 
 // ─── AddNomineeForm ──────────────────────────────────────────────────────────
 export interface AddNomineeFormData {
-  fullName: string;
-  dateOfBirth: string;
-  email: string;
+  nomineeName: string;
+  relationship: string;
+  dob: string;
   phone: string;
+  email: string;
+  address: string;
   nomineeType: NomineeType;
   shareAllocation: number;
 }
-
 // ─── AddPartnerForm ──────────────────────────────────────────────────────────
 export interface AddPartnerFormData {
   category: PartnerCategory;

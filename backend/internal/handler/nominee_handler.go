@@ -42,12 +42,14 @@ func (h *NomineeHandler) CreateNominee(c *gin.Context) {
 	}
 
 	nominee := &model.Nominee{
-		NomineeName: req.NomineeName,
-		Relationship: req.Relationship,
-		DOB:          dob,
-		Phone:        req.Phone,
-		Email:        req.Email,
-		Address:      req.Address,
+		NomineeName:     req.NomineeName,
+		Relationship:    req.Relationship,
+		DOB:             dob,
+		Phone:           req.Phone,
+		Email:           req.Email,
+		Address:         req.Address,
+		NomineeType:     req.NomineeType,
+		ShareAllocation: req.ShareAllocation,
 	}
 
 	if err := h.nomineeService.CreateNominee(c.Request.Context(), userID, nominee); err != nil {
@@ -73,6 +75,10 @@ func (h *NomineeHandler) GetNominees(c *gin.Context) {
 		})
 		return
 	}
+
+	if nominees == nil {
+    nominees = []model.Nominee{}
+}
 
 	c.JSON(http.StatusOK, gin.H{
 		"nominees": nominees,
@@ -109,13 +115,15 @@ func (h *NomineeHandler) UpdateNominee(c *gin.Context) {
 	}
 
 	nominee := &model.Nominee{
-		ID:           id,
-		NomineeName:  req.NomineeName,
-		Relationship: req.Relationship,
-		DOB:          dob,
-		Phone:        req.Phone,
-		Email:        req.Email,
-		Address:      req.Address,
+		ID:              id,
+		NomineeName:     req.NomineeName,
+		Relationship:    req.Relationship,
+		DOB:             dob,
+		Phone:           req.Phone,
+		Email:           req.Email,
+		Address:         req.Address,
+		NomineeType:     req.NomineeType,
+		ShareAllocation: req.ShareAllocation,
 	}
 
 	if err := h.nomineeService.UpdateNominee(c.Request.Context(), userID, nominee); err != nil {

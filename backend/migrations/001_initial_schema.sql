@@ -19,6 +19,8 @@ CREATE TABLE IF NOT EXISTS nominees (
     phone TEXT UNIQUE,
     email TEXT,
     address TEXT,
+    nominee_type TEXT NOT NULL DEFAULT '',
+    share_allocation INTEGER NOT NULL DEFAULT 0,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

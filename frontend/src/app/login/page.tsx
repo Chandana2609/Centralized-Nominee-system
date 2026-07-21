@@ -43,7 +43,7 @@ export default function LoginPage() {
 
     setLoading(false);
 
-    router.replace("/dashboard");alert(data.error || "Login failed");
+    router.replace("/dashboard");
   } catch (error) {
     console.error(error);
     alert("Unable to connect to backend.");

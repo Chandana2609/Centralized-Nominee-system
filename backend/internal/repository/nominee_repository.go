@@ -28,9 +28,11 @@ func (r *NomineeRepository) CreateNominee(ctx context.Context, nominee *model.No
 		dob,
 		phone,
 		email,
-		address
+		address,
+		nominee_type,
+		share_allocation
 	)
-	VALUES ($1, $2, $3, $4, $5, $6, $7)
+	VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
 	RETURNING id, created_at, updated_at;
 	`
 
@@ -44,6 +46,8 @@ func (r *NomineeRepository) CreateNominee(ctx context.Context, nominee *model.No
 		nominee.Phone,
 		nominee.Email,
 		nominee.Address,
+		nominee.NomineeType,
+		nominee.ShareAllocation,
 	).Scan(
 		&nominee.ID,
 		&nominee.CreatedAt,
@@ -63,6 +67,8 @@ func (r *NomineeRepository) GetNomineeByID(ctx context.Context, nomineeID string
 		phone,
 		email,
 		address,
+		nominee_type,
+		share_allocation,
 		created_at,
 		updated_at
 	FROM nominees
@@ -80,6 +86,8 @@ func (r *NomineeRepository) GetNomineeByID(ctx context.Context, nomineeID string
 		&nominee.Phone,
 		&nominee.Email,
 		&nominee.Address,
+		&nominee.NomineeType,
+		&nominee.ShareAllocation,
 		&nominee.CreatedAt,
 		&nominee.UpdatedAt,
 	)
@@ -103,6 +111,8 @@ func (r *NomineeRepository) GetNomineesByUserID(ctx context.Context, userID stri
 		phone,
 		email,
 		address,
+		nominee_type,
+		share_allocation,
 		created_at,
 		updated_at
 	FROM nominees
@@ -130,6 +140,8 @@ func (r *NomineeRepository) GetNomineesByUserID(ctx context.Context, userID stri
 			&nominee.Phone,
 			&nominee.Email,
 			&nominee.Address,
+			&nominee.NomineeType,
+			&nominee.ShareAllocation,
 			&nominee.CreatedAt,
 			&nominee.UpdatedAt,
 		)
@@ -158,9 +170,11 @@ func (r *NomineeRepository) UpdateNominee(ctx context.Context, nominee *model.No
 		dob = $3,
 		phone = $4,
 		email = $5,
-		address = $6
-	WHERE id = $7
-	  AND user_id = $8
+		address = $6,
+		nominee_type = $7,
+		share_allocation = $8
+	WHERE id = $9
+	  AND user_id = $10
 	RETURNING updated_at;
 	`
 
@@ -173,6 +187,8 @@ func (r *NomineeRepository) UpdateNominee(ctx context.Context, nominee *model.No
 		nominee.Phone,
 		nominee.Email,
 		nominee.Address,
+		nominee.NomineeType,
+		nominee.ShareAllocation,
 		nominee.ID,
 		nominee.UserID,
 	).Scan(

@@ -16,16 +16,18 @@ func RunMigrations(db *pgxpool.Pool) error {
 		return fmt.Errorf("database pool is nil")
 	}
 
-	sql, err := loadMigrationSQL("001_initial_schema.sql")
-	if err != nil {
-		return err
-	}
+	for _, fileName := range []string{"001_initial_schema.sql", "002_nominee_nomination_fields.sql"} {
+		sql, err := loadMigrationSQL(fileName)
+		if err != nil {
+			return err
+		}
 
-	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-	defer cancel()
-
-	if _, err := db.Exec(ctx, sql); err != nil {
-		return fmt.Errorf("executing initial schema migration: %w", err)
+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		if _, err := db.Exec(ctx, sql); err != nil {
+			cancel()
+			return fmt.Errorf("executing migration %s: %w", fileName, err)
+		}
+		cancel()
 	}
 
 	return nil
