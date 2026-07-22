@@ -1,9 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { mockUser } from "@/lib/mock-data";
 
 type Theme = "LIGHT" | "DARK" | "SYSTEM";
+const user = {
+  name: "Admin User",
+  email: "admin@example.com",
+  avatarUrl: "",
+};
 
 export default function SettingsPage() {
   const [theme, setTheme] = useState<Theme>("DARK");
@@ -29,9 +33,9 @@ export default function SettingsPage() {
         <div className="flex items-center gap-5">
           <div className="relative">
             <div className="w-20 h-20 rounded-full bg-primary/20 border border-primary/30 overflow-hidden flex items-center justify-center">
-              {mockUser.avatarUrl ? (
+              {user.avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={mockUser.avatarUrl} alt={mockUser.name} className="w-full h-full object-cover" />
+                <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
               ) : (
                 <span className="material-symbols-outlined text-[40px] text-primary">person</span>
               )}
@@ -43,13 +47,13 @@ export default function SettingsPage() {
           <div className="flex-1">
             <div className="flex items-center gap-3">
               <h2 className="text-lg font-bold text-white" style={{ fontFamily: "Hanken Grotesk" }}>
-                {mockUser.name}
+                {user.name}
               </h2>
               <span className="text-[11px] font-mono border border-primary/40 text-primary px-2 py-0.5 rounded-full uppercase tracking-wider">
                 Enterprise Tier
               </span>
             </div>
-            <p className="text-sm text-[#8B949E] mt-0.5" style={{ fontFamily: "Inter" }}>{mockUser.email}</p>
+            <p className="text-sm text-[#8B949E] mt-0.5" style={{ fontFamily: "Inter" }}>{user.email}</p>
             <div className="flex items-center gap-4 mt-2">
               <span className="flex items-center gap-1.5 text-xs text-emerald-400">
                 <span className="material-symbols-outlined text-[14px]">verified</span>
