@@ -79,42 +79,36 @@ export default function PartnerAccessPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {[
-          {
-            icon: "hub",
-            label: "ACTIVE LINKS",
-            value: partners.filter((p) => activeToggles[p.id]).length,
-          },
-          {
-            icon: "key",
-            label: "API REQUESTS",
-            value: "4.2k",
-            change: "+12%",
-          },
-          {
-            icon: "verified_user",
-            label: "SECURE HANDSHAKES",
-            value: "100%",
-          },
-          {
-            icon: "warning",
-            label: "REVOKED ACCESS",
-            value: "3",
-            alert: true,
-          },
-        ].map(({ icon, label, value, change, alert }) => (
+  {
+    icon: "hub",
+    label: "ACTIVE LINKS",
+    value: partners.filter((p) => activeToggles[p.id]).length,
+  },
+  {
+    icon: "groups",
+    label: "TOTAL PARTNERS",
+    value: partners.length,
+  },
+  {
+    icon: "toggle_on",
+    label: "ACTIVE PARTNERS",
+    value: partners.filter((p) => activeToggles[p.id]).length,
+  },
+  {
+    icon: "toggle_off",
+    label: "INACTIVE PARTNERS",
+    value: partners.filter((p) => !activeToggles[p.id]).length,
+  },
+].map(({ icon, label, value }) => (
           <div
             key={label}
             className="rounded-xl border border-[#21262d] bg-[#161B22] p-4"
           >
             <div
-              className={`mb-3 flex h-9 w-9 items-center justify-center rounded-lg ${
-                alert ? "bg-red-500/20" : "bg-primary/20"
-              }`}
+              className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/20"
             >
               <span
-                className={`material-symbols-outlined text-[20px] ${
-                  alert ? "text-red-400" : "text-primary"
-                }`}
+                className="material-symbols-outlined text-[20px] text-primary"
                 style={{ fontVariationSettings: "'FILL' 1" }}
               >
                 {icon}
@@ -133,11 +127,7 @@ export default function PartnerAccessPage() {
                 {value}
               </span>
 
-              {change && (
-                <span className="text-xs font-mono text-emerald-400">
-                  {change}
-                </span>
-              )}
+             
             </div>
           </div>
         ))}
@@ -210,7 +200,7 @@ export default function PartnerAccessPage() {
 
                 <span className="flex items-center gap-1.5 text-emerald-400">
                   <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  Operational
+                  {partner.status}
                 </span>
               </div>
 
