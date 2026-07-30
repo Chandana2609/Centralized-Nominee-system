@@ -11,7 +11,7 @@ export default function Hero() {
         <div className="absolute top-24 left-1/2 -translate-x-1/2 w-[650px] h-[650px] rounded-full bg-primary/10 blur-3xl" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-8 py-24 lg:py-32">
+      <div className="relative max-w-7xl mx-auto px-8 pt-14 pb-24 lg:pt-20 lg:pb-28">
 
         <div className="grid lg:grid-cols-2 gap-16 items-center">
 

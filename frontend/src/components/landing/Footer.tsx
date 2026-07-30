@@ -117,7 +117,7 @@ export default function Footer() {
                   language
                 </span>
 
-            
+               
               </div>
 
               <div className="flex items-center gap-3">
