@@ -59,7 +59,7 @@ func main() {
 	log.Println("Routes registered")
 
 	server := &http.Server{
-		Addr:    ":8105",
+		Addr:    ":8080",
 		Handler: router,
 	}
 	log.Println("Starting server on :8105")
