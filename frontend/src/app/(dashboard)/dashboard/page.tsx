@@ -120,8 +120,16 @@ useEffect(() => {
           <BarChart
   data={[
     {
+      week: "Verified",
+      value: stats.verifiedIdentities,
+    },
+    {
       week: "Nominees",
       value: stats.totalNominees,
+    },
+    {
+      week: "Partners",
+      value: stats.partnerIntegrations,
     },
   ]}
 />

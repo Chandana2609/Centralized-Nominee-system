@@ -6,6 +6,8 @@ export default function BarChart({ data }: BarChartProps) {
   const max = Math.max(...data.map((d) => d.value));
 
   return (
+    <>
+    <p className="text-white">{JSON.stringify(data)}</p>
     <div className="flex items-end gap-4 h-48 pt-4">
       {data.map((d) => (
         <div key={d.week} className="flex flex-col items-center gap-2 flex-1">
@@ -17,5 +19,6 @@ export default function BarChart({ data }: BarChartProps) {
         </div>
       ))}
     </div>
+    </>
   );
 }
