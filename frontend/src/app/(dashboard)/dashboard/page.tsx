@@ -117,22 +117,6 @@ useEffect(() => {
               <option>This Year</option>
             </select>
           </div>
-          <BarChart
-  data={[
-    {
-      week: "Verified",
-      value: stats.verifiedIdentities,
-    },
-    {
-      week: "Nominees",
-      value: stats.totalNominees,
-    },
-    {
-      week: "Partners",
-      value: stats.partnerIntegrations,
-    },
-  ]}
-/>
         </div>
 
         {/* Donut placeholder */}
