@@ -1,0 +1,242 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Add/Edit Nominee | SecureNominee</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#3525cd",
+                        "surface-container-high": "#e2e8f8",
+                        "on-tertiary-fixed": "#001e2f",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "surface-container-low": "#f0f3ff",
+                        "primary-fixed": "#e2dfff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#dad7ff",
+                        "outline": "#777587",
+                        "surface-dim": "#d3daea",
+                        "on-secondary-fixed": "#25005a",
+                        "on-primary-fixed": "#0f0069",
+                        "outline-variant": "#c7c4d8",
+                        "inverse-surface": "#2a313d",
+                        "primary-container": "#4f46e5",
+                        "on-surface": "#151c27",
+                        "tertiary": "#004d70",
+                        "tertiary-fixed": "#c9e6ff",
+                        "surface-container": "#e7eefe",
+                        "on-tertiary-container": "#b8e0ff",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-container-highest": "#dce2f3",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#712ae2",
+                        "on-surface-variant": "#464555",
+                        "surface-variant": "#dce2f3",
+                        "on-background": "#151c27",
+                        "on-secondary-container": "#fffbff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#8a4cfc",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#006693",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface": "#f9f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "3xl": "64px",
+                        "xs": "4px",
+                        "container-max": "1440px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-md": ["JetBrains Mono"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input:focus + label, input:not(:placeholder-shown) + label {
+            transform: translateY(-20px) scale(0.85);
+            color: #3525cd;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface border-b border-outline-variant flex justify-between items-center h-16 px-md w-full">
+<div class="flex items-center gap-md">
+<button class="text-primary hover:bg-surface-container transition-colors p-2 rounded-full active:opacity-80">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Nominees</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A high-quality, professional headshot of a modern corporate executive in a bright, minimalist studio setting. The lighting is soft and even, highlighting a clean-cut appearance with a friendly yet authoritative expression. The background is a soft, out-of-focus white and light indigo gradient that perfectly matches the SecureNominee brand colors. The overall aesthetic is clean, trustworthy, and high-end enterprise SaaS." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5Nbt5dd98drwGwdzW3FPDoKo0Uz7NXcI0R2mLFBchdgeoMWtcEEFEXmee8nD3UlNnaS39-ZzCV3EUUIKQrAtvxMSbNBsKdPxUkSUsSoV3_pMDPd_Xx0fE99yhN6TjKX4glDnV34pUk06mXzwDSCiZD0eHFj2B3CwNMfKE40fq4M3A4bglPpN96jdQYSerGOja8qbzthe5BqETLtPM9N8SQGZvkYF9j4apu9NccWdtLm9Wrljp58eK5Fo007gOGjX-esH_hk8GE24">
+</div>
+</header>
+<main class="pt-20 px-md max-w-md mx-auto">
+<!-- Form Header -->
+<section class="mb-lg">
+<p class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-xs">Action Required</p>
+<h2 class="font-title-md text-title-md text-on-surface">Add New Nominee</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-sm">Assign a trusted individual to manage your digital assets and security protocols in case of inactivity.</p>
+</section>
+<!-- Form Container -->
+<form class="space-y-lg">
+<!-- Personal Info Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+<h3 class="font-label-md text-label-md text-outline mb-md uppercase">Basic Information</h3>
+<div class="space-y-md">
+<!-- Full Name -->
+<div class="relative">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Full Legal Name</label>
+<input class="w-full h-12 px-md bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-body-md" placeholder="John Doe" type="text">
+</div>
+<!-- Email Address -->
+<div class="relative">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Email Address</label>
+<input class="w-full h-12 px-md bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-body-md" placeholder="john.doe@example.com" type="email">
+</div>
+<!-- Relationship -->
+<div class="relative">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Relationship</label>
+<select class="w-full h-12 px-md bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-body-md appearance-none">
+<option>Family Member</option>
+<option>Legal Professional</option>
+<option>Spouse / Partner</option>
+<option>Trusted Friend</option>
+<option>Other</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-[42px] pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Permissions Bento Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+<h3 class="font-label-md text-label-md text-outline mb-md uppercase">Access Permissions</h3>
+<div class="grid grid-cols-1 gap-sm">
+<!-- Permission Item 1 -->
+<label class="flex items-center justify-between p-md bg-surface border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Financial Accounts</p>
+<p class="font-body-sm text-on-surface-variant">View balances and beneficiaries</p>
+</div>
+</div>
+<input checked="" class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox">
+</label>
+<!-- Permission Item 2 -->
+<label class="flex items-center justify-between p-md bg-surface border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Legal Documents</p>
+<p class="font-body-sm text-on-surface-variant">Full access to encrypted vault</p>
+</div>
+</div>
+<input class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox">
+</label>
+<!-- Permission Item 3 -->
+<label class="flex items-center justify-between p-md bg-surface border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">vpn_key</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Credentials Manager</p>
+<p class="font-body-sm text-on-surface-variant">View and reset platform passwords</p>
+</div>
+</div>
+<input class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox">
+</label>
+</div>
+</div>
+<!-- Inactivity Trigger Card -->
+<div class="bg-primary-container/10 border border-primary/20 rounded-xl p-md">
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary mt-xs">info</span>
+<div>
+<h4 class="font-body-md font-bold text-primary">Inactivity Protocol</h4>
+<p class="font-body-sm text-on-primary-fixed-variant opacity-80 mt-xs">Access is granted only after 180 days of account inactivity and a mandatory 7-day cooldown verification period.</p>
+</div>
+</div>
+</div>
+</form>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 left-0 w-full p-md bg-surface border-t border-outline-variant z-40">
+<button class="w-full h-14 bg-primary-container text-on-primary font-title-md rounded-xl flex items-center justify-center gap-sm active:scale-95 transition-transform shadow-lg">
+<span class="material-symbols-outlined">save</span>
+            Save Nominee
+        </button>
+<p class="text-center font-label-md text-label-md text-outline mt-sm">Step 1 of 2: Profile Verification</p>
+</div>
+<!-- Hidden BottomNavBar (Suppressed for focused task per rules) -->
+<script>
+        // Simple micro-interaction for form inputs
+        document.querySelectorAll('input, select').forEach(element => {
+            element.addEventListener('focus', () => {
+                element.parentElement.classList.add('scale-[1.01]');
+            });
+            element.addEventListener('blur', () => {
+                element.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>

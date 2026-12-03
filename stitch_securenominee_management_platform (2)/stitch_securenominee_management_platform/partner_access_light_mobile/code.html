@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>SecureNominee | Partner Access</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#3525cd",
+                    "surface-container-high": "#e2e8f8",
+                    "on-tertiary-fixed": "#001e2f",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "surface-container-low": "#f0f3ff",
+                    "primary-fixed": "#e2dfff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-tertiary-fixed-variant": "#004c6e",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#dad7ff",
+                    "outline": "#777587",
+                    "surface-dim": "#d3daea",
+                    "on-secondary-fixed": "#25005a",
+                    "on-primary-fixed": "#0f0069",
+                    "outline-variant": "#c7c4d8",
+                    "inverse-surface": "#2a313d",
+                    "primary-container": "#4f46e5",
+                    "on-surface": "#151c27",
+                    "tertiary": "#004d70",
+                    "tertiary-fixed": "#c9e6ff",
+                    "surface-container": "#e7eefe",
+                    "on-tertiary-container": "#b8e0ff",
+                    "inverse-primary": "#c3c0ff",
+                    "surface-container-highest": "#dce2f3",
+                    "surface-bright": "#f9f9ff",
+                    "tertiary-fixed-dim": "#89ceff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#712ae2",
+                    "on-surface-variant": "#464555",
+                    "surface-variant": "#dce2f3",
+                    "on-background": "#151c27",
+                    "on-secondary-container": "#fffbff",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#8a4cfc",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "inverse-on-surface": "#ebf1ff",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#006693",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface": "#f9f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "3xl": "64px",
+                    "xs": "4px",
+                    "container-max": "1440px",
+                    "base": "4px",
+                    "2xl": "48px",
+                    "md": "16px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-md": ["JetBrains Mono"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "title-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f9f9ff;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 228, 248, 0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface border-b border-outline-variant flex justify-between items-center h-16 px-md w-full">
+<div class="flex items-center gap-sm">
+<button class="p-2 hover:bg-surface-container transition-colors active:opacity-80">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">SecureNominee</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate executive in a sharp navy blue suit, set against a clean, minimal white architectural background. The lighting is bright and even, reflecting a high-trust enterprise environment. The overall aesthetic is clean, modern, and authoritative, matching a premium fintech software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB59SYus_nWnauQeLXZxXUPvW4NcVFbgWmrDgIsltlEUnSw9ceXFim1DcnI11droxLDUoOYHPE1StFT6Gug0KjznwOeBbZYKyniohH2y8iTz0Ns5xzvkHY3efyhxLVR1cp_-XF-6qBW__bcpn9yS2v_5mfCjl6qW3eY1izSWESeD5rGcsj1FDKy7AnPBBCKI7MCMvhheXK8nY2yAKWwjymQQRPlIgRxCbVEPSzvHaPvPY4KnR5qWyo5Fv-BldnMUg_lxwnSE-kwQDc"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-28 px-md space-y-lg">
+<!-- Header Section -->
+<section class="flex flex-col gap-xs mt-2">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Partner Access</h2>
+<p class="font-body-sm text-on-surface-variant">Manage and monitor authorized organizational permissions.</p>
+</section>
+<!-- Search and Action Bar -->
+<div class="flex gap-sm">
+<div class="relative flex-grow">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-body-md" placeholder="Search partners..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary w-12 h-12 flex items-center justify-center rounded-xl shadow-sm hover:bg-opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<!-- Partners Bento Grid / List -->
+<div class="space-y-md">
+<!-- Card 1: Active Partner -->
+<div class="glass-card p-lg rounded-xl shadow-sm space-y-md">
+<div class="flex justify-between items-start">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Global Trust Bank</h3>
+<p class="font-label-md text-label-md text-outline">ID: GTB-992-X</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-label-md text-label-md uppercase tracking-wider">Active</span>
+</div>
+<div class="flex items-center justify-between pt-sm border-t border-outline-variant/30">
+<div class="flex -space-x-2">
+<img alt="Team" class="w-8 h-8 rounded-full border-2 border-surface" data-alt="Close up portrait of a professional woman with a friendly smile, high-quality corporate photography, natural daylight, soft focus background, indigo accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbjJPcGHMjFCVXFM4MxE_AAnhQ9fTIgktzFCSpSE1pr1Miy8VrEr3NGFfd1_9_Lezxx3J1doXPvKRXdfJcMC4-yOXaucRC81J4FRfY3ccW9skcSUNJkt7Pbbuf9nzcppzBT4AEUPFJu1Y2OWblILk7V01wr1oHnyoBgVM8jx45E3_YKBeSngMtCSwJL7ll8_lxwO7VP9L4xLLauanp8cbqAJUCE8YWg4ek9f4ik1v9cu6nzf5d-wR9x7piSsmFqrSy_9ADBadJaIo"/>
+<img alt="Team" class="w-8 h-8 rounded-full border-2 border-surface" data-alt="Close up portrait of a professional man in a business casual shirt, clean lighting, professional enterprise aesthetic, sharp focus, modern office setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIL0jkwVzAsbsIyz0yI8CvMlwwkE-wvPcQ0ccvCLJP9Pvhe8Gf1BFExLizrvQMK6CKuPjw9yj6keV2ibnUxDV--DtCyvUB8E4KZ_NZ80FCP75RYAjR0jPyfkK2eyt2qAYmPMTTTAp8KS2MXxHmde785KLrNIjCKg2h08a67gZSOJCYKHoiYXHfksJlZGiFpJyTr9U0gj87KIYrHSudn6Pbec27Ea8hkhGrPPdeEOlFclWW5pe7EdZ9jE8XMqs-rICZR9A5RJt-Usw"/>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-surface flex items-center justify-center text-[10px] font-bold text-on-surface-variant">+4</div>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1">
+                        View Logs <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Pending Partner -->
+<div class="glass-card p-lg rounded-xl shadow-sm space-y-md">
+<div class="flex justify-between items-start">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assured_workload</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Lexington Legal</h3>
+<p class="font-label-md text-label-md text-outline">ID: LEX-441-A</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-700 font-label-md text-label-md uppercase tracking-wider">Pending</span>
+</div>
+<div class="p-md bg-surface-container-low rounded-lg border border-dashed border-outline-variant">
+<p class="font-body-sm text-on-surface-variant text-center italic">Waiting for verification documents...</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md active:opacity-90">Approve</button>
+<button class="flex-1 py-2 border border-outline text-on-surface rounded-lg font-label-md text-label-md active:bg-surface-container">Details</button>
+</div>
+</div>
+<!-- Card 3: Active Partner -->
+<div class="glass-card p-lg rounded-xl shadow-sm space-y-md">
+<div class="flex justify-between items-start">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">corporate_fare</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Summit Wealth</h3>
+<p class="font-label-md text-label-md text-outline">ID: SMW-102-K</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-label-md text-label-md uppercase tracking-wider">Active</span>
+</div>
+<div class="flex items-center gap-sm">
+<div class="flex-grow bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary w-3/4 h-full"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">75% Access</span>
+</div>
+</div>
+</div>
+<!-- Analytics Quick View -->
+<div class="grid grid-cols-2 gap-md">
+<div class="bg-primary-container text-on-primary-container p-md rounded-xl space-y-xs">
+<p class="font-label-md text-label-md opacity-80 uppercase">Total Access</p>
+<h4 class="font-headline-lg-mobile text-headline-lg-mobile">24</h4>
+</div>
+<div class="bg-surface-container-highest text-on-surface p-md rounded-xl space-y-xs border border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">New Requests</p>
+<h4 class="font-headline-lg-mobile text-headline-lg-mobile">03</h4>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface border-t border-outline-variant shadow-sm rounded-t-xl flex justify-around items-center h-20 px-sm pb-safe w-full">
+<!-- Dashboard -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</a>
+<!-- Nominees -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md mt-1">Nominees</span>
+</a>
+<!-- Partner (Active) -->
+<a class="flex flex-col items-center justify-center text-primary font-bold bg-primary-container/10 rounded-xl p-2 scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">handshake</span>
+<span class="font-label-md text-label-md mt-1">Partner</span>
+</a>
+<!-- Settings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md mt-1">Settings</span>
+</a>
+</nav>
+<!-- Navigation Overlay / Microinteractions -->
+<script>
+        // Simple ripple-like effect on partner cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                this.classList.add('opacity-90');
+                setTimeout(() => this.classList.remove('opacity-90'), 150);
+            });
+        });
+    </script>
+</body></html>

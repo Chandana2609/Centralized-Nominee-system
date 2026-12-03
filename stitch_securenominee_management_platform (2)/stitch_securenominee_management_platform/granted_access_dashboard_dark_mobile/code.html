@@ -1,0 +1,292 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Granted Access Dashboard - SecureNominee</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#c3c0ff",
+                      "on-primary": "#ffffff",
+                      "on-primary-container": "#dad7ff",
+                      "secondary-fixed-dim": "#d2bbff",
+                      "inverse-surface": "#2a313d",
+                      "secondary-fixed": "#eaddff",
+                      "inverse-on-surface": "#ebf1ff",
+                      "surface-dim": "#d3daea",
+                      "on-error-container": "#93000a",
+                      "secondary": "#712ae2",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#c7c4d8",
+                      "on-surface": "#151c27",
+                      "secondary-container": "#8a4cfc",
+                      "on-surface-variant": "#464555",
+                      "surface": "#f9f9ff",
+                      "primary-container": "#4f46e5",
+                      "on-secondary-fixed-variant": "#5a00c6",
+                      "tertiary-container": "#006693",
+                      "surface-tint": "#4d44e3",
+                      "surface-container-high": "#e2e8f8",
+                      "on-secondary-container": "#fffbff",
+                      "background": "#f9f9ff",
+                      "on-tertiary-fixed": "#001e2f",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#25005a",
+                      "surface-variant": "#dce2f3",
+                      "tertiary": "#004d70",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#c9e6ff",
+                      "surface-container-lowest": "#ffffff",
+                      "outline": "#777587",
+                      "on-tertiary-fixed-variant": "#004c6e",
+                      "on-secondary": "#ffffff",
+                      "surface-container-highest": "#dce2f3",
+                      "surface-container-low": "#f0f3ff",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#b8e0ff",
+                      "primary-fixed": "#e2dfff",
+                      "primary": "#3525cd",
+                      "on-primary-fixed": "#001e2f",
+                      "tertiary-fixed-dim": "#89ceff",
+                      "on-background": "#151c27",
+                      "inverse-primary": "#c3c0ff",
+                      "surface-bright": "#f9f9ff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "surface-container": "#e7eefe"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1440px",
+                      "3xl": "64px",
+                      "xl": "32px",
+                      "sm": "8px",
+                      "xs": "4px",
+                      "gutter": "24px",
+                      "md": "16px",
+                      "2xl": "48px",
+                      "lg": "24px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "body-sm": ["Inter"],
+                      "display-lg": ["Hanken Grotesk"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "title-md": ["Hanken Grotesk"],
+                      "label-md": ["JetBrains Mono"],
+                      "headline-lg-mobile": ["Hanken Grotesk"],
+                      "headline-lg": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #121212; /* Deep Charcoal Fallback */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-inverse-surface min-h-screen pb-24 font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-inverse-surface shadow-sm">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary-fixed-dim transition-all duration-200 active:scale-95">menu</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary-fixed-dim">SecureNominee</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border border-outline-variant transition-all duration-200 active:scale-95">
+<img alt="Partner Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate executive in a dark tailored suit, captured with high-contrast cinematic lighting. The background is a blurred, dark office interior with subtle blue light accents. The image conveys authority, trust, and sophisticated enterprise leadership, matching the deep charcoal and indigo theme of the dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9lJQG_xZ98u1TcFXq8v1uIrr_RpsF6zQF1inrXwijSAGFWVW2HbDR2DOwXmi4WAXV_07t-WVFr9na_GYEIg1f1GIdvI9au6ooJ5qB1w87TLYzyrihABBD5zKF-WfsDB8erpKefaUU78ttNrDgFteOk4lAv4_gXe1m0MfZGsoijLqCGrNmsl2XaZHz2XuYrxHMPPy98T-PCjCpJza8vfUAV-bbBMBqdn0tdiEn-DhhvMBzPDdR61sim83E0h-mYilgmxiOLm7bvow">
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-4 space-y-6">
+<!-- Welcome Section -->
+<section class="mt-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-inverse-on-surface">Granted Access</h2>
+<p class="font-body-sm text-outline-variant mt-1">Review active nominee permissions and security status.</p>
+</section>
+<!-- Stacked Stats Cards (Bento-style vertical stack for mobile) -->
+<section class="grid grid-cols-1 gap-4">
+<div class="bg-surface-container-highest/10 border border-outline/20 p-md rounded-xl flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-secondary-fixed-dim">TOTAL NOMINEES</p>
+<p class="font-headline-lg text-headline-lg text-on-primary-container">12</p>
+</div>
+<div class="bg-secondary-container/20 p-sm rounded-lg">
+<span class="material-symbols-outlined text-secondary-fixed-dim" style="font-variation-settings: 'FILL' 1;">group</span>
+</div>
+</div>
+<div class="bg-surface-container-highest/10 border border-outline/20 p-md rounded-xl flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-primary-fixed-dim">ACTIVE SESSIONS</p>
+<p class="font-headline-lg text-headline-lg text-on-primary-container">04</p>
+</div>
+<div class="bg-primary-container/20 p-sm rounded-lg">
+<span class="material-symbols-outlined text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+</div>
+<div class="bg-surface-container-highest/10 border border-outline/20 p-md rounded-xl flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-error-container">URGENT REQUESTS</p>
+<p class="font-headline-lg text-headline-lg text-error">02</p>
+</div>
+<div class="bg-error-container/10 p-sm rounded-lg">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+</div>
+</div>
+</section>
+<!-- List of Shared Nominees -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-inverse-on-surface">Nominee List</h3>
+<span class="font-label-md text-label-md text-primary-fixed-dim flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">filter_list</span> FILTER
+                </span>
+</div>
+<div class="space-y-3">
+<!-- Nominee Item 1 -->
+<div class="bg-surface-container-highest/5 border border-outline/10 p-md rounded-xl flex items-center justify-between transition-all active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-fixed-dim font-bold">
+                            AL
+                        </div>
+<div>
+<p class="font-title-md text-inverse-on-surface text-base">Alexander Low</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<p class="font-label-md text-label-md text-outline-variant">VERIFIED</p>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-primary-fixed-dim hover:bg-surface-container-highest/20">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<!-- Nominee Item 2 -->
+<div class="bg-surface-container-highest/5 border border-outline/10 p-md rounded-xl flex items-center justify-between transition-all active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-fixed-dim font-bold">
+                            SK
+                        </div>
+<div>
+<p class="font-title-md text-inverse-on-surface text-base">Sarah Kincaid</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<p class="font-label-md text-label-md text-outline-variant">VERIFIED</p>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-primary-fixed-dim hover:bg-surface-container-highest/20">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<!-- Nominee Item 3 -->
+<div class="bg-surface-container-highest/5 border border-outline/10 p-md rounded-xl flex items-center justify-between transition-all active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-fixed-dim font-bold">
+                            JM
+                        </div>
+<div>
+<p class="font-title-md text-inverse-on-surface text-base">James Miller</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+<p class="font-label-md text-label-md text-outline-variant">PENDING</p>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-primary-fixed-dim hover:bg-surface-container-highest/20">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<!-- Nominee Item 4 -->
+<div class="bg-surface-container-highest/5 border border-outline/10 p-md rounded-xl flex items-center justify-between transition-all active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-fixed-dim font-bold">
+                            ED
+                        </div>
+<div>
+<p class="font-title-md text-inverse-on-surface text-base">Elena Davids</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<p class="font-label-md text-label-md text-outline-variant">VERIFIED</p>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-primary-fixed-dim hover:bg-surface-container-highest/20">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Visual Anchor: Atmospheric Card -->
+<section class="mt-8">
+<div class="relative w-full h-40 rounded-2xl overflow-hidden border border-outline/30 flex flex-col justify-end p-lg">
+<img alt="Security Infrastructure Overlay" class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-overlay" data-alt="A sprawling network of glowing blue data lines and nodes interconnected over a dark digital globe. The lighting is low-key with bright bioluminescent cyan and indigo streaks representing data flow. This technical, abstract aesthetic emphasizes secure connectivity, global reach, and the sophisticated enterprise nature of nominee management." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCze3kmxzCBPznvFyo1Ofha_L6CxnJmQjCC7gIYW9er-V6iQcZgocGzoQ6uxnlJ6O1P0FnLwdLQBA4fI1KpPlFTpe4DdWx244V15HEbziRMzLLyimQ2sIHUnIjqkAjNfd6nUFywieYA-TX5dOY3zbK-79JUvDM9UaQl0fExm1Slh25E5SJXUOUBNTkjmjsHOLySVY7KDlVlgrEL7p4bKxfB70DTrY8rEGy1VhOpZbg1ROurKcv_XG_lr-sZHV0q4UvbDPHvyoCfCfw">
+<div class="relative z-10">
+<h4 class="font-title-md text-inverse-on-surface">Secure Infrastructure</h4>
+<p class="font-body-sm text-outline-variant">All access logs are encrypted and audited in real-time using bank-grade security protocols.</p>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface via-inverse-surface/40 to-transparent"></div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 border-t border-outline bg-inverse-surface">
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">person_add</span>
+<span class="font-label-md text-[10px] mt-1">Registration</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-md text-[10px] mt-1">Requests</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl p-2 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-md text-[10px] mt-1">Access</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-[10px] mt-1">Audit</span>
+</button>
+</nav>
+<!-- Dynamic Micro-interactions -->
+<script>
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('touchstart', () => {
+                button.classList.add('opacity-80');
+            });
+            button.addEventListener('touchend', () => {
+                button.classList.remove('opacity-80');
+            });
+        });
+    </script>
+</body></html>

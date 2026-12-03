@@ -1,0 +1,241 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Partner Registration | SecureNominee</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#dad7ff",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "inverse-surface": "#2a313d",
+                    "secondary-fixed": "#eaddff",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-dim": "#d3daea",
+                    "on-error-container": "#93000a",
+                    "secondary": "#712ae2",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#c7c4d8",
+                    "on-surface": "#151c27",
+                    "secondary-container": "#8a4cfc",
+                    "on-surface-variant": "#464555",
+                    "surface": "#f9f9ff",
+                    "primary-container": "#4f46e5",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "tertiary-container": "#006693",
+                    "surface-tint": "#4d44e3",
+                    "surface-container-high": "#e2e8f8",
+                    "on-secondary-container": "#fffbff",
+                    "background": "#f9f9ff",
+                    "on-tertiary-fixed": "#001e2f",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#25005a",
+                    "surface-variant": "#dce2f3",
+                    "tertiary": "#004d70",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#c9e6ff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#777587",
+                    "on-tertiary-fixed-variant": "#004c6e",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#dce2f3",
+                    "surface-container-low": "#f0f3ff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#b8e0ff",
+                    "primary-fixed": "#e2dfff",
+                    "primary": "#3525cd",
+                    "on-primary-fixed": "#0f0069",
+                    "tertiary-fixed-dim": "#89ceff",
+                    "on-background": "#151c27",
+                    "inverse-primary": "#c3c0ff",
+                    "surface-bright": "#f9f9ff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "surface-container": "#e7eefe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "3xl": "64px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "2xl": "48px",
+                    "lg": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-md": ["Hanken Grotesk"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f9f9ff;
+            color: #151c27;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-surface shadow-sm">
+<div class="flex items-center gap-4">
+<button class="p-2 transition-all duration-200 active:scale-95 hover:bg-surface-container rounded-full text-primary">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">SecureNominee</h1>
+</div>
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold text-xs">
+                PP
+            </div>
+</div>
+</header>
+<main class="pt-24 pb-12 px-4 max-w-md mx-auto">
+<!-- Content Hero -->
+<div class="mb-8">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Partner Registration</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Join our secure nominee network to manage enterprise assets with authority and trust.</p>
+</div>
+<!-- Registration Form Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="p-6">
+<form class="flex flex-col gap-6" id="registrationForm">
+<!-- Organization Name -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Organization Name</label>
+<div class="relative">
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface text-on-surface focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 outline-none font-body-md" placeholder="e.g. Acme Nominee Corp" type="text">
+</div>
+</div>
+<!-- Contact Person -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Contact Person</label>
+<div class="relative">
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface text-on-surface focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 outline-none font-body-md" placeholder="Full legal name" type="text">
+</div>
+</div>
+<!-- Email Address -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Email Address</label>
+<div class="relative">
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface text-on-surface focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 outline-none font-body-md" placeholder="corporate@securenominee.com" type="email">
+</div>
+</div>
+<!-- Phone Number -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Phone Number</label>
+<div class="relative">
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface text-on-surface focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 outline-none font-body-md" placeholder="+1 (555) 000-0000" type="tel">
+</div>
+</div>
+<!-- Organization Type -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Organization Type</label>
+<div class="relative">
+<select class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface text-on-surface focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 outline-none font-body-md appearance-none">
+<option disabled="" selected="" value="">Select type</option>
+<option value="financial">Financial Institution</option>
+<option value="legal">Legal Firm</option>
+<option value="trust">Trust Management</option>
+<option value="enterprise">Enterprise Corporate</option>
+<option value="other">Other</option>
+</select>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+<span class="material-symbols-outlined text-outline">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Form Divider -->
+<div class="h-px bg-outline-variant my-2"></div>
+<!-- Register Button -->
+<button class="w-full py-4 bg-primary-container text-on-primary font-title-md text-title-md rounded-lg shadow-md hover:bg-primary transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2" type="submit">
+                        Register
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<p class="font-body-sm text-body-sm text-center text-on-surface-variant">
+                        By registering, you agree to our <a class="text-primary font-semibold underline underline-offset-4" href="#">Terms of Service</a> and <a class="text-primary font-semibold underline underline-offset-4" href="#">Privacy Policy</a>.
+                    </p>
+</form>
+</div>
+</div>
+<!-- Trust Indicator -->
+<div class="mt-12 text-center">
+<div class="flex justify-center -space-x-2 mb-4">
+<img class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover" data-alt="A professional business portrait of a corporate executive in a crisp navy blue suit, set against a blurred modern office background. The lighting is high-key and professional, reinforcing themes of authority and enterprise reliability in a clean light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyJoJ6Pwa00-MV-rKPBC8PREG9gnlcKZmY-jyhMEk9SygnJLbhjnb_xpSSZMDgb10MV2sbVYDpCz1W2UDMHt62P0YYemSICYSn-5BQWEYGTWRSonMYL4WkdlaOMrbhG7y4YGTFTaWFz2FhakXQ9bZHthips6rl6HnSOzl2hdyJG2virttRuMaoqctYOjbqwec05U4IYknqCXLCweJ1Nqd8WvDjFv1AgI84H0JJaSS28wrrNFPYjR0nJo_9wXkNhT8TGkKJ_hfg82E">
+<img class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover" data-alt="A confident female legal advisor in a modern professional setting, looking directly at the camera with a reassuring smile. The visual style is crisp and bright with soft, natural lighting that emphasizes trust and transparency, fitting a high-end fintech SaaS platform's design language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiZ-QPwPcfbHBm5-p7TZdh1xxR-oHLhCMAFHCFHIwAkLF3zpXz80ooTj2wzg4f37_iAiNESKxHC19fp8UnI7KcTRFnCNMxvdwBDW4WT3HF7kBPOKcG54GE7yeQ0KhViCrjXkkwCpFENWogngQzKB_zxanKkLv_toxD2Zyl6L7G_dEa_3CtVm4ELJNs9jPnVYQ97R8l9U7UQ37HaopDG0h0lvmQ7o5IJiDtkz-QhBxks25m_SdY_rbPKgxWU4cO613_X2H1sNBOCGo">
+<img class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover" data-alt="A headshot of a male technology officer in a minimal, bright creative studio environment. The image uses a cool, sophisticated palette of blues and whites to match a corporate dashboard aesthetic, conveying precision and modern administrative efficiency for a secure platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUJygO5gnjxUKdUA77qlbqMEyjgzIo0keFVAIzDD_azmLjdiLROt-IsS9H_9YS55L6GwA6T0N7u0QlfsXyEj6-Z1pyXC98R0wCCqfS6VV3fxzn56e-2g1F08e1KvGpICuSvn1TPIBb8TAW2GwWkJ97um9N_Mitjbcu5Df7gigCZDF_D1A_5x_2JGAblsaMaviJ1djNyivhZ9TL0kBoytpRC_4016c9X3cBRSC9u34Yc6H7hfdiPWWBKCf6SZiRkITRncyM7-9hDBA">
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Trusted by 500+ global asset management firms</p>
+</div>
+</main>
+<!-- Bottom Navigation Shell (Suppressed due to transactional nature of registration, but kept as a hidden placeholder if needed for other top-level pages) -->
+<script>
+        // Micro-interaction for form focus
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.previousElementSibling.classList.add('text-primary');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.previousElementSibling.classList.remove('text-primary');
+            });
+        });
+
+        // Form submission ripple/animation effect
+        document.getElementById('registrationForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = `<span class="material-symbols-outlined animate-spin" data-icon="progress_activity">progress_activity</span> Processing...`;
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = `<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span> Success!`;
+                btn.classList.replace('bg-primary-container', 'bg-emerald-600');
+            }, 1500);
+        });
+    </script>
+</body></html>

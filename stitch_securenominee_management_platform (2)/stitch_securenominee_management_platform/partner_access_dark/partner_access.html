@@ -1,0 +1,448 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SecureNominee - Partner Access Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#151c27",
+                        "outline": "#777587",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-tertiary-container": "#b8e0ff",
+                        "background": "#f9f9ff",
+                        "tertiary": "#004d70",
+                        "on-primary-fixed": "#0f0069",
+                        "primary": "#3525cd",
+                        "on-primary-container": "#dad7ff",
+                        "outline-variant": "#c7c4d8",
+                        "on-tertiary-fixed": "#001e2f",
+                        "secondary-fixed": "#eaddff",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-bright": "#f9f9ff",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#e7eefe",
+                        "surface-variant": "#dce2f3",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary-fixed": "#25005a",
+                        "inverse-surface": "#2a313d",
+                        "surface-tint": "#4d44e3",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "surface-dim": "#d3daea",
+                        "secondary-container": "#8a4cfc",
+                        "tertiary-container": "#006693",
+                        "surface-container-low": "#f0f3ff",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#c9e6ff",
+                        "surface-container-high": "#e2e8f8",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "surface-container-highest": "#dce2f3",
+                        "primary-container": "#4f46e5",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-surface": "#151c27",
+                        "on-surface-variant": "#464555",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#712ae2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "3xl": "64px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(42, 49, 61, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(119, 117, 135, 0.2);
+        }
+        body {
+            background-color: #151c27; /* Force dark background */
+        }
+    </style>
+</head>
+<body class="bg-on-background text-inverse-on-surface font-body-md overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Sidebar Navigation (From JSON) -->
+<aside class="hidden md:flex flex-col h-full w-72 bg-[#121121] border-r border-white/5 fixed left-0 z-50"><div class="p-lg">
+<div class="flex items-center gap-sm mb-2xl">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-white leading-none">SecureNominee</h1>
+<p class="font-label-md text-label-md text-slate-400 mt-xs">Enterprise Admin</p>
+</div>
+</div>
+<nav class="space-y-sm">
+<a class="flex items-center gap-md text-slate-300 px-lg py-md hover:bg-white/10 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-white" data-icon="dashboard">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-slate-300 px-lg py-md hover:bg-white/10 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-white" data-icon="groups">groups</span>
+<span class="font-label-md">Nominees</span>
+</a>
+<!-- Active State: Partner Access -->
+<a class="flex items-center gap-md bg-primary/20 text-white border-l-4 border-primary px-lg py-md rounded-r-lg duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="handshake" style="font-variation-settings: 'FILL' 1;">handshake</span>
+<span class="font-label-md">Partner Access</span>
+</a>
+<a class="flex items-center gap-md text-slate-300 px-lg py-md hover:bg-white/10 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-white" data-icon="settings">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-lg border-t border-white/10">
+<a class="flex items-center gap-md text-slate-300 px-lg py-md hover:bg-white/10 rounded-lg transition-all mb-sm" href="#">
+<span class="material-symbols-outlined text-white" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-md text-slate-300 px-lg py-md hover:bg-white/10 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-white" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div></aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-72 overflow-y-auto bg-on-background min-h-screen">
+<!-- Top App Bar (From JSON Mapping) -->
+<header class="flex justify-between items-center h-16 px-gutter w-full sticky top-0 z-40 bg-surface dark:bg-inverse-surface shadow-sm border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary cursor-pointer md:hidden" data-icon="menu">menu</span>
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 w-64 text-body-sm focus:ring-2 focus:ring-primary" placeholder="Search partners or activity..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm cursor-pointer hover:bg-primary-fixed dark:hover:bg-primary-container p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" data-icon="notifications">notifications</span>
+</div>
+<div class="flex items-center gap-md border-l border-outline-variant pl-lg">
+<div class="text-right hidden sm:block">
+<p class="font-title-md text-sm text-on-surface dark:text-inverse-on-surface leading-none">Alex Rivera</p>
+<p class="text-[10px] text-on-surface-variant dark:text-surface-variant uppercase tracking-wider mt-1">Global Admin</p>
+</div>
+<img alt="User Account Profile" class="w-10 h-10 rounded-full border-2 border-primary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB72BWSIylRdgKoGFgf4ZpjrWEtk5FbKt0X-dr6xPGGWPoEEfyFZUMelOz53GO5NXutzfHsbC59_JZ4L_UNGe4O5YIS0NwRBwLE3nAW9HcJNi5JYZDzvQNo26xbsey9uQJBfN-OkaalTnzgLak2lMghqDr0heg12qm2nWj4TlmGU978zSf7JnwRkmEqeV4IS87qbzm-j9fwFJHE1sv5Y94KcpZSobbNkmaq5uHQRFdyzJLBeS7Ot_HBGAm4qB55ZB7w9JEoO1jO5yE">
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="p-lg space-y-lg max-w-7xl mx-auto">
+<!-- Header & Stats Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-inverse-on-surface">Partner Access Management</h2>
+<p class="text-surface-variant font-body-md mt-1">Configure and audit enterprise-level third-party integrations.</p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-lg py-md rounded-lg flex items-center gap-sm font-title-md hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                        Authorize New Partner
+                    </button>
+</div>
+<!-- Metrics Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+<div class="glass-card p-lg rounded-xl flex items-center gap-lg">
+<div class="bg-primary/20 p-md rounded-full">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="hub">hub</span>
+</div>
+<div>
+<p class="text-surface-variant text-xs font-label-md">ACTIVE LINKS</p>
+<p class="text-2xl font-bold text-inverse-on-surface">12</p>
+</div>
+</div>
+<div class="glass-card p-lg rounded-xl flex items-center gap-lg">
+<div class="bg-tertiary-container/20 p-md rounded-full">
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="key">key</span>
+</div>
+<div>
+<p class="text-surface-variant text-xs font-label-md">API REQUESTS</p>
+<p class="text-2xl font-bold text-inverse-on-surface">4.2k <span class="text-xs font-normal text-green-400">+12%</span></p>
+</div>
+</div>
+<div class="glass-card p-lg rounded-xl flex items-center gap-lg">
+<div class="bg-secondary-container/20 p-md rounded-full">
+<span class="material-symbols-outlined text-secondary-fixed-dim" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<p class="text-surface-variant text-xs font-label-md">SECURE HANDSHAKES</p>
+<p class="text-2xl font-bold text-inverse-on-surface">100%</p>
+</div>
+</div>
+<div class="glass-card p-lg rounded-xl flex items-center gap-lg">
+<div class="bg-error-container/10 p-md rounded-full">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div>
+<p class="text-surface-variant text-xs font-label-md">RECOKED ACCESS</p>
+<p class="text-2xl font-bold text-inverse-on-surface">3</p>
+</div>
+</div>
+</div>
+<!-- Partner Cards Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Partner Card 1: Plaid -->
+<div class="glass-card rounded-xl overflow-hidden group hover:border-primary transition-all duration-300">
+<div class="p-lg border-b border-outline-variant/30 flex justify-between items-start">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center p-xs overflow-hidden">
+<img class="w-full h-full object-contain" data-alt="A clean, minimalist logotype of a high-tech financial company on a white background, suggesting security and professional fintech services. The aesthetic is modern corporate, using sharp lines and a neutral palette to evoke trust and technological precision in a financial context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBZW2gP2iImyh0tFskuewFHTOqXfsnoqsABLoykOuJis6r4PydDQofVpBffkSGgz3kQeYH4FaLY_vmq0MLDgqvfRWQ5fZ0xtBVf9URBnvZGhxCCwLBw84hjUWa0pg_qsgmvaiNFHt2MEmraR4_l4YBKkBHjYB0jE4p1mqGEJkEO3ejPRee-ftCOkObUyGzG7xvBZzWsYFd8FpGtolipOUb2uGaK_7WmFg6e6zjx4Ph5hrDpE8Vzyx2MlGmMDTEUS1hJj8cLqEzPYo">
+</div>
+<div>
+<h3 class="font-title-md text-inverse-on-surface">Plaid</h3>
+<span class="bg-primary/20 text-primary-fixed-dim text-[10px] px-2 py-0.5 rounded-full font-label-md uppercase">Banking Data</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-outline-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="p-lg space-y-md">
+<p class="text-body-sm text-surface-variant leading-relaxed">Financial data aggregation for nominee verification and asset mapping.</p>
+<div class="flex justify-between items-center text-[12px] font-label-md text-outline">
+<span class="">Last Sync: 2m ago</span>
+<span class="text-green-400 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-400"></span> Operational</span>
+</div>
+</div>
+<div class="px-lg pb-lg">
+<button class="w-full py-2 bg-on-background border border-outline-variant text-inverse-on-surface text-sm font-title-md rounded-lg hover:bg-surface-container-highest transition-colors">Manage Permissions</button>
+</div>
+</div>
+<!-- Partner Card 2: DocuSign -->
+<div class="glass-card rounded-xl overflow-hidden group hover:border-primary transition-all duration-300">
+<div class="p-lg border-b border-outline-variant/30 flex justify-between items-start">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center p-xs overflow-hidden">
+<img class="w-full h-full object-contain" data-alt="A professional digital signature software icon, rendered in a crisp vector style. The image features a stylized pen and document silhouette, using deep blues and stark whites to communicate enterprise-grade legal security and administrative efficiency. The lighting is uniform and bright." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSTjmLSgAXPrmd_4LBFfRXEQ2iKt0kSO0jL6DDIT5nYM6jtM9r8QATrWoBrTaQXAu9jVw4qX65cTbh6S99zDVi95GXEtWfxWZ8sALUJITeNJj0xwtuva6wlrMrHYjQJhAuywT9blrxVxWJdb36b2OFTX5pTtpLB1PPq56vxNwA91X_ccGxZMZDupEUUFeMT0sgSU1JIcDadU1TnM_qKBNzeGWXhnz3r7JMXfqsfAYD3_8vBxdCfgs-X7Bu8_23GLkLLTBwzhUrJDM">
+</div>
+<div>
+<h3 class="font-title-md text-inverse-on-surface">DocuSign</h3>
+<span class="bg-primary/20 text-primary-fixed-dim text-[10px] px-2 py-0.5 rounded-full font-label-md uppercase">Legal e-Signature</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-outline-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="p-lg space-y-md">
+<p class="text-body-sm text-surface-variant leading-relaxed">Automated document signing workflows for nominee consent and legal binding.</p>
+<div class="flex justify-between items-center text-[12px] font-label-md text-outline">
+<span class="">Last Sync: 14h ago</span>
+<span class="text-green-400 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-400"></span> Operational</span>
+</div>
+</div>
+<div class="px-lg pb-lg">
+<button class="w-full py-2 bg-on-background border border-outline-variant text-inverse-on-surface text-sm font-title-md rounded-lg hover:bg-surface-container-highest transition-colors">Manage Permissions</button>
+</div>
+</div>
+<!-- Partner Card 3: Auth0 -->
+<div class="glass-card rounded-xl overflow-hidden group hover:border-primary transition-all duration-300">
+<div class="p-lg border-b border-outline-variant/30 flex justify-between items-start">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-[#eb5424] rounded-lg flex items-center justify-center p-xs overflow-hidden">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="shield">shield</span>
+</div>
+<div>
+<h3 class="font-title-md text-inverse-on-surface">Auth0</h3>
+<span class="bg-primary/20 text-primary-fixed-dim text-[10px] px-2 py-0.5 rounded-full font-label-md uppercase">IAM / Identity</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-outline-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="p-lg space-y-md">
+<p class="text-body-sm text-surface-variant leading-relaxed">Centralized identity provider and multi-factor authentication for administrators.</p>
+<div class="flex justify-between items-center text-[12px] font-label-md text-outline">
+<span class="">Last Sync: Continuous</span>
+<span class="text-green-400 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-400"></span> Operational</span>
+</div>
+</div>
+<div class="px-lg pb-lg">
+<button class="w-full py-2 bg-on-background border border-outline-variant text-inverse-on-surface text-sm font-title-md rounded-lg hover:bg-surface-container-highest transition-colors">Manage Permissions</button>
+</div>
+</div>
+</div>
+<!-- Activity Log Table -->
+<div class="glass-card rounded-xl overflow-hidden">
+<div class="p-lg border-b border-outline-variant/30 flex justify-between items-center">
+<h3 class="font-title-md text-inverse-on-surface">Partner Activity Log</h3>
+<div class="flex gap-sm">
+<button class="text-surface-variant hover:text-inverse-on-surface p-1"><span class="material-symbols-outlined" data-icon="filter_list">filter_list</span></button>
+<button class="text-surface-variant hover:text-inverse-on-surface p-1"><span class="material-symbols-outlined" data-icon="download">download</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-highest/10 border-b border-outline-variant/30">
+<tr>
+<th class="px-lg py-md font-label-md text-[10px] text-outline uppercase tracking-widest">Event Type</th>
+<th class="px-lg py-md font-label-md text-[10px] text-outline uppercase tracking-widest">Partner</th>
+<th class="px-lg py-md font-label-md text-[10px] text-outline uppercase tracking-widest">Admin User</th>
+<th class="px-lg py-md font-label-md text-[10px] text-outline uppercase tracking-widest">Timestamp</th>
+<th class="px-lg py-md font-label-md text-[10px] text-outline uppercase tracking-widest">Status</th>
+<th class="px-lg py-md font-label-md text-[10px] text-outline uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container-highest/5 transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="sync">sync</span>
+<span class="text-inverse-on-surface text-sm">Manual Sync Triggered</span>
+</div>
+</td>
+<td class="px-lg py-md text-sm text-surface-variant">Plaid Connect</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<img alt="Admin Avatar" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9s2FBAZQaCeh1CrHRRfQwT5c5Cx2xkd7cXuQfqRGBkvx16IxXZZ_ZxM8yuzi0RtmAr4wTdFdfm--Kp6Fpu9z0BthRDPKX-tNZHPpw0wZUqRDbeBZdXsNg2LUxj0U3fXy_5ppy5DWC_qPjuw7FmOolWu4nfp1siHyC7yJb0KepexCBh_dAuSkzSvF8_m5A32t4Z-7DLSPONsXUXPYyvFg2L_SWaPfRoHzlQmVZj3JwdYPTp8ZjDPMxjAioq6-AbDqcI6_q3EGV4EM">
+<span class="text-sm text-surface-variant">Sarah Chen</span>
+</div>
+</td>
+<td class="px-lg py-md text-sm font-label-md text-outline">Oct 24, 2023 14:22:01</td>
+<td class="px-lg py-md">
+<span class="bg-green-400/10 text-green-400 text-[10px] px-2 py-0.5 rounded-full font-label-md uppercase">Success</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="visibility">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/5 transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="key_off">key_off</span>
+<span class="text-inverse-on-surface text-sm">Key Rotation</span>
+</div>
+</td>
+<td class="px-lg py-md text-sm text-surface-variant">Auth0 Security</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<img alt="Admin Avatar" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2GOTuKkZNyzpkva9kaW_NE1dvyPqZ73Q-FKpcowgXOYl03lP4C5JkzlllPoSO9eJ_gSjs03DZZyAigypkY3UBuEVHup-T8MSlKtdLod5fMVqIIjNbKRML__raQZWQlvGzYVQP3QPo7kMmerlYZ240iRszm_mKATSnL8XtPYkCupL8QgeoN1poCdKZeECrP3CGIVBZg8pjQxuE264u_VUKYK3Ng7pTQZybu2_kZdMD91BuWVvylJeFyg3_4nj_oUDKVlr-yBNYls4">
+<span class="text-sm text-surface-variant">Alex Rivera</span>
+</div>
+</td>
+<td class="px-lg py-md text-sm font-label-md text-outline">Oct 24, 2023 11:05:45</td>
+<td class="px-lg py-md">
+<span class="bg-green-400/10 text-green-400 text-[10px] px-2 py-0.5 rounded-full font-label-md uppercase">Success</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="visibility">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/5 transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-error text-sm" data-icon="dangerous">dangerous</span>
+<span class="text-inverse-on-surface text-sm">Connection Timeout</span>
+</div>
+</td>
+<td class="px-lg py-md text-sm text-surface-variant">DocuSign API</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<img alt="Admin Avatar" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5F8FBL9C-Um-ncOn-icQIDLIuCWn6l_PwRtTM6eLpHj27GEra3GYY3j4wfX_kv6EUCvaDi604O0GCtI9p4MlVsjRU5AgDijngkkWJZiAJevYSZdFuf1MI5hnS8GXjBD0RSlZfig1d_ASttpnyy0F_vLcnnSK-RAmf5TwyhGH5WBNyG0GSy2ZKJl_-LGN8q1p-hgteY0set0OEneVAkOnn4rC-DpzAy-IAZaubuxER2jPOd0qdqD-BCNOVu0qe4QERdhDNa6VLvPk">
+<span class="text-sm text-surface-variant">System (Auto)</span>
+</div>
+</td>
+<td class="px-lg py-md text-sm font-label-md text-outline">Oct 23, 2023 23:59:12</td>
+<td class="px-lg py-md">
+<span class="bg-error/10 text-error text-[10px] px-2 py-0.5 rounded-full font-label-md uppercase">Failed</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="visibility">visibility</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-interaction JavaScript -->
+<script>
+        // Simple search input interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-105');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-105');
+        });
+
+        // Add visual feedback to toggles
+        const toggles = document.querySelectorAll('input[type="checkbox"]');
+        toggles.forEach(toggle => {
+            toggle.addEventListener('change', (e) => {
+                const card = e.target.closest('.glass-card');
+                if(!e.target.checked) {
+                    card.classList.add('opacity-60');
+                    card.style.filter = 'grayscale(0.5)';
+                } else {
+                    card.classList.remove('opacity-60');
+                    card.style.filter = 'none';
+                }
+            });
+        });
+    </script>
+
+
+</body></html>

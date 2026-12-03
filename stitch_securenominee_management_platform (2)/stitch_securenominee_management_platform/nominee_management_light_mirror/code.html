@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SecureNominee | Nominee Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f0f3ff",
+                        "surface-container": "#e7eefe",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "surface-bright": "#f9f9ff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-surface": "#151c27",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "inverse-primary": "#c3c0ff",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "secondary": "#712ae2",
+                        "on-tertiary-container": "#b8e0ff",
+                        "surface": "#f9f9ff",
+                        "tertiary-fixed": "#c9e6ff",
+                        "outline-variant": "#c7c4d8",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "secondary-container": "#8a4cfc",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#dad7ff",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-dim": "#d3daea",
+                        "surface-container-highest": "#dce2f3",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#e2dfff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-tertiary-fixed": "#001e2f",
+                        "outline": "#777587",
+                        "primary": "#3525cd",
+                        "on-background": "#151c27",
+                        "background": "#f9f9ff",
+                        "tertiary": "#004d70",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#4f46e5",
+                        "on-secondary-fixed": "#25005a",
+                        "tertiary-container": "#006693",
+                        "secondary-fixed": "#eaddff",
+                        "surface-variant": "#dce2f3",
+                        "on-surface-variant": "#464555",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "surface-container-high": "#e2e8f8",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2a313d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "2xl": "48px",
+                        "sm": "8px",
+                        "container-max": "1440px",
+                        "md": "16px",
+                        "3xl": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Hanken Grotesk"],
+                        "label-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); border: 1px solid rgba(226, 232, 248, 1); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full flex flex-col pt-xl pb-lg z-50 bg-surface-container-lowest w-[280px] border-r border-outline-variant shadow-sm">
+<div class="px-lg mb-2xl">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">SecureNominee</h1>
+<p class="text-on-surface-variant font-body-sm opacity-70">Enterprise Admin</p>
+</div>
+<nav class="flex-1 px-md space-y-sm">
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-variant transition-all rounded-lg cursor-pointer" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-title-md text-title-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md bg-secondary-fixed text-on-secondary-fixed-variant rounded-lg px-md py-sm border-l-4 border-primary cursor-pointer" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-title-md text-title-md">Nominees</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-variant transition-all rounded-lg cursor-pointer" href="#">
+<span class="material-symbols-outlined">handshake</span>
+<span class="font-title-md text-title-md">Partner Access</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-variant transition-all rounded-lg cursor-pointer" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-title-md text-title-md">Settings</span>
+</a>
+<div class="pt-xl mt-xl border-t border-outline-variant space-y-sm">
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-variant transition-all rounded-lg cursor-pointer" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-title-md text-title-md">Help Center</span>
+</a>
+<a class="flex items-center gap-md text-error px-md py-sm hover:bg-error-container transition-all rounded-lg cursor-pointer" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-title-md text-title-md">Logout</span>
+</a>
+</div>
+</nav>
+</aside>
+<div class="ml-[280px]">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center px-lg py-sm w-full sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant transition-colors">
+<div class="flex items-center bg-surface-container-low rounded-full px-md py-xs w-96">
+<span class="material-symbols-outlined text-on-surface-variant mr-xs">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full placeholder-on-surface-variant" placeholder="Search nominees, assets, or IDs..." type="text"/>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative cursor-pointer hover:bg-surface-container-low p-xs rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</div>
+<div class="relative cursor-pointer hover:bg-surface-container-low p-xs rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</div>
+<div class="flex items-center gap-md border-l border-outline-variant pl-lg">
+<div class="text-right">
+<p class="font-body-md text-on-surface font-semibold leading-tight">Alex Thompson</p>
+<p class="text-label-md font-label-md text-on-surface-variant opacity-70">SYSTEM ADMIN</p>
+</div>
+<img alt="Alex Thompson Profile" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary-container" data-alt="A professional headshot of a middle-aged man with short groomed hair and glasses, wearing a tailored navy suit. The background is a soft, out-of-focus modern office interior with warm ambient lighting. The image captures a sense of authority and approachability in a clean, high-resolution corporate portrait style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfjwyGkslQy_R0Vm6Fc990wodL5l-oVNLCsXvgAYHoLDwmiKhOqbO3tizVbgbcZbp25v-YbXotzmYOWnGRXty5ToubapUDmjS-FDmXYZ935xYLcq72cJwDv2Fh7MvdJrm0_cyU4JHh0jGTpinnNCqLOZtbJjSZLqmU1QYqweGRGR0CT_fzyD_ZsaCzXUPgHVtvCEDfMONbjOb96rd7hwzll_qJHihF1wnqihRXnSgoVIK5Jr1QpGhUAAnJpXgiwZf5_LZrLYozx4g"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="p-xl space-y-xl">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Nominee Management</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl">Review, authorize, and manage legal nominees for asset transitions.</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-xs border border-outline px-lg py-sm rounded-lg hover:bg-surface-variant transition-all font-body-md font-semibold text-on-surface">
+<span class="material-symbols-outlined">download</span>
+                        Export CSV
+                    </button>
+<button class="flex items-center gap-xs bg-primary-container text-on-primary px-lg py-sm rounded-lg hover:opacity-90 transition-all font-body-md font-semibold shadow-sm">
+<span class="material-symbols-outlined">person_add</span>
+                        Add Nominee
+                    </button>
+</div>
+</div>
+<!-- KPI Cards Grid -->
+<div class="grid grid-cols-4 gap-lg">
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="p-sm bg-primary-container/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<span class="text-label-md font-label-md text-emerald-600 bg-emerald-50 px-sm py-xs rounded-full">+12%</span>
+</div>
+<p class="text-on-surface-variant font-body-sm mb-xs">Total Nominees</p>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">1,248</h3>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-start mb-md">
+<div class="p-sm bg-emerald-100 rounded-lg text-emerald-700">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-sm mb-xs">Verified Records</p>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">982</h3>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-start mb-md">
+<div class="p-sm bg-surface-container rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-sm mb-xs">Pending Review</p>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">156</h3>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-start mb-md">
+<div class="p-sm bg-error-container/40 rounded-lg text-error">
+<span class="material-symbols-outlined">priority_high</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-sm mb-xs">Action Required</p>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">110</h3>
+</div>
+</div>
+<!-- Layout Shell for Table and Admin Tips -->
+<div class="grid grid-cols-12 gap-lg">
+<!-- Table Section -->
+<div class="col-span-9 bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h4 class="font-title-md text-title-md text-on-surface">Active Nominees</h4>
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+<span class="font-body-md font-semibold">Filter</span>
+</button>
+</div>
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Name &amp; ID</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Relationship</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Date Added</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary font-bold">JD</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Jonathan Doe</p>
+<p class="text-label-md font-label-md text-on-surface-variant">#NM-88291</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Spouse</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Oct 12, 2023</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-emerald-100 text-emerald-800 text-label-md font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                                        VERIFIED
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center text-secondary font-bold">SM</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Sarah Miller</p>
+<p class="text-label-md font-label-md text-on-surface-variant">#NM-77210</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Child</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Nov 04, 2023</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container text-on-surface-variant text-label-md font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                                        PENDING
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-error-container/20 flex items-center justify-center text-error font-bold">RK</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Robert King</p>
+<p class="text-label-md font-label-md text-on-surface-variant">#NM-55234</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Legal Partner</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Dec 01, 2023</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-error-container text-error text-label-md font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                        ACTION REQUIRED
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary font-bold">AL</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Alice Lawson</p>
+<p class="text-label-md font-label-md text-on-surface-variant">#NM-99012</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Sibling</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Dec 15, 2023</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-emerald-100 text-emerald-800 text-label-md font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                                        VERIFIED
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-lg flex justify-between items-center bg-surface-bright border-t border-outline-variant">
+<p class="text-body-sm text-on-surface-variant">Showing 1 to 4 of 1,248 nominees</p>
+<div class="flex gap-sm">
+<button class="px-md py-sm border border-outline-variant rounded-lg text-body-sm font-semibold opacity-50 cursor-not-allowed">Previous</button>
+<button class="px-md py-sm border border-outline-variant rounded-lg text-body-sm font-semibold hover:bg-surface-container transition-all">Next</button>
+</div>
+</div>
+</div>
+<!-- Admin Tips Panel -->
+<div class="col-span-3 space-y-lg">
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm h-full">
+<h4 class="font-title-md text-title-md text-on-surface mb-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+                            Admin Tips
+                        </h4>
+<ol class="space-y-lg">
+<li class="flex gap-md">
+<span class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">1</span>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">Ensure all digital signatures match the government-issued ID provided in the vault.</p>
+</li>
+<li class="flex gap-md">
+<span class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">2</span>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">Prioritize records marked as 'Action Required' to prevent asset transfer delays.</p>
+</li>
+<li class="flex gap-md">
+<span class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">3</span>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">Weekly export of CSV logs is recommended for internal compliance audits.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<!-- Bottom Banner -->
+<section class="relative overflow-hidden bg-primary-container rounded-3xl p-3xl flex items-center justify-between text-on-primary shadow-xl">
+<div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 bg-secondary opacity-20 rounded-full blur-3xl"></div>
+<div class="relative z-10 max-w-xl">
+<h2 class="font-headline-lg text-headline-lg mb-md">Streamline Your Legal Legacy</h2>
+<p class="font-body-lg opacity-90 mb-lg">Automate the verification of digital assets and ensure seamless nominee transitions with our enterprise-grade security protocol.</p>
+<button class="bg-surface-container-lowest text-primary px-xl py-md rounded-full font-body-md font-bold hover:bg-surface-container transition-all shadow-lg flex items-center gap-sm">
+                        Learn About Verification Flow
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="relative z-10 hidden lg:block">
+<div class="glass-card p-lg rounded-2xl flex items-center gap-lg">
+<img alt="Digital Security Concept" class="w-48 h-32 object-cover rounded-lg shadow-inner" data-alt="A sophisticated close-up of a high-end digital tablet displaying encrypted legal documents and biometric authentication screens. The scene is bathed in a professional violet and indigo glow, with subtle light reflections on a polished dark surface. The atmosphere is technological, secure, and prestigious, aligning with a premium fintech brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApusAZjHNB-KRDz7bp3r5zQK-ZXXOEJJ9bjiBsx7wD4FVlWpHPnbEzVeL0su9BscgG2KWb5EH-7sAJ9wfSOsRmEFPVEoh6b_JVpkiunYtJyJCzXma_OWQ00jqhhCuxt7EL2HsHMC55eNLYgRW448ezqUqhBIcidlheepKTz7N8taMKTjf3dewMhbjCwZ13-PGxj-JH2nYnD5c_QR7f3UStSidXvgxbDd1HL5ynKdpJ6X_owhsHJjSKuQkkf1_lnGZwQ6Gh2zjsJ1c"/>
+<div class="text-on-surface pr-lg">
+<p class="font-label-md text-label-md text-primary font-bold uppercase mb-xs">Next Generation</p>
+<p class="font-title-md text-title-md">Smart Legal Contracts</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+        // Simple micro-interaction for KPI cards hover effect
+        document.querySelectorAll('.bg-surface-container-lowest').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                if (!card.closest('aside') && !card.closest('table')) {
+                    card.style.transform = 'translateY(-2px)';
+                }
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.parentElement.addEventListener('focusin', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary-container/20', 'bg-white');
+        });
+        searchInput.parentElement.addEventListener('focusout', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary-container/20', 'bg-white');
+        });
+    </script>
+</body></html>

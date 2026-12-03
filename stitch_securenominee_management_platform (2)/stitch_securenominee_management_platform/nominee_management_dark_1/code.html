@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nominees | SecureNominee Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#f9f9ff",
+                      "primary-fixed": "#e2dfff",
+                      "primary": "#3525cd",
+                      "secondary-fixed": "#eaddff",
+                      "on-primary-container": "#dad7ff",
+                      "inverse-primary": "#c3c0ff",
+                      "on-tertiary-fixed": "#001e2f",
+                      "secondary-container": "#8a4cfc",
+                      "secondary": "#712ae2",
+                      "primary-container": "#4f46e5",
+                      "outline": "#777587",
+                      "on-tertiary-container": "#b8e0ff",
+                      "on-surface-variant": "#464555",
+                      "on-secondary-fixed": "#25005a",
+                      "on-secondary": "#ffffff",
+                      "inverse-surface": "#2a313d",
+                      "on-secondary-fixed-variant": "#5a00c6",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#dce2f3",
+                      "on-tertiary-fixed-variant": "#004c6e",
+                      "on-primary-fixed": "#0f0069",
+                      "surface-container-low": "#f0f3ff",
+                      "inverse-on-surface": "#ebf1ff",
+                      "tertiary-fixed-dim": "#89ceff",
+                      "secondary-fixed-dim": "#d2bbff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "tertiary": "#004d70",
+                      "on-error": "#ffffff",
+                      "surface-container": "#e7eefe",
+                      "on-primary": "#ffffff",
+                      "background": "#151c27",
+                      "on-background": "#151c27",
+                      "surface": "#f9f9ff",
+                      "on-surface": "#151c27",
+                      "tertiary-container": "#006693",
+                      "surface-dim": "#d3daea",
+                      "surface-bright": "#f9f9ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "surface-tint": "#4d44e3",
+                      "on-tertiary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed": "#c9e6ff",
+                      "surface-container-high": "#e2e8f8",
+                      "on-secondary-container": "#fffbff",
+                      "outline-variant": "#c7c4d8",
+                      "on-error-container": "#93000a",
+                      "surface-container-highest": "#dce2f3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1440px",
+                      "xl": "32px",
+                      "3xl": "64px",
+                      "sm": "8px",
+                      "base": "4px",
+                      "lg": "24px",
+                      "gutter": "24px",
+                      "2xl": "48px",
+                      "md": "16px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Hanken Grotesk"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Hanken Grotesk"],
+                      "label-md": ["JetBrains Mono"],
+                      "title-md": ["Hanken Grotesk"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #0b0f16; /* Deep Charcoal for Dark Level 0 */
+            color: #ebf1ff;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #464555;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="flex overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="hidden md:flex flex-col h-full w-72 border-r border-outline-variant bg-surface-container dark:bg-surface-container-low fixed left-0 h-screen z-50">
+<div class="px-lg py-xl flex items-center gap-md">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-inverse-primary leading-none">SecureNominee</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Enterprise Admin</p>
+</div>
+</div>
+<nav class="flex-1 px-md space-y-base mt-lg">
+<div class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-lg py-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out cursor-pointer rounded-lg">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<!-- Active Tab: Nominees -->
+<div class="flex items-center gap-md bg-secondary-fixed dark:bg-secondary-container text-primary dark:text-on-primary-container border-l-4 border-primary px-lg py-md transition-all duration-200 ease-in-out cursor-pointer rounded-r-lg">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">Nominees</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-lg py-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out cursor-pointer rounded-lg">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+<span class="font-label-md text-label-md">Partner Access</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-lg py-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out cursor-pointer rounded-lg">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+</nav>
+<div class="p-lg border-t border-outline-variant space-y-base">
+<div class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-lg py-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out cursor-pointer rounded-lg">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</div>
+<div class="flex items-center gap-md text-error px-lg py-md hover:bg-error-container/10 transition-all duration-200 ease-in-out cursor-pointer rounded-lg">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</div>
+</div>
+</aside>
+<main class="flex-1 md:ml-72 flex flex-col h-screen overflow-y-auto custom-scrollbar">
+<!-- TopNavBar Component -->
+<header class="flex justify-between items-center h-16 px-gutter w-full sticky top-0 z-40 bg-surface dark:bg-inverse-surface shadow-sm border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-lg flex-1">
+<div class="relative max-w-md w-full">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low dark:bg-background border-none rounded-full pl-xl pr-md py-sm text-body-md focus:ring-2 focus:ring-primary transition-all" placeholder="Search nominees, policies, or claims..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-sm text-on-surface-variant hover:bg-primary-fixed dark:hover:bg-primary-container transition-colors rounded-full relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-sm"></div>
+<div class="flex items-center gap-sm cursor-pointer active:scale-95 transition-all">
+<img alt="User Account Profile" class="w-8 h-8 rounded-full border border-primary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV74Im2WjeU5MwkOyYINUfSxI801Ie9MjN44wZAZQFa1NTDKyj9_pRKEQQ_-tw4A3lwbCx9NwK34vIOs1K2TEDbPi8KbceS9AkfPjx1V1uMax9Y-E6YknbW5aGa-ZLSny3uguOdRINz3W8qPG6xNRgTKTu_98W_idvpDzkISAq35M9xGBlmxrZyXJph8kdgxQlalkuG6Jrz_fh3_JXTswLgeeR1oXyRVqLcARGtv7HUhVgOo2aaclL-71jQT9qJzK52JbATiDN-Gk"/>
+<span class="hidden lg:block font-body-md text-body-md text-on-surface-variant">Admin. Alexander</span>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-gutter max-w-container-max mx-auto w-full space-y-lg">
+<!-- Page Header / Stats Bento -->
+<div class="flex flex-col lg:flex-row gap-lg">
+<div class="flex-1 space-y-xs">
+<h2 class="font-headline-lg text-headline-lg font-bold">Nominee Directory</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage and monitor designated beneficiaries across all enterprise policies.</p>
+</div>
+<div class="flex items-center gap-md">
+<button class="px-lg py-md bg-secondary-container text-on-secondary-container rounded-lg font-body-md flex items-center gap-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="file_download">file_download</span>
+                        Export Data
+                    </button>
+<button class="px-lg py-md bg-primary text-on-primary rounded-lg font-body-md flex items-center gap-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+                        Add Nominee
+                    </button>
+</div>
+</div>
+<!-- Stats Overview Card -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+<div class="p-md bg-surface-container-low dark:bg-inverse-surface border border-outline-variant/30 rounded-xl">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Total Nominees</p>
+<div class="flex items-end justify-between mt-sm">
+<h3 class="font-display-lg text-headline-lg font-black text-primary">1,284</h3>
+<span class="text-green-500 flex items-center font-label-md"><span class="material-symbols-outlined scale-75" data-icon="trending_up">trending_up</span> 12%</span>
+</div>
+</div>
+<div class="p-md bg-surface-container-low dark:bg-inverse-surface border border-outline-variant/30 rounded-xl">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Active Claims</p>
+<div class="flex items-end justify-between mt-sm">
+<h3 class="font-display-lg text-headline-lg font-black text-secondary">42</h3>
+<span class="text-on-surface-variant font-label-md">Current cycle</span>
+</div>
+</div>
+<div class="p-md bg-surface-container-low dark:bg-inverse-surface border border-outline-variant/30 rounded-xl">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Verification Pending</p>
+<div class="flex items-end justify-between mt-sm">
+<h3 class="font-display-lg text-headline-lg font-black text-tertiary-fixed-dim">18</h3>
+<span class="text-error flex items-center font-label-md"><span class="material-symbols-outlined scale-75" data-icon="priority_high">priority_high</span> High</span>
+</div>
+</div>
+<div class="p-md bg-surface-container-low dark:bg-inverse-surface border border-outline-variant/30 rounded-xl">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Compliance Rate</p>
+<div class="flex items-end justify-between mt-sm">
+<h3 class="font-display-lg text-headline-lg font-black text-on-surface">99.2%</h3>
+<span class="material-symbols-outlined text-primary" data-icon="verified_user">verified_user</span>
+</div>
+</div>
+</div>
+<!-- Main Data Table Container -->
+<div class="bg-surface-container-low dark:bg-inverse-surface border border-outline-variant/30 rounded-xl overflow-hidden shadow-md">
+<div class="p-lg flex justify-between items-center border-b border-outline-variant/20">
+<div class="flex gap-md">
+<button class="px-md py-sm bg-primary-fixed dark:bg-primary-container/20 text-primary dark:text-inverse-primary rounded-lg font-label-md">All Nominees</button>
+<button class="px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-label-md">Recently Active</button>
+<button class="px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-label-md">Flagged</button>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-on-surface-variant">Rows per page: 10</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="filter_list">filter_list</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container dark:bg-surface-container-lowest/5">
+<tr>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase">Nominee Profile</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase">Policy Type</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase">Status</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase">Verification</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase">Last Update</th>
+<th class="px-lg py-md"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-primary-fixed/5 transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed text-secondary flex items-center justify-center font-bold">JD</div>
+<div>
+<p class="font-title-md text-body-md font-bold">Jane Dorothy</p>
+<p class="font-label-md text-on-surface-variant">Primary Heir • Spousal</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md">WealthGuard Pro</p>
+<p class="font-label-md text-on-surface-variant">#POL-88291</p>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-[2px] rounded-full bg-green-500/10 text-green-400 font-label-md border border-green-500/20">Active</span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+<span class="font-label-md">Identity Verified</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">Oct 24, 2023</td>
+<td class="px-lg py-md text-right">
+<button class="p-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary-fixed/5 transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<img alt="Marcus Thompson Profile" class="w-10 h-10 rounded-full grayscale group-hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCujqZrIhYmXz1Ono--CzMDDcqMvGtawnsRTCmoAp-4Y63pfYqD2GRmJauyCMSeR7zBd1ScqB7_WxSIE7quZ_ifP4Gz2DPkmG9cd2HsypFfglrIQcacpkB_IQIltrYc-ks2gzv4IqKzLHaE-LWikjCmielPlPcAQT_-Q2yKbTUKPm5Fc4TX0xxKrne4ng3PzvgBG6PoQsiYuD3e_hxdoBScyMR1k_bSH-_gWNOUeQ0QiU7d69LemDq7vCFXyNeUwrSTyYZY2gVug8"/>
+<div>
+<p class="font-title-md text-body-md font-bold">Marcus Thompson</p>
+<p class="font-label-md text-on-surface-variant">Secondary • Sibling</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md">Legacy Trust IV</p>
+<p class="font-label-md text-on-surface-variant">#POL-11029</p>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-[2px] rounded-full bg-yellow-500/10 text-yellow-400 font-label-md border border-yellow-500/20">Pending</span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="hourglass_empty">hourglass_empty</span>
+<span class="font-label-md">Awaiting Docs</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">Jan 12, 2024</td>
+<td class="px-lg py-md text-right">
+<button class="p-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary-fixed/5 transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center font-bold">SL</div>
+<div>
+<p class="font-title-md text-body-md font-bold">Sarah Ling</p>
+<p class="font-label-md text-on-surface-variant">Beneficiary • Corporate</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md">Global Executive</p>
+<p class="font-label-md text-on-surface-variant">#POL-77215</p>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-[2px] rounded-full bg-error/10 text-error font-label-md border border-error/20">Flagged</span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs text-error">
+<span class="material-symbols-outlined text-[16px]" data-icon="error">error</span>
+<span class="font-label-md">Dispute Active</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">Feb 05, 2024</td>
+<td class="px-lg py-md text-right">
+<button class="p-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-lg flex items-center justify-between border-t border-outline-variant/10">
+<p class="font-body-sm text-on-surface-variant">Showing 1 to 3 of 1,284 nominees</p>
+<div class="flex gap-sm">
+<button class="p-sm rounded-lg border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="px-md py-sm rounded-lg bg-primary text-on-primary font-label-md">1</button>
+<button class="px-md py-sm rounded-lg border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md">2</button>
+<button class="px-md py-sm rounded-lg border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md">3</button>
+<button class="p-sm rounded-lg border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Insights Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<div class="lg:col-span-2 bg-surface-container-low dark:bg-inverse-surface border border-outline-variant/30 rounded-xl p-lg">
+<h3 class="font-title-md text-title-md font-bold mb-md">Verification Health</h3>
+<div class="flex items-center gap-xl">
+<div class="w-32 h-32 rounded-full border-[12px] border-primary border-t-outline-variant/20 flex items-center justify-center relative">
+<span class="font-headline-lg text-headline-lg font-black">82%</span>
+</div>
+<div class="flex-1 space-y-md">
+<div class="flex justify-between items-center">
+<span class="font-body-md text-on-surface-variant">Fully Verified</span>
+<span class="font-body-md font-bold">1,053</span>
+</div>
+<div class="w-full bg-outline-variant/20 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[82%]"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-on-surface-variant">In Progress</span>
+<span class="font-body-md font-bold">213</span>
+</div>
+<div class="w-full bg-outline-variant/20 h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[15%]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-primary-container p-lg rounded-xl text-on-primary flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-[32px] mb-md" data-icon="auto_awesome">auto_awesome</span>
+<h3 class="font-title-md text-title-md font-bold">Smart Audit</h3>
+<p class="font-body-sm opacity-90 mt-sm">Run an automated compliance check across all nominee records to identify potential overlaps or expired identification documents.</p>
+</div>
+<button class="mt-lg w-full py-md bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-lg font-bold transition-all">Start Intelligence Audit</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button - Only for Dashboard/Home equivalent -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 md:hidden">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<script>
+        // Micro-interactions and interactions
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add subtle row click effect
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                row.addEventListener('click', () => {
+                    // Logic for selecting a row or opening details
+                    console.log('Nominee selected');
+                });
+            });
+
+            // Dark Mode toggle logic (optional, but requested dark theme by default)
+            // document.documentElement.classList.add('dark');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>SecureNominee Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#4d44e3",
+                    "surface": "#f9f9ff",
+                    "surface-bright": "#f9f9ff",
+                    "on-tertiary-fixed": "#001e2f",
+                    "secondary": "#712ae2",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "tertiary": "#004d70",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "inverse-primary": "#c3c0ff",
+                    "primary-fixed": "#e2dfff",
+                    "outline-variant": "#c7c4d8",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e2e8f8",
+                    "on-secondary-fixed": "#25005a",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#b8e0ff",
+                    "on-background": "#151c27",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "primary-container": "#4f46e5",
+                    "outline": "#777587",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#dce2f3",
+                    "surface-container": "#e7eefe",
+                    "on-primary-fixed": "#0f0069",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-dim": "#d3daea",
+                    "on-surface-variant": "#464555",
+                    "surface-variant": "#dce2f3",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "on-secondary-container": "#fffbff",
+                    "secondary-container": "#8a4cfc",
+                    "tertiary-fixed": "#c9e6ff",
+                    "primary": "#3525cd",
+                    "on-surface": "#151c27"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "container-max": "1440px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "2xl": "48px",
+                    "3xl": "64px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "title-md": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f9f9ff;
+            color: #151c27;
+            -webkit-tap-highlight-color: transparent;
+            width: 390px;
+            margin: 0 auto;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .chart-bar {
+            transition: height 1s ease-out;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+        }
+        .circular-progress {
+            background: conic-gradient(from 0deg, #3525cd 94%, #e2e8f8 0%);
+        }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 24px;
+            bottom: 0;
+            width: 2px;
+            background-color: #e2e8f8;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-50 bg-surface shadow-sm border-b border-outline-variant flex items-center justify-between px-gutter py-sm w-full">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: &quot;FILL&quot; 1;">security</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">SecureNominee</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Admin Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk5IXXYboLCMVbxxqScItGDb3egGoMDG4FeA0xPotMvJGLB3JBtWzfWli1vxEBKuRCUISbsjeZteW5t-MIzj_97qZW14-NXkqg-8c4hLCD3zneJ7e0WUAqpzNisv5SXeIc82DTvdLemCtfWCexdw9vEzQp3TjOl0BiOktW1CiJL6fGYc0e_tspN5GOhNsHV6aVHbc17RvOf8CVQWG0bA5-0cm2xfOTBVQcNu3Ip-y66D7gx_XEYzmmNyU0Gn1qpeJ-j9tOijGVbZ4">
+</div>
+</div>
+</header>
+<main class="px-md pt-lg pb-32 space-y-lg">
+<!-- Dashboard Welcome -->
+<section>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background">System Overview</h2>
+<p class="font-body-sm text-on-surface-variant">Real-time nominee &amp; identity metrics</p>
+</section>
+<!-- Stats Cards Bento-ish Stack -->
+<section class="grid grid-cols-1 gap-md">
+<!-- Total Nominees -->
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-primary bg-primary-fixed p-sm rounded-lg">group</span>
+<span class="text-emerald-600 font-label-md bg-emerald-50 px-2 py-0.5 rounded-full flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-0.5">trending_up</span>+12%
+                    </span>
+</div>
+<div class="font-label-md text-on-surface-variant mb-xs">Total Nominees</div>
+<div class="font-headline-lg text-headline-lg">14,284</div>
+</div>
+<!-- Verified Identities -->
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-secondary bg-secondary-fixed p-sm rounded-lg">verified_user</span>
+<span class="text-primary font-label-md bg-primary-fixed px-2 py-0.5 rounded-full">98.2%</span>
+</div>
+<div class="font-label-md text-on-surface-variant mb-xs">Verified Identities</div>
+<div class="font-headline-lg text-headline-lg">13,902</div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<!-- Partner Integrations -->
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm">
+<div class="font-label-md text-on-surface-variant mb-xs">Partners</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile">86</div>
+<div class="mt-xs text-emerald-600 font-label-md">Active</div>
+</div>
+<!-- Pending Requests -->
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm">
+<div class="font-label-md text-on-surface-variant mb-xs">Pending</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile">24</div>
+<div class="mt-xs text-error font-label-md">Urgent</div>
+</div>
+</div>
+</section>
+<!-- Identity Health (Circular Progress) -->
+<section class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm">
+<h3 class="font-title-md text-title-md mb-lg">Identity Health</h3>
+<div class="flex items-center gap-xl">
+<div class="relative w-24 h-24 rounded-full circular-progress flex items-center justify-center">
+<div class="w-20 h-20 bg-surface-container-lowest rounded-full flex items-center justify-center">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary">94%</span>
+</div>
+</div>
+<div class="flex-1 space-y-md">
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-sm text-on-surface-variant">Biometric</span>
+<span class="font-label-md text-on-surface">12,400</span>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[82%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-sm text-on-surface-variant">Document</span>
+<span class="font-label-md text-on-surface">1,502</span>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[18%]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-lg pt-md border-t border-outline-variant text-center">
+<span class="font-label-md text-primary bg-primary-fixed px-3 py-1 rounded-full">Secure Score: 94</span>
+</div>
+</section>
+<!-- Identity Status Bar Chart -->
+<section class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-title-md text-title-md">Identity Status</h3>
+<button class="flex items-center gap-xs font-label-md text-on-surface-variant hover:text-primary">
+                    Last 30 Days <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+<div class="flex items-end justify-between h-40 gap-base px-2"><div class="flex flex-col items-center flex-1">
+<div class="w-full bg-primary rounded-t-sm h-[65%] chart-bar"></div>
+<span class="font-label-md mt-sm text-[10px]">W1</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-primary rounded-t-sm h-[45%] chart-bar"></div>
+<span class="font-label-md mt-sm text-[10px]">W2</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-primary rounded-t-sm h-[90%] chart-bar"></div>
+<span class="font-label-md mt-sm text-[10px]">W3</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-primary rounded-t-sm h-[55%] chart-bar"></div>
+<span class="font-label-md mt-sm text-[10px]">W4</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-primary rounded-t-sm h-[75%] chart-bar"></div>
+<span class="font-label-md mt-sm text-[10px]">W5</span>
+</div></div>
+</section>
+<!-- Partner Integrations -->
+<section class="space-y-md">
+<div class="flex justify-between items-center">
+<h3 class="font-title-md text-title-md">Active Partner Integrations</h3>
+<a class="font-label-md text-primary hover:underline transition-colors" href="#">View All</a>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex items-center justify-center overflow-hidden">
+<img alt="Partner Logo" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCogb_1np09TSnuRuBFHe8w9sjPV8LkcwnBTGp-_vI2j2C_0AQtrGeWopAQ-UKzd7kEmRV8rX9MNTVOKKARF3-Wf9IB5_k16SstoV0R3X0yU9HPj8R3OxOOyV1WyG0Cj3cGw21wJv7vib9DVkz3ZSkcVzw6f-mvmIgF4M7rsqlKP3kd4_5Mxvtp42ehly_IXP-MqWlVteUvmZnAGBVzJOygAljIIsZyyCkMH6xkSscWyysq-cXTLGPY3M1i7QyA1zbGra8usXJViq4">
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-body-md font-semibold text-on-surface">Apex Financial</h4>
+<span class="font-label-md px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Live</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">OAuth 2.0 / API</p>
+<p class="font-label-md text-[10px] text-outline mt-1">Last Sync: 2 mins ago</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex items-center gap-md opacity-80">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex items-center justify-center overflow-hidden">
+<img alt="Partner Logo" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBALNtwcA15e8vkvOYw35jQm_rY2Beh-6v2X2ON8JLjvQU8XR34jfKHa1xJQe13C4QIrcYKxE6R6_rHIIPQriV8UJ8pHLKl0StNuFc3twn17N7gq6MnqfxIZmxDT1ZsJuG6yhfBU26Z5SXdpJDpd0ZcfJDIxCdRXM517mwVtGlHj0UUUX7ET3ZWlPxjIsWPjO49JcPv4AAirs1moFx0eQZcA_46k8gyO2_bU3sCn4arXBlCt7fA0iJkLq4q0R8ral0W1n2h1V6jp1c">
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-body-md font-semibold text-on-surface">Vanguard Trust</h4>
+<span class="font-label-md px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Live</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">Webhook / API</p>
+<p class="font-label-md text-[10px] text-outline mt-1">Last Sync: 12 mins ago</p>
+</div>
+</div>
+</section>
+<!-- Recent Activity Timeline -->
+<section class="space-y-md">
+<h3 class="font-title-md text-title-md">Recent Activity</h3>
+<div class="space-y-lg relative timeline-line">
+<!-- Activity Item 1 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-4 h-4 rounded-full bg-primary flex items-center justify-center ring-4 ring-primary/10">
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+</div>
+<div>
+<p class="font-body-sm text-on-surface">
+<span class="font-semibold">John Doe</span> added as a new nominee by <span class="font-semibold text-primary">Vanguard Trust</span>.
+                        </p>
+<p class="font-label-md text-[11px] text-outline mt-1">2 mins ago</p>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-4 h-4 rounded-full bg-secondary flex items-center justify-center ring-4 ring-secondary/10">
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+</div>
+<div>
+<p class="font-body-sm text-on-surface">
+<span class="font-semibold">System Update:</span> Identity policy v4.2 successfully deployed to all partner nodes.
+                        </p>
+<p class="font-label-md text-[11px] text-outline mt-1">2 mins ago</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full mt-auto mb-16 border-t border-outline-variant flex flex-col items-center gap-base py-lg px-gutter w-full text-center bg-surface-container-low">
+<div class="flex gap-lg mb-sm">
+<a class="font-body-sm text-on-surface-variant hover:underline hover:text-primary transition-opacity duration-200" href="#">Help Center</a>
+<a class="font-body-sm text-on-surface-variant hover:underline hover:text-primary transition-opacity duration-200" href="#">Logout</a>
+</div>
+<p class="font-body-sm text-on-surface-variant">© 2024 SecureNominee. All rights reserved.</p>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface-container-lowest border-t border-outline-variant shadow-lg rounded-t-xl">
+<!-- Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">dashboard</span>
+<span class="font-label-md text-[10px]">Dashboard</span>
+</a>
+<!-- Nominees -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-[10px]">Nominees</span>
+</a>
+<!-- Partners -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined">handshake</span>
+<span class="font-label-md text-[10px]">Partners</span>
+</a>
+<!-- Settings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-[10px]">Settings</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for bar chart animation on scroll
+        const bars = document.querySelectorAll('.chart-bar');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.height = entry.target.dataset.height || entry.target.style.height;
+                }
+            });
+        }, { threshold: 0.5 });
+
+        bars.forEach(bar => {
+            // Save current height and set to 0 initially
+            const targetHeight = bar.style.height;
+            bar.dataset.height = targetHeight;
+            bar.style.height = '0';
+            observer.observe(bar);
+        });
+    </script>
+
+
+</body></html>

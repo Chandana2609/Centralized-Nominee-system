@@ -1,0 +1,290 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Granted Access Dashboard - SecureNominee</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#dad7ff",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "inverse-surface": "#2a313d",
+                    "secondary-fixed": "#eaddff",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-dim": "#d3daea",
+                    "on-error-container": "#93000a",
+                    "secondary": "#712ae2",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#c7c4d8",
+                    "on-surface": "#151c27",
+                    "secondary-container": "#8a4cfc",
+                    "on-surface-variant": "#464555",
+                    "surface": "#f9f9ff",
+                    "primary-container": "#4f46e5",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "tertiary-container": "#006693",
+                    "surface-tint": "#4d44e3",
+                    "surface-container-high": "#e2e8f8",
+                    "on-secondary-container": "#fffbff",
+                    "background": "#f9f9ff",
+                    "on-tertiary-fixed": "#001e2f",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#25005a",
+                    "surface-variant": "#dce2f3",
+                    "tertiary": "#004d70",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#c9e6ff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#777587",
+                    "on-tertiary-fixed-variant": "#004c6e",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#dce2f3",
+                    "surface-container-low": "#f0f3ff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#b8e0ff",
+                    "primary-fixed": "#e2dfff",
+                    "primary": "#3525cd",
+                    "on-primary-fixed": "#0f0069",
+                    "tertiary-fixed-dim": "#89ceff",
+                    "on-background": "#151c27",
+                    "inverse-primary": "#c3c0ff",
+                    "surface-bright": "#f9f9ff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "surface-container": "#e7eefe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "3xl": "64px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "2xl": "48px",
+                    "lg": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-md": ["Hanken Grotesk"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f9f9ff;
+        }
+        .custom-glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-surface shadow-sm">
+<div class="flex items-center gap-3">
+<button class="transition-all duration-200 active:scale-95 text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">SecureNominee</h1>
+</div>
+<div class="h-10 w-10 rounded-full bg-surface-container-high border-2 border-primary overflow-hidden transition-all duration-200 active:scale-95">
+<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="A professional close-up headshot of a corporate partner administrator with a friendly expression. The lighting is bright and clean, characteristic of a high-end enterprise SaaS platform. The background is a soft-focus office environment with hints of indigo and slate blue, maintaining a consistent corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjICz6tuS9WdPslh4eRFXPLSeivbZaxQXN_nQRjZ7ODx2bSAs4bLecm6kXypvU4oO6jCJmfXssibj-accGi7e9u0-FhxtfdUH5XPTfq4gFVYJ6RjoraX-FvTgY2CIKk2w2C-rNr5IlBucXtdbYTW-VPHAW98lwfhdR-aegus65hUgh2msOI_lONYJmSKegIvWPEI8zlkSjHIRRksJyOPlzbOqsIGWiV-u2PSrBUGbA7iu2e05_QCWN9NCG1w_Oe2FfUiFPcxLLRTk">
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-4 max-w-md mx-auto">
+<!-- Welcome Header -->
+<section class="mb-6">
+<h2 class="font-title-md text-title-md text-on-surface mb-1">Granted Access</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Review and manage active nominee permissions.</p>
+</section>
+<!-- Stacked Stats Cards -->
+<section class="grid grid-cols-1 gap-4 mb-8">
+<div class="p-md bg-surface-container-low border border-outline-variant rounded-xl shadow-sm flex items-center justify-between transition-all duration-200 active:scale-[0.98]">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">TOTAL NOMINEES</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-primary">24</p>
+</div>
+<div class="h-12 w-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+</div>
+<div class="p-md bg-surface-container-low border border-outline-variant rounded-xl shadow-sm flex items-center justify-between transition-all duration-200 active:scale-[0.98]">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">PENDING RENEWAL</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-secondary">08</p>
+</div>
+<div class="h-12 w-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">history</span>
+</div>
+</div>
+</section>
+<!-- Search & Filter -->
+<div class="relative mb-6">
+<div class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-full py-3 pl-10 pr-4 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all duration-200 font-body-sm text-body-sm" placeholder="Search nominees..." type="text">
+</div>
+<!-- Nominee List -->
+<section class="space-y-3">
+<div class="flex justify-between items-center px-2 mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant">ACTIVE PARTNERS</span>
+<button class="text-primary font-label-md text-label-md">SEE ALL</button>
+</div>
+<!-- List Item 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-center gap-4 transition-all duration-200 active:bg-surface-container-low">
+<div class="h-12 w-12 rounded-full bg-surface-container-highest flex-shrink-0 flex items-center justify-center text-primary overflow-hidden">
+<img alt="Nominee" class="w-full h-full object-cover" data-alt="A professional portrait of a tech professional in a modern office. The lighting is cool and balanced, with a palette dominated by indigo and soft grays. The image conveys authority and reliability, fitting for a verified nominee in a secure corporate dashboard environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBma4MQoeYB3n1iuxaQAHAkQtK1W56K9pqGrBMHHQN-OiwPwYTGB5lbcTxWROuMLIAKjr5ixVpFkeME5WXF0zIWyadvoJrMuemaqHzXPjaoYiG4pQjDKWbTgZYIuw3avjZ3Ai2Y1irJWLmAce3AcpHLWeJBCNMxN42fiLsUTLlzGOS5Ypl0Y9XnwlNPPSb1QA-FQUFjl7zMLsN2obK_P7LtO33AY9PYFlHcRY_HnxlOWcQp4GIG72QyUfq0qfcqi44U-vAWa4z-f2c">
+</div>
+<div class="flex-grow">
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Elena Rodriguez</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fully Verified</span>
+</div>
+</div>
+<button class="h-10 w-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<!-- List Item 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-center gap-4 transition-all duration-200 active:bg-surface-container-low">
+<div class="h-12 w-12 rounded-full bg-surface-container-highest flex-shrink-0 flex items-center justify-center text-primary overflow-hidden">
+<img alt="Nominee" class="w-full h-full object-cover" data-alt="A clean, professional headshot of a mature businessman in a minimalist setting. The visual style is crisp and modern with soft shadows and high clarity. The color tones are neutral with a hint of deep blue, ensuring trust and professionalism in an enterprise SaaS dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu3jVfDGtvfEv0EWrKRRtUfWGxJHu42mNBJi_KJbOBAcZSppjRS16kE4RIPtrVv8gWeqvTG0ohdOhaq9YgXKnhe8yWsLJp40JfS1yjHOMw74vOtk6_cU5BhfE6OqMBhki6YmF3ERmwv_icSQ9bh4jH7Qy3ZGkKsYVSLqsGZ1467AJeWlNaTdQsTTw9WsGOwBkW6WW-DDdx84cSbQVTmxhqx3sHnsAg0ko8xB56Pe8EYlZF5Wi5GbVnVCZaL-y8lj6k4wNSYHHtkv4">
+</div>
+<div class="flex-grow">
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Marcus Thorne</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fully Verified</span>
+</div>
+</div>
+<button class="h-10 w-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<!-- List Item 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-center gap-4 transition-all duration-200 active:bg-surface-container-low">
+<div class="h-12 w-12 rounded-full bg-surface-container-highest flex-shrink-0 flex items-center justify-center text-primary overflow-hidden">
+<img alt="Nominee" class="w-full h-full object-cover" data-alt="A high-quality professional portrait of a female executive. She is posed against a clean, architectural background that suggests a modern financial district. The overall lighting is bright and authoritative, utilizing a professional palette of slate and indigo to communicate trust and high-stakes reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy4LmpuF9rjj-cR769QzGlUuzaSYGc6kT2C3LnBjVs5z5P2Q1ALH1dW7fNzaWcfSgQCSziJLTjJNjpOfRgf48jKiEG8ohvYGTjfiGg9vRu31sxgX2iWelg4d0sSd0jILJoG4WKaLxXuW5nk-8IwAXm9F0gLg8wiFRnIbKGwjKAlVdYMQjV7SQnrFjz9T0jbQIVtgsiraTyGWmSH7KlacOzsVhTd7ycCchu3jy_gZLKPNsJUmVr73ko9Awd05bgkMo41kAlzuSrRoo">
+</div>
+<div class="flex-grow">
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Sarah Jenkins</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-secondary">pending</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Renewal Pending</span>
+</div>
+</div>
+<button class="h-10 w-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<!-- List Item 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-center gap-4 transition-all duration-200 active:bg-surface-container-low">
+<div class="h-12 w-12 rounded-full bg-surface-container-highest flex-shrink-0 flex items-center justify-center text-primary overflow-hidden">
+<img alt="Nominee" class="w-full h-full object-cover" data-alt="A portrait of a male corporate partner in business casual attire. The setting is a contemporary coworking space with natural light and clean lines. The image emphasizes a professional yet approachable aesthetic, aligned with modern SaaS enterprise standards and corporate indigo color schemes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgrPnA-lPqdTL5osaXlc8YzbtfV2wmch5gYEMlA2L83iubQ8IcoQ9F0bSvUz6AdrJF_3rY5IqZlCokyBPUgMwD73K6pg9g8X473_xbmVZ5Xt6lI2P1V6qLOyJChJzHCRoouRGOjgWceNBZmZHx3wa8vxDkMOFOJs_pMk17danELfNfGj4Cmzae5N5qRvxX7PxuN0iJxAiSauiJDrix5j1XTUfYVYHGOjR9NvaBX8hxEC__vcYOkjGq4Ik1vcMmjXN3UPueN_q2dsU">
+</div>
+<div class="flex-grow">
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Julian Vane</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fully Verified</span>
+</div>
+</div>
+<button class="h-10 w-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</section>
+<!-- Floating Action Button for Add -->
+<div class="fixed bottom-24 right-4">
+<button class="h-14 w-14 rounded-2xl bg-primary-container text-on-primary-container shadow-xl flex items-center justify-center transition-all duration-200 active:scale-90 active:shadow-md">
+<span class="material-symbols-outlined text-[28px]">person_add</span>
+</button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 border-t border-outline-variant bg-surface">
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">person_add</span>
+<span class="font-label-md text-label-md mt-1">Registration</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-md text-label-md mt-1">Requests</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl p-2 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-md text-label-md mt-1">Granted</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md mt-1">Audit</span>
+</button>
+</nav>
+<script>
+        // Micro-interactions for list items and buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Haptic feedback simulation
+                if (window.navigator && window.navigator.vibrate) {
+                    window.navigator.vibrate(10);
+                }
+            });
+        });
+
+        // Simple scroll shadow for TopAppBar
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>

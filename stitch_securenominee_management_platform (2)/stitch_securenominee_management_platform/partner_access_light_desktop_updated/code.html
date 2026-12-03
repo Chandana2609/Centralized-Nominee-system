@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Partner Access | SecureNominee</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#25005a",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#4f46e5",
+                    "outline-variant": "#c7c4d8",
+                    "on-tertiary-fixed-variant": "#004c6e",
+                    "on-tertiary-fixed": "#001e2f",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "surface-container-highest": "#dce2f3",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#ebf1ff",
+                    "tertiary": "#004d70",
+                    "surface-dim": "#d3daea",
+                    "secondary-fixed": "#eaddff",
+                    "primary-fixed": "#e2dfff",
+                    "on-primary-fixed": "#0f0069",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#e2e8f8",
+                    "surface-variant": "#dce2f3",
+                    "surface-bright": "#f9f9ff",
+                    "secondary-container": "#8a4cfc",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#89ceff",
+                    "on-surface-variant": "#464555",
+                    "inverse-surface": "#2a313d",
+                    "outline": "#777587",
+                    "inverse-primary": "#c3c0ff",
+                    "error-container": "#ffdad6",
+                    "secondary": "#712ae2",
+                    "surface": "#f9f9ff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "surface-tint": "#4d44e3",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "tertiary-fixed": "#c9e6ff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-secondary-container": "#fffbff",
+                    "primary": "#3525cd",
+                    "surface-container-low": "#f0f3ff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#006693",
+                    "on-primary-container": "#dad7ff",
+                    "on-tertiary-container": "#b8e0ff",
+                    "background": "#f9f9ff",
+                    "on-primary": "#ffffff",
+                    "on-surface": "#151c27",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#e7eefe",
+                    "on-background": "#151c27"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "2xl": "48px",
+                    "lg": "24px",
+                    "container-max": "1280px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "3xl": "64px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "title-md": ["Hanken Grotesk"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #3525cd;
+        }
+        .toggle-checkbox:checked + .toggle-label .toggle-dot {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- SideNavBar (Fixed) -->
+<aside class="hidden md:flex flex-col h-screen w-72 fixed left-0 top-0 bg-surface-container border-r border-outline-variant z-50">
+<div class="px-lg py-xl">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">SecureNominee</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">Enterprise Admin</p>
+</div>
+<nav class="flex-grow mt-lg">
+<a class="flex items-center gap-md text-on-surface-variant px-lg py-md hover:bg-surface-container-high transition-all duration-200 ease-in-out cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-lg py-md hover:bg-surface-container-high transition-all duration-200 ease-in-out cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">Nominees</span>
+</a>
+<a class="flex items-center gap-md bg-secondary-fixed text-primary border-l-4 border-primary px-lg py-md transition-all duration-200 ease-in-out cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="handshake" style="font-variation-settings: 'FILL' 1;">handshake</span>
+<span class="font-label-md text-label-md">Partner Access</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-lg py-md hover:bg-surface-container-high transition-all duration-200 ease-in-out cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant py-lg">
+<a class="flex items-center gap-md text-on-surface-variant px-lg py-md hover:bg-surface-container-high transition-all duration-200 cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-lg py-md hover:bg-surface-container-high transition-all duration-200 cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-72 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 px-gutter w-full sticky top-0 z-40 bg-surface border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-md max-w-md w-full">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container transition-all" placeholder="Search partners or services..." type="text"/>
+<span class="hidden md:block absolute right-3 top-1/2 -translate-y-1/2 font-label-md text-outline">⌘K</span>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button class="relative p-2 rounded-full hover:bg-primary-fixed transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-sm cursor-pointer hover:bg-primary-fixed p-1 pr-3 rounded-full transition-colors">
+<img alt="User Account Profile" class="w-8 h-8 rounded-full border border-primary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOBQ7yFUSin6N_z_i0B7qKqoWBx7zyhss3xfkW796YtJqt8A9M9wmeNA32aBTz1-Vg-hrVWJv3YerF6k_bfOegSbwfQwiBs7fCR8S5D9153S-NodF_tZJ9SplFjEMh4GdCRB8Sjn1ARKcxa2P2rmXjKmnpaIq4142mBi809vSlC_rXdj-rZd9N7I1D5_wbFZKrt6xhGl4DglAj3e3KrNYajHNk2YMEdK9UpH84OBDWeLbqMul2uEloj4DOgaTCHlHGJ2rocQI3jD4"/>
+<span class="font-label-md text-on-surface font-bold">Admin Portal</span>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-gutter max-w-[1280px] mx-auto w-full flex-grow">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-2xl">
+<div>
+<h2 class="font-display-lg text-headline-lg text-primary">Partner Access Management</h2>
+<p class="font-body-lg text-on-surface-variant mt-xs">Securely control data sharing with verified enterprise financial and legal partners.</p>
+</div>
+<button class="flex items-center gap-sm bg-primary text-on-primary px-lg py-md rounded-lg font-bold hover:brightness-90 transition-all active:scale-95 shadow-md">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    Connect New Partner
+                </button>
+</div>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-2xl">
+<!-- Left Column: Active Integrations -->
+<div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-title-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="verified">verified</span>
+                            Active Integrations
+                        </h3>
+<span class="font-label-md text-primary bg-primary-fixed px-sm py-xs rounded">3 Total</span>
+</div>
+<div class="space-y-md">
+<!-- Partner Row 1 -->
+<div class="flex items-center justify-between p-md bg-background border border-outline-variant rounded-lg hover:border-primary transition-all">
+<div class="flex items-center gap-lg">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center border border-outline-variant p-2">
+<span class="material-symbols-outlined text-secondary text-2xl" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<h4 class="font-title-md text-on-surface">Banking App</h4>
+<div class="flex items-center gap-xs text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm" data-icon="sync">sync</span>
+                                        Last sync: 12 mins ago
+                                    </div>
+</div>
+</div>
+<div class="flex items-center gap-xl">
+<div class="text-right hidden sm:block">
+<span class="font-label-md text-on-surface-variant block">Permissions</span>
+<span class="font-body-sm text-on-surface">Read/Write Transactions</span>
+</div>
+<div class="flex flex-col items-end gap-xs">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer toggle-checkbox" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer transition-all toggle-label">
+<div class="absolute top-[2px] left-[2px] bg-white border-gray-300 border rounded-full h-5 w-5 transition-all toggle-dot"></div>
+</div>
+</label>
+<span class="text-[10px] uppercase font-bold text-primary">Grant Access</span>
+</div>
+</div>
+</div>
+<!-- Partner Row 2 -->
+<div class="flex items-center justify-between p-md bg-background border border-outline-variant rounded-lg hover:border-primary transition-all">
+<div class="flex items-center gap-lg">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center border border-outline-variant p-2">
+<span class="material-symbols-outlined text-tertiary text-2xl" data-icon="analytics">analytics</span>
+</div>
+<div>
+<h4 class="font-title-md text-on-surface">Equity Platform</h4>
+<div class="flex items-center gap-xs text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm" data-icon="sync">sync</span>
+                                        Last sync: 2 hours ago
+                                    </div>
+</div>
+</div>
+<div class="flex items-center gap-xl">
+<div class="text-right hidden sm:block">
+<span class="font-label-md text-on-surface-variant block">Permissions</span>
+<span class="font-body-sm text-on-surface">Portfolio Ledger Access</span>
+</div>
+<div class="flex flex-col items-end gap-xs">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer toggle-checkbox" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer transition-all toggle-label">
+<div class="absolute top-[2px] left-[2px] bg-white border-gray-300 border rounded-full h-5 w-5 transition-all toggle-dot"></div>
+</div>
+</label>
+<span class="text-[10px] uppercase font-bold text-primary">Grant Access</span>
+</div>
+</div>
+</div>
+<!-- Partner Row 3 -->
+<div class="flex items-center justify-between p-md bg-background border border-outline-variant rounded-lg hover:border-primary transition-all opacity-80">
+<div class="flex items-center gap-lg">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center border border-outline-variant p-2">
+<span class="material-symbols-outlined text-error text-2xl" data-icon="policy">policy</span>
+</div>
+<div>
+<h4 class="font-title-md text-on-surface">Insurance Portal</h4>
+<div class="flex items-center gap-xs text-error font-label-md">
+<span class="material-symbols-outlined text-sm" data-icon="error_outline">error_outline</span>
+                                        Access Revoked
+                                    </div>
+</div>
+</div>
+<div class="flex items-center gap-xl">
+<div class="text-right hidden sm:block">
+<span class="font-label-md text-on-surface-variant block">Permissions</span>
+<span class="font-body-sm text-outline">None</span>
+</div>
+<div class="flex flex-col items-end gap-xs">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-checkbox" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer transition-all toggle-label">
+<div class="absolute top-[2px] left-[2px] bg-white border-gray-300 border rounded-full h-5 w-5 transition-all toggle-dot"></div>
+</div>
+</label>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Revoke Access</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Integration Gallery -->
+<div class="md:col-span-4 bg-surface-container-high rounded-xl p-lg border border-outline-variant shadow-sm relative overflow-hidden">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary-container opacity-10 rounded-full blur-3xl"></div>
+<h3 class="font-title-md text-on-surface mb-lg">Integration Gallery</h3>
+<div class="grid grid-cols-2 gap-md">
+<div class="aspect-square bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col items-center justify-center gap-xs hover:border-primary cursor-pointer transition-all">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="cloud">cloud</span>
+<span class="font-label-md text-center">Cloud Vault</span>
+</div>
+<div class="aspect-square bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col items-center justify-center gap-xs hover:border-primary cursor-pointer transition-all">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-md text-center">Crypto Hub</span>
+</div>
+<div class="aspect-square bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col items-center justify-center gap-xs hover:border-primary cursor-pointer transition-all">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="gavel">gavel</span>
+<span class="font-label-md text-center">Legal Docs</span>
+</div>
+<div class="aspect-square bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col items-center justify-center gap-xs hover:border-primary cursor-pointer transition-all">
+<span class="material-symbols-outlined text-outline text-3xl" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-md text-center">Explore All</span>
+</div>
+</div>
+<div class="mt-xl bg-primary-fixed p-md rounded-lg border border-primary-container">
+<p class="font-label-md text-primary font-bold">API Access Ready</p>
+<p class="text-[12px] text-on-surface-variant mt-1 leading-tight">Your enterprise API key is active. Integrate custom partners through our Dev Portal.</p>
+<button class="mt-md text-[12px] font-bold text-primary flex items-center gap-1 hover:underline">
+                            Developer Docs <span class="material-symbols-outlined text-[14px]" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Recent Access Activity -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden shadow-sm mb-2xl">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface">
+<h3 class="font-title-md text-on-surface">Recent Access Activity</h3>
+<button class="text-primary font-bold font-label-md hover:bg-primary-fixed px-sm py-xs rounded transition-colors">View Full Audit Trail</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-highest">
+<tr>
+<th class="px-lg py-md font-label-md text-on-surface-variant uppercase tracking-wider">Partner</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant uppercase tracking-wider">Action</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant uppercase tracking-wider">Timestamp</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-white transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="account_balance">account_balance</span>
+<span class="font-body-md font-medium">Banking App</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">Data Fetch (Transaction Ledger)</td>
+<td class="px-lg py-md font-label-md text-outline">Oct 24, 2023 14:22:01</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">SUCCESS</span>
+</td>
+</tr>
+<tr class="hover:bg-white transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="analytics">analytics</span>
+<span class="font-body-md font-medium">Equity Platform</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">Automatic Re-sync</td>
+<td class="px-lg py-md font-label-md text-outline">Oct 24, 2023 12:45:12</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">SUCCESS</span>
+</td>
+</tr>
+<tr class="hover:bg-white transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-error text-sm" data-icon="policy">policy</span>
+<span class="font-body-md font-medium">Insurance Portal</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">Manual Revocation</td>
+<td class="px-lg py-md font-label-md text-outline">Oct 23, 2023 18:30:45</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">DISABLED</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="mt-auto px-gutter py-xl border-t border-outline-variant bg-surface-container-low">
+<div class="max-w-[1280px] mx-auto w-full flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<div>
+<p class="font-label-md text-on-surface font-bold">End-to-End Encryption Enabled</p>
+<p class="text-[12px] text-on-surface-variant">All partner data transmissions are secured with AES-256 protocols.</p>
+</div>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-md text-on-surface-variant hover:text-primary" href="#">Privacy Policy</a>
+<a class="font-label-md text-on-surface-variant hover:text-primary" href="#">Compliance</a>
+<a class="font-label-md text-on-surface-variant hover:text-primary" href="#">API Status</a>
+</div>
+</div>
+</footer>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('.toggle-checkbox').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const row = this.closest('.flex.items-center.justify-between');
+                const label = row.querySelector('.text-\\[10px\\]');
+                if (this.checked) {
+                    row.classList.remove('opacity-80');
+                    label.textContent = 'Grant Access';
+                    label.classList.remove('text-on-surface-variant');
+                    label.classList.add('text-primary');
+                } else {
+                    row.classList.add('opacity-80');
+                    label.textContent = 'Revoke Access';
+                    label.classList.remove('text-primary');
+                    label.classList.add('text-on-surface-variant');
+                }
+            });
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('input[type="text"]').focus();
+            }
+        });
+    </script>
+</body></html>

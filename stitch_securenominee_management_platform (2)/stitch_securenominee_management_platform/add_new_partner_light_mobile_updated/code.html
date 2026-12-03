@@ -1,0 +1,309 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Authorize New Partner | SecureNominee</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-overlay {
+            backdrop-filter: blur(8px);
+            background: rgba(249, 249, 255, 0.8);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c7c4d8;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#004d70",
+                      "on-primary-fixed": "#0f0069",
+                      "outline-variant": "#c7c4d8",
+                      "tertiary-fixed": "#c9e6ff",
+                      "tertiary-fixed-dim": "#89ceff",
+                      "surface-tint": "#4d44e3",
+                      "surface-variant": "#dce2f3",
+                      "surface-container-highest": "#dce2f3",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "secondary": "#712ae2",
+                      "on-surface": "#151c27",
+                      "surface-container": "#e7eefe",
+                      "on-background": "#151c27",
+                      "surface-dim": "#d3daea",
+                      "secondary-fixed": "#eaddff",
+                      "primary-fixed": "#e2dfff",
+                      "outline": "#777587",
+                      "secondary-container": "#8a4cfc",
+                      "on-tertiary-fixed-variant": "#004c6e",
+                      "on-tertiary-container": "#b8e0ff",
+                      "tertiary-container": "#006693",
+                      "inverse-primary": "#c3c0ff",
+                      "background": "#f9f9ff",
+                      "surface": "#f9f9ff",
+                      "inverse-on-surface": "#ebf1ff",
+                      "surface-bright": "#f9f9ff",
+                      "surface-container-high": "#e2e8f8",
+                      "on-tertiary-fixed": "#001e2f",
+                      "on-secondary-container": "#fffbff",
+                      "on-secondary-fixed": "#25005a",
+                      "surface-container-low": "#f0f3ff",
+                      "surface-container-lowest": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "error": "#ba1a1a",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "on-error": "#ffffff",
+                      "secondary-fixed-dim": "#d2bbff",
+                      "on-primary": "#ffffff",
+                      "primary-container": "#4f46e5",
+                      "on-primary-container": "#dad7ff",
+                      "inverse-surface": "#2a313d",
+                      "primary": "#3525cd",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#464555",
+                      "on-secondary-fixed-variant": "#5a00c6",
+                      "on-secondary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "2xl": "48px",
+                      "lg": "24px",
+                      "container-max": "1440px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "gutter": "24px",
+                      "sm": "8px",
+                      "3xl": "64px",
+                      "xl": "32px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Hanken Grotesk"],
+                      "title-md": ["Hanken Grotesk"],
+                      "label-md": ["JetBrains Mono"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg-mobile": ["Hanken Grotesk"],
+                      "display-lg": ["Hanken Grotesk"],
+                      "body-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-hidden">
+<!-- BACKGROUND DASHBOARD (Simulated/Blurred) -->
+<div class="fixed inset-0 z-0 flex flex-col pointer-events-none opacity-40 blur-sm">
+<!-- Shared TopAppBar Component -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-surface dark:bg-inverse-surface shadow-sm">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">SecureNominee</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="Partner Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVp1WAR5RzHxif6AmLG1HY65YoVmDG76sYRRLiVWYLoznNMUOB7oK62nKjcSOyDRIz3eryIzH6IKtHoH1-jrh1A9uHm4jkWDY2hseB0wK1iqyJiuP2Zkol4LysvOKfykYhulwQ5YgLbsxCe8v6I3TPnLBlhLRvGdo_BHj8MhohNiOKzc9qvg_UhlgZxyshkTqD9YXntSbVU0OMOllfH3F9cWjm1RHzgPJhtRAQvEvj1RFCjzF90inTf1QmZTB4UMsdsnFFyTUcyy4">
+</div>
+</header>
+<main class="mt-16 p-4 space-y-6">
+<div class="space-y-2">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile">Partner Access Management</h2>
+<p class="text-on-surface-variant font-body-sm">Overview of authorized enterprise integrations</p>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded bg-white flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<p class="font-title-md text-on-surface">Global FinCorp</p>
+<p class="text-label-md text-on-surface-variant">BANKING</p>
+</div>
+</div>
+<span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded-full font-bold">ACTIVE</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded bg-white flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined" data-icon="fingerprint">fingerprint</span>
+</div>
+<div>
+<p class="font-title-md text-on-surface">ID Shield Pro</p>
+<p class="text-label-md text-on-surface-variant">IDENTITY</p>
+</div>
+</div>
+<span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded-full font-bold">ACTIVE</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- MODAL OVERLAY -->
+<div class="fixed inset-0 z-[100] flex items-end sm:items-center justify-center glass-overlay">
+<!-- MODAL CONTAINER (Animated Slide Up) -->
+<div class="w-full max-w-lg bg-surface shadow-2xl rounded-t-3xl sm:rounded-3xl border border-outline-variant overflow-hidden flex flex-col max-h-[813px] transition-transform duration-300 translate-y-0" id="authorizeModal">
+<!-- MODAL HEADER -->
+<div class="px-6 py-5 border-b border-outline-variant flex justify-between items-start">
+<div class="space-y-1">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Authorize New Partner</h2>
+<p class="font-body-sm text-on-surface-variant leading-tight">Select and configure a new enterprise-level integration</p>
+</div>
+<button class="p-2 -mr-2 hover:bg-surface-container rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- MODAL CONTENT (Scrollable) -->
+<div class="flex-1 overflow-y-auto px-6 py-6 space-y-8 custom-scrollbar">
+<!-- SECTION 1: SELECT CATEGORY -->
+<section class="space-y-4">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Select Category</h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center gap-3 p-3 rounded-xl border border-primary bg-primary-container/10 text-primary transition-all">
+<span class="material-symbols-outlined text-xl" data-icon="account_balance">account_balance</span>
+<span class="font-body-md font-medium">Banking</span>
+</button>
+<button class="flex items-center gap-3 p-3 rounded-xl border border-outline-variant hover:border-outline transition-all active:scale-95">
+<span class="material-symbols-outlined text-xl" data-icon="fingerprint">fingerprint</span>
+<span class="font-body-md font-medium">Identity</span>
+</button>
+<button class="flex items-center gap-3 p-3 rounded-xl border border-outline-variant hover:border-outline transition-all active:scale-95">
+<span class="material-symbols-outlined text-xl" data-icon="gavel">gavel</span>
+<span class="font-body-md font-medium">Legal</span>
+</button>
+<button class="flex items-center gap-3 p-3 rounded-xl border border-outline-variant hover:border-outline transition-all active:scale-95">
+<span class="material-symbols-outlined text-xl" data-icon="shield">shield</span>
+<span class="font-body-md font-medium">Insurance</span>
+</button>
+</div>
+</section>
+<!-- FORM FIELDS -->
+<section class="space-y-6">
+<!-- Partner Name Search -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase">Partner Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-body-md text-on-surface" placeholder="Search enterprise partners..." type="text">
+</div>
+</div>
+<!-- Integration Environment Toggle -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase">Integration Environment</label>
+<div class="flex p-1 bg-surface-container rounded-xl">
+<button class="flex-1 py-2 text-center rounded-lg font-body-sm font-medium transition-all bg-white shadow-sm text-primary" id="toggleSandbox" onclick="toggleEnv('sandbox')">Sandbox</button>
+<button class="flex-1 py-2 text-center rounded-lg font-body-sm font-medium transition-all text-on-surface-variant" id="toggleProd" onclick="toggleEnv('prod')">Production</button>
+</div>
+</div>
+<!-- API Key Textarea -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase">API Key / Client ID</label>
+<textarea class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-label-md text-on-surface resize-none" placeholder="Enter provided credentials..." rows="3"></textarea>
+</div>
+<!-- Data Permissions Toggle -->
+</section>
+</div>
+<!-- MODAL FOOTER -->
+<div class="px-6 py-5 bg-surface border-t border-outline-variant flex flex-col gap-3"><div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant flex items-center justify-between gap-4 mb-4">
+<div class="space-y-1">
+<p class="font-body-md font-semibold text-on-surface">Data Permissions</p>
+<p class="font-body-sm text-on-surface-variant leading-tight">Enable full read/write access for this integration</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value="">
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<button class="w-full py-4 bg-primary text-white rounded-xl font-body-md font-semibold hover:bg-primary/90 transition-all active:scale-[0.98] shadow-lg shadow-primary/20">
+                    Authorize Partner
+                </button>
+<button class="w-full py-3 bg-transparent text-primary rounded-xl font-body-md font-medium hover:bg-primary/5 transition-all active:scale-95">
+                    Cancel
+                </button>
+</div>
+</div>
+</div>
+<!-- BOTTOM NAVIGATION (Hidden in modal but structured per instructions) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 border-t border-outline-variant bg-surface opacity-50 pointer-events-none">
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</div>
+</nav>
+<script>
+        function toggleEnv(type) {
+            const sandboxBtn = document.getElementById('toggleSandbox');
+            const prodBtn = document.getElementById('toggleProd');
+            
+            if (type === 'sandbox') {
+                sandboxBtn.classList.add('bg-white', 'shadow-sm', 'text-primary');
+                sandboxBtn.classList.remove('text-on-surface-variant');
+                prodBtn.classList.remove('bg-white', 'shadow-sm', 'text-primary');
+                prodBtn.classList.add('text-on-surface-variant');
+            } else {
+                prodBtn.classList.add('bg-white', 'shadow-sm', 'text-primary');
+                prodBtn.classList.remove('text-on-surface-variant');
+                sandboxBtn.classList.remove('bg-white', 'shadow-sm', 'text-primary');
+                sandboxBtn.classList.add('text-on-surface-variant');
+            }
+        }
+
+        // Simple entrance animation simulation
+        window.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('authorizeModal');
+            modal.style.transform = 'translateY(100%)';
+            setTimeout(() => {
+                modal.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body></html>

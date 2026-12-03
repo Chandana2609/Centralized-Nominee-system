@@ -1,0 +1,477 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Access Audit Logs - SecureNominee Partner Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#dad7ff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "inverse-surface": "#2a313d",
+                        "secondary-fixed": "#eaddff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "surface-dim": "#d3daea",
+                        "on-error-container": "#93000a",
+                        "secondary": "#712ae2",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c7c4d8",
+                        "on-surface": "#151c27",
+                        "secondary-container": "#8a4cfc",
+                        "on-surface-variant": "#464555",
+                        "surface": "#f9f9ff",
+                        "primary-container": "#4f46e5",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "tertiary-container": "#006693",
+                        "surface-tint": "#4d44e3",
+                        "surface-container-high": "#e2e8f8",
+                        "on-secondary-container": "#fffbff",
+                        "background": "#f9f9ff",
+                        "on-tertiary-fixed": "#001e2f",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-variant": "#dce2f3",
+                        "tertiary": "#004d70",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#c9e6ff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#777587",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#dce2f3",
+                        "surface-container-low": "#f0f3ff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#b8e0ff",
+                        "primary-fixed": "#e2dfff",
+                        "primary": "#3525cd",
+                        "on-primary-fixed": "#0f0069",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "on-background": "#151c27",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container": "#e7eefe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "3xl": "64px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "2xl": "48px",
+                        "lg": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Hanken Grotesk"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f9f9ff;
+            color: #151c27;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #dce2f3;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #c7c4d8;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary-fixed-dim">
+<!-- SideNavBar -->
+<aside class="w-[280px] h-full fixed left-0 top-0 bg-surface border-r border-outline-variant flex flex-col p-md z-50">
+<div class="mb-xl px-4">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">SecureNominee</h1>
+<p class="font-label-md text-label-md text-on-surface-variant tracking-wider">PARTNER PORTAL</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">person_add</span>
+<span class="font-body-md">Registration</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">pending_actions</span>
+<span class="font-body-md">Access Requests</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-body-md">Granted Access</span>
+</a>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 border-l-4 border-primary shadow-sm" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md">Audit Logs</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1">
+<button class="w-full mb-6 flex items-center justify-center gap-2 bg-primary text-on-primary py-3 px-4 rounded-lg font-bold transition-all hover:opacity-90 active:scale-95">
+<span class="material-symbols-outlined">add</span>
+                New Request
+            </button>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="h-16 fixed top-0 right-0 z-40 bg-surface border-b border-outline-variant w-[calc(100%-280px)] ml-[280px] px-lg flex justify-between items-center">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-12 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Search logs (e.g. nominee name, user ID)" type="text">
+<kbd class="absolute right-3 top-1/2 -translate-y-1/2 font-label-md text-[10px] text-outline bg-surface-container px-1.5 py-0.5 rounded border border-outline-variant">⌘K</kbd>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">notifications</button>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">help_outline</button>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-3 pl-2 group cursor-pointer">
+<div class="text-right hidden sm:block">
+<p class="font-body-sm font-bold text-on-surface leading-none">Sarah Jenkins</p>
+<p class="font-label-md text-[10px] text-on-surface-variant">Compliance Officer</p>
+</div>
+<img alt="User Profile" class="w-10 h-10 rounded-full border-2 border-primary-container" data-alt="A professional headshot of a woman in her 30s with a confident expression, wearing professional business attire. The background is a clean, softly lit office environment with muted cool tones, reflecting a trust-oriented corporate aesthetic. The lighting is bright and even, highlighting the detailed texture of her clothing and professional grooming." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOhdBhpuPHsyrxFS18vNCA3-Curv-N3U3OEVf7BqA630TJhddKeX8Pc0TdiotixJBgDRfEPpi4DQkVPR2ANx09X8GmvOhjZrVhRQFHBRuZ9cMSEu032pCTDBTZq7_iUpL4Nr8GcFYTy7uxLJP7Zs3eFG9lBPMltKVIATK4alZMjDDI0z2B4OnkZJ5ZmpiIKebQavbK-O9U6-2xW6aTWU49pvIE7nnNbSzF21Pbq9CJNfu2zjAWGZgzW4kf1p92hs1WQZdVWU6TMwk">
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-16 min-h-screen p-lg">
+<div class="max-w-container-max mx-auto">
+<!-- Page Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Access Audit Logs</h2>
+<p class="text-on-surface-variant mt-1">Real-time oversight of all nominee record interactions and data exports.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-body-sm font-medium text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+                        Filters
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-body-sm font-medium text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+                        Export CSV
+                    </button>
+</div>
+</div>
+<!-- Stats Overview - Bento Style -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-8">
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex items-center gap-4">
+<div class="p-3 bg-primary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">visibility</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface-variant">TOTAL VIEWS</p>
+<p class="font-title-md text-on-surface">1,284</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex items-center gap-4">
+<div class="p-3 bg-secondary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary">download</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface-variant">EXPORTS</p>
+<p class="font-title-md text-on-surface">42</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex items-center gap-4">
+<div class="p-3 bg-tertiary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-tertiary">warning</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface-variant">UNUSUAL ACTIVITY</p>
+<p class="font-title-md text-on-surface">0</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex items-center gap-4">
+<div class="p-3 bg-on-surface-variant/10 rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant">group</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface-variant">ACTIVE USERS</p>
+<p class="font-title-md text-on-surface">18</p>
+</div>
+</div>
+</div>
+<!-- Main Data Table Container -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Accessed By</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Action Performed</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Nominee Record</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Timestamp</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">IP Address</th>
+<th class="px-6 py-4"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-primary text-[12px]">DW</div>
+<div>
+<p class="font-body-md font-medium text-on-surface">David Wright</p>
+<p class="text-[12px] text-on-surface-variant">ID: #44921</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-container/10 text-tertiary">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+                                        Viewed Record
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<p class="font-body-md text-on-surface">Jonathan A. Miller</p>
+<p class="text-[12px] text-on-surface-variant">Estate Code: NY-992</p>
+</td>
+<td class="px-6 py-4">
+<p class="font-body-sm text-on-surface">Oct 24, 2023</p>
+<p class="text-[12px] text-on-surface-variant">14:22:01 EST</p>
+</td>
+<td class="px-6 py-4 font-label-md text-xs text-on-surface-variant">192.168.1.45</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-secondary text-[12px]">AL</div>
+<div>
+<p class="font-body-md font-medium text-on-surface">Alice Lombardi</p>
+<p class="text-[12px] text-on-surface-variant">ID: #44002</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container/10 text-secondary">
+<span class="material-symbols-outlined text-[14px]">download</span>
+                                        Downloaded PDF
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<p class="font-body-md text-on-surface">Elena Rodriguez</p>
+<p class="text-[12px] text-on-surface-variant">Estate Code: TX-110</p>
+</td>
+<td class="px-6 py-4">
+<p class="font-body-sm text-on-surface">Oct 24, 2023</p>
+<p class="text-[12px] text-on-surface-variant">13:45:12 EST</p>
+</td>
+<td class="px-6 py-4 font-label-md text-xs text-on-surface-variant">172.16.254.1</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-on-surface-variant text-[12px]">BK</div>
+<div>
+<p class="font-body-md font-medium text-on-surface">Barry Kripke</p>
+<p class="text-[12px] text-on-surface-variant">ID: #45118</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-container/10 text-primary">
+<span class="material-symbols-outlined text-[14px]">edit_note</span>
+                                        Modified Data
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<p class="font-body-md text-on-surface">Samuel Thompson</p>
+<p class="text-[12px] text-on-surface-variant">Estate Code: CA-445</p>
+</td>
+<td class="px-6 py-4">
+<p class="font-body-sm text-on-surface">Oct 24, 2023</p>
+<p class="text-[12px] text-on-surface-variant">11:10:55 EST</p>
+</td>
+<td class="px-6 py-4 font-label-md text-xs text-on-surface-variant">10.0.0.12</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-primary text-[12px]">DW</div>
+<div>
+<p class="font-body-md font-medium text-on-surface">David Wright</p>
+<p class="text-[12px] text-on-surface-variant">ID: #44921</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-container/10 text-tertiary">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+                                        Viewed Record
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<p class="font-body-md text-on-surface">Jonathan A. Miller</p>
+<p class="text-[12px] text-on-surface-variant">Estate Code: NY-992</p>
+</td>
+<td class="px-6 py-4">
+<p class="font-body-sm text-on-surface">Oct 24, 2023</p>
+<p class="text-[12px] text-on-surface-variant">09:12:44 EST</p>
+</td>
+<td class="px-6 py-4 font-label-md text-xs text-on-surface-variant">192.168.1.45</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-error-container/20 flex items-center justify-center font-bold text-error text-[12px]">SY</div>
+<div>
+<p class="font-body-md font-medium text-on-surface">System Process</p>
+<p class="text-[12px] text-on-surface-variant">ID: #00000</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-error-container text-on-error-container">
+<span class="material-symbols-outlined text-[14px]">security</span>
+                                        Access Revoked
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<p class="font-body-md text-on-surface">Mark Wilson</p>
+<p class="text-[12px] text-on-surface-variant">Estate Code: FL-309</p>
+</td>
+<td class="px-6 py-4">
+<p class="font-body-sm text-on-surface">Oct 24, 2023</p>
+<p class="text-[12px] text-on-surface-variant">08:00:00 EST</p>
+</td>
+<td class="px-6 py-4 font-label-md text-xs text-on-surface-variant">SYSTEM</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="bg-surface-container-low px-6 py-4 flex items-center justify-between border-t border-outline-variant">
+<p class="font-body-sm text-on-surface-variant">Showing 1 to 5 of 1,284 events</p>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-on-primary font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors font-bold text-xs">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors font-bold text-xs">3</button>
+<span class="text-outline mx-1">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors font-bold text-xs">257</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Help / Tips Section -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="p-lg bg-primary-fixed-dim/20 rounded-xl border border-primary-fixed flex gap-4">
+<span class="material-symbols-outlined text-primary text-[32px]">info</span>
+<div>
+<h4 class="font-title-md text-on-surface leading-tight">Data Retention Policy</h4>
+<p class="text-body-sm text-on-surface-variant mt-1">Audit logs are preserved for a rolling period of 7 years in accordance with federal nominee management compliance standards. Logs older than 7 years are archived to cold storage.</p>
+<button class="mt-3 text-primary font-bold text-[14px] hover:underline underline-offset-4">View Policy Details</button>
+</div>
+</div>
+<div class="p-lg bg-surface-container-high/40 rounded-xl border border-outline-variant flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px]">verified_user</span>
+<div>
+<h4 class="font-title-md text-on-surface leading-tight">Security Monitoring</h4>
+<p class="text-body-sm text-on-surface-variant mt-1">Our automated security protocols monitor these logs 24/7. Any unusual patterns, such as bulk downloads outside of business hours, will trigger an immediate alert to the Compliance Officer.</p>
+<button class="mt-3 text-on-surface font-bold text-[14px] hover:underline underline-offset-4">Configure Alerts</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions and subtle effects
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('input[placeholder*="Search"]').focus();
+            }
+        });
+
+        // Add a subtle parallax effect to the stats cards on hover
+        const statsCards = document.querySelectorAll('.bg-surface-container-lowest.rounded-xl');
+        statsCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>

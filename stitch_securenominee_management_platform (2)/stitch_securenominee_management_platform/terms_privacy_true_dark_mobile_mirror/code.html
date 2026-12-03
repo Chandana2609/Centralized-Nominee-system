@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terms &amp; Privacy - SecureNominee Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#001e2f",
+                        "on-surface": "#151c27",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "on-secondary-container": "#fffbff",
+                        "secondary": "#712ae2",
+                        "tertiary-fixed": "#c9e6ff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-primary-container": "#dad7ff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#eaddff",
+                        "primary-fixed": "#e2dfff",
+                        "on-error": "#ffffff",
+                        "surface-container": "#e7eefe",
+                        "on-surface-variant": "#464555",
+                        "on-primary-fixed": "#0f0069",
+                        "outline": "#777587",
+                        "on-secondary-fixed": "#25005a",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "tertiary": "#004d70",
+                        "surface-container-highest": "#dce2f3",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "tertiary-container": "#006693",
+                        "surface-variant": "#dce2f3",
+                        "surface-tint": "#4d44e3",
+                        "surface-container-low": "#f0f3ff",
+                        "on-tertiary-container": "#b8e0ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e2e8f8",
+                        "primary": "#3525cd",
+                        "inverse-primary": "#c3c0ff",
+                        "inverse-surface": "#2a313d",
+                        "primary-container": "#4f46e5",
+                        "background": "#f9f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "container-max": "1440px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "3xl": "64px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "title-md": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #151c27; /* Deep Charcoal from on-surface/inverse-surface logic */
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #2a313d;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #464555;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="dark bg-inverse-surface text-inverse-on-surface custom-scrollbar selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-inverse-surface shadow-sm" id="top-app-bar">
+<div class="flex items-center gap-4">
+<button class="p-2 transition-all duration-200 active:scale-95 text-primary-fixed-dim" onclick="toggleDrawer()">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary-fixed-dim">SecureNominee</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant overflow-hidden">
+<img alt="Partner Profile" class="w-full h-full object-cover" data-alt="A professional user avatar for a secure enterprise portal, featuring a minimalist silhouette on a clean, professional background with soft indigo highlights to match the corporate fintech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgycS_6UKXn-0Kec6l6nCutixRJYfkpht0CItvNcVITchcZ7PJe91XFGndZt68OQO-S6V1Y6N_GTN5Ugr7L2uudc4RYkaAHf_23rXlP1RkLznI15chP8cia3eZ-FTimOdnzH1jkGpECekOflecRBjVMqx08QVLuiC65pXP0uQj_X1Xk76DyNgVCjmgOq27FuIL_8zECb3-XOa6lUO0eO_0_47ntuaiwJqdREBaqPOslqzlb_qO2h68QSboalElCw5eLwKzbJugfas"/>
+</div>
+</div>
+</header>
+<!-- Navigation Drawer (Overlay) -->
+<div class="fixed inset-0 bg-black/60 z-[55] hidden transition-opacity duration-300" id="drawer-overlay" onclick="toggleDrawer()"></div>
+<aside class="fixed inset-y-0 left-0 z-[60] flex flex-col py-4 bg-inverse-surface w-[280px] -translate-x-full transition-transform duration-300 shadow-xl" id="nav-drawer">
+<div class="px-6 py-4 flex flex-col gap-1 border-b border-outline-variant/20 mb-4">
+<h2 class="font-title-md text-title-md font-bold text-inverse-on-surface">Partner Portal</h2>
+<p class="font-body-sm text-body-sm text-outline-variant">SecureNominee Enterprise</p>
+<span class="text-[10px] font-label-md text-outline-variant/60 uppercase tracking-widest mt-2">v2.1.0</span>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-4 text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-highest rounded-full transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span class="font-body-md text-body-md">Registration</span>
+</a>
+<a class="flex items-center gap-4 text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-highest rounded-full transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-body-md text-body-md">Access Requests</span>
+</a>
+<a class="flex items-center gap-4 text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-highest rounded-full transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-body-md text-body-md">Granted Access</span>
+</a>
+<a class="flex items-center gap-4 text-outline-variant px-4 py-3 mx-2 hover:bg-surface-container-highest rounded-full transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-body-md text-body-md">Audit Logs</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-4 min-h-screen flex flex-col gap-6">
+<!-- Header Section -->
+<section class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary-fixed-dim">
+<span class="material-symbols-outlined text-[18px]" data-icon="gavel">gavel</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Legal Framework</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-inverse-on-surface">Terms of Service &amp; Privacy</h2>
+<p class="font-body-sm text-body-sm text-outline-variant">Last updated: October 24, 2023 • Version 4.8.2</p>
+</section>
+<!-- Executive Summary Bento -->
+<section class="grid grid-cols-1 gap-4">
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/20 shadow-sm flex flex-col gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary-fixed-dim">
+<span class="material-symbols-outlined" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<h3 class="font-title-md text-title-md text-inverse-on-surface">Data Sovereignty</h3>
+<p class="font-body-sm text-body-sm text-outline-variant">All nominee data remains property of the Enterprise. We act only as a facilitator for secure transmission.</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/20 shadow-sm flex flex-col gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center text-secondary-fixed-dim">
+<span class="material-symbols-outlined" data-icon="lock_reset" style="font-variation-settings: 'FILL' 1;">lock_reset</span>
+</div>
+<h3 class="font-title-md text-title-md text-inverse-on-surface">Zero-Knowledge</h3>
+<p class="font-body-sm text-body-sm text-outline-variant">Encryption keys for sensitive fiduciary documents are never stored in plain text on our servers.</p>
+</div>
+</section>
+<!-- Introduction -->
+<section class="p-6 rounded-xl bg-inverse-surface border border-outline-variant/10">
+<h3 class="font-title-md text-title-md text-inverse-on-surface mb-3">1. Introduction</h3>
+<div class="space-y-4 font-body-md text-body-md text-outline-variant leading-relaxed">
+<p>Welcome to SecureNominee. These Terms and Privacy policies govern your use of our platform and explain how we handle nominee data on behalf of our Enterprise Partners.</p>
+<p>By accessing the Portal, you agree to comply with the fiduciary standards outlined in the <span class="text-primary-fixed-dim underline underline-offset-4 decoration-primary/30">Global Asset Transfer Act (GATA)</span> and our internal compliance protocols.</p>
+</div>
+</section>
+<!-- Data Collection -->
+<section class="flex flex-col gap-4">
+<h3 class="font-title-md text-title-md text-inverse-on-surface">2. Data Collection &amp; Processing</h3>
+<div class="space-y-3">
+<div class="flex items-start gap-4 p-4 rounded-lg bg-surface-container-low/50 border-l-4 border-primary">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="fingerprint">fingerprint</span>
+<div>
+<h4 class="font-body-md font-semibold text-inverse-on-surface">Identity Verification</h4>
+<p class="font-body-sm text-body-sm text-outline-variant">KYC/AML data including biometric hashes and government-issued credentials.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-lg bg-surface-container-low/50 border-l-4 border-secondary">
+<span class="material-symbols-outlined text-secondary-fixed-dim" data-icon="account_balance_wallet">account_balance_wallet</span>
+<div>
+<h4 class="font-body-md font-semibold text-inverse-on-surface">Asset Metadata</h4>
+<p class="font-body-sm text-body-sm text-outline-variant">Non-financial identifiers for nominee tracking and audit trails.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Acceptable Use Cards -->
+<section class="flex flex-col gap-4">
+<h3 class="font-title-md text-title-md text-inverse-on-surface">3. Acceptable Use Policy</h3>
+<div class="grid grid-cols-1 gap-3">
+<div class="p-4 rounded-xl border border-outline-variant/20 bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" data-icon="block">block</span>
+<span class="font-body-md text-inverse-on-surface">Automated Scraping</span>
+</div>
+<span class="px-2 py-1 rounded bg-error/10 text-error font-label-md text-[10px] uppercase">Strictly Prohibited</span>
+</div>
+<div class="p-4 rounded-xl border border-outline-variant/20 bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-inverse-on-surface">API Rate Limiting</span>
+</div>
+<span class="px-2 py-1 rounded bg-primary/10 text-primary-fixed-dim font-label-md text-[10px] uppercase">Standard: 10k/hr</span>
+</div>
+</div>
+</section>
+<!-- Compliance Table -->
+<section class="overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container-low">
+<div class="bg-surface-container-highest px-4 py-3 border-b border-outline-variant/20">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Compliance Matrix</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-high/50">
+<tr>
+<th class="px-4 py-3 font-label-md text-[11px] text-outline-variant uppercase">Region</th>
+<th class="px-4 py-3 font-label-md text-[11px] text-outline-variant uppercase">Standard</th>
+<th class="px-4 py-3 font-label-md text-[11px] text-outline-variant uppercase">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr>
+<td class="px-4 py-4 font-body-sm text-inverse-on-surface">EU / EEA</td>
+<td class="px-4 py-4 font-body-sm text-outline-variant">GDPR Compliant</td>
+<td class="px-4 py-4"><span class="flex items-center gap-1 text-emerald-500 font-label-md text-[10px] uppercase"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active</span></td>
+</tr>
+<tr>
+<td class="px-4 py-4 font-body-sm text-inverse-on-surface">USA / CA</td>
+<td class="px-4 py-4 font-body-sm text-outline-variant">CCPA / SOC2</td>
+<td class="px-4 py-4"><span class="flex items-center gap-1 text-emerald-500 font-label-md text-[10px] uppercase"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active</span></td>
+</tr>
+<tr>
+<td class="px-4 py-4 font-body-sm text-inverse-on-surface">APAC</td>
+<td class="px-4 py-4 font-body-sm text-outline-variant">Privacy Act 1988</td>
+<td class="px-4 py-4"><span class="flex items-center gap-1 text-primary-fixed-dim font-label-md text-[10px] uppercase"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Pending</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Termination & Portability -->
+<section class="p-6 rounded-xl bg-primary-container/5 border border-primary/20 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="export_notes">export_notes</span>
+<h3 class="font-title-md text-title-md text-inverse-on-surface">Data Portability</h3>
+</div>
+<p class="font-body-md text-body-md text-outline-variant">Upon termination of the service agreement, SecureNominee provides a 30-day window for bulk export of all nominee records in JSON or encrypted CSV formats.</p>
+<button class="mt-2 w-full py-3 bg-primary-container text-on-primary-container rounded-lg font-body-md font-semibold transition-all active:scale-95 shadow-lg shadow-primary/20">
+                Request Data Audit
+            </button>
+</section>
+<!-- Legal Footer -->
+<footer class="mt-8 flex flex-col items-center gap-4 py-6 border-t border-outline-variant/10">
+<div class="flex gap-6">
+<a class="font-label-md text-label-md text-outline-variant hover:text-primary-fixed-dim" href="#">Support</a>
+<a class="font-label-md text-label-md text-outline-variant hover:text-primary-fixed-dim" href="#">Ethics</a>
+<a class="font-label-md text-label-md text-outline-variant hover:text-primary-fixed-dim" href="#">Contact</a>
+</div>
+<p class="font-body-sm text-[12px] text-outline-variant/60 text-center">© 2023 SecureNominee Enterprise SaaS. All Rights Reserved. Protected by AES-256 end-to-end encryption.</p>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 border-t border-outline-variant bg-inverse-surface" id="bottom-nav">
+<a class="flex flex-col items-center justify-center text-outline-variant p-2 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span class="font-label-md text-label-md mt-1">Reg</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline-variant p-2 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-label-md text-label-md mt-1">Reqs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline-variant p-2 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-md text-label-md mt-1">Access</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl p-2 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-md text-label-md mt-1">Logs</span>
+</a>
+</nav>
+<script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('nav-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            const isOpen = !drawer.classList.contains('-translate-x-full');
+
+            if (isOpen) {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            } else {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            }
+        }
+
+        // Close drawer on link click
+        document.querySelectorAll('#nav-drawer nav a').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer());
+        });
+
+        // Simple scroll behavior for TopAppBar
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            const appBar = document.getElementById('top-app-bar');
+            
+            if (currentScroll <= 0) {
+                appBar.classList.remove('shadow-xl');
+                return;
+            }
+            
+            if (currentScroll > lastScroll) {
+                // Scroll Down
+                appBar.style.transform = 'translateY(-100%)';
+            } else {
+                // Scroll Up
+                appBar.style.transform = 'translateY(0)';
+                appBar.classList.add('shadow-xl');
+            }
+            lastScroll = currentScroll;
+            appBar.style.transition = 'transform 0.3s ease-in-out';
+        });
+    </script>
+</body></html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Register | SecureNominee</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#151c27",
+                        "outline": "#777587",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-tertiary-container": "#b8e0ff",
+                        "background": "#f9f9ff",
+                        "tertiary": "#004d70",
+                        "on-primary-fixed": "#0f0069",
+                        "primary": "#3525cd",
+                        "on-primary-container": "#dad7ff",
+                        "outline-variant": "#c7c4d8",
+                        "on-tertiary-fixed": "#001e2f",
+                        "secondary-fixed": "#eaddff",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-bright": "#f9f9ff",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#e7eefe",
+                        "surface-variant": "#dce2f3",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary-fixed": "#25005a",
+                        "inverse-surface": "#2a313d",
+                        "surface-tint": "#4d44e3",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "surface-dim": "#d3daea",
+                        "secondary-container": "#8a4cfc",
+                        "tertiary-container": "#006693",
+                        "surface-container-low": "#f0f3ff",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#c9e6ff",
+                        "surface-container-high": "#e2e8f8",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "surface-container-highest": "#dce2f3",
+                        "primary-container": "#4f46e5",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-surface": "#151c27",
+                        "on-surface-variant": "#464555",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#712ae2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "3xl": "64px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .mesh-gradient {
+            background-color: #151c27;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(245, 78%, 45%, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(265, 85%, 55%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(245, 78%, 45%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(265, 85%, 55%, 0.1) 0px, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-inverse-surface text-inverse-on-surface selection:bg-primary-container/30">
+<div class="min-h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- Left Branding Section -->
+<section class="hidden md:flex md:w-1/2 mesh-gradient relative items-center justify-center p-2xl border-r border-outline/10">
+<div class="max-w-md w-full space-y-lg relative z-10">
+<div class="inline-flex items-center gap-sm px-md py-xs bg-primary/10 border border-primary/20 rounded-full">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-md text-label-md text-primary tracking-widest uppercase">Enterprise Security</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-white">
+                    SecureNominee
+                </h1>
+<p class="font-body-lg text-body-lg text-surface-variant">
+                    Enterprise-grade nominee management. Ensure your assets and legacy are protected with multi-layer authorization and real-time governance.
+                </p>
+<div class="grid grid-cols-2 gap-md pt-xl">
+<div class="p-md rounded-xl bg-surface-container-highest/5 border border-white/5 backdrop-blur-sm">
+<span class="material-symbols-outlined text-primary mb-sm">lock_person</span>
+<h4 class="font-title-md text-body-md text-white">Encrypted Data</h4>
+<p class="font-body-sm text-body-sm text-surface-variant/70">AES-256 standard encryption for all nominee records.</p>
+</div>
+<div class="p-md rounded-xl bg-surface-container-highest/5 border border-white/5 backdrop-blur-sm">
+<span class="material-symbols-outlined text-secondary mb-sm">history_edu</span>
+<h4 class="font-title-md text-body-md text-white">Full Audit</h4>
+<p class="font-body-sm text-body-sm text-surface-variant/70">Immutable logs for every modification and access.</p>
+</div>
+</div>
+</div>
+<!-- Abstract Visual -->
+<div class="absolute bottom-0 right-0 w-full h-full pointer-events-none opacity-20">
+<div class="absolute -bottom-24 -right-24 w-96 h-96 bg-primary rounded-full blur-[120px]"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full">
+<img alt="Technology visual" class="w-full h-full object-cover mix-blend-overlay grayscale" data-alt="A sophisticated architectural view of a futuristic data center with glowing blue and violet fiber optic cables running along the ceiling. The perspective creates a sense of depth and infinite scale, representing high-speed connectivity and enterprise security. The lighting is low-key with sharp neon accents in indigo and violet, perfectly aligning with a premium corporate dark mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh6eESEtZW3cDDrBuHGlPgm4rHS-6ziAUKJc68rvg9FDnP21R_voulOvrsQPh7nAUEGhtptqdTHQdV1NyIsZJ31gOEVwKuejM-O8NYwB9c8RwLZ7NYHHSOa6Ae1MjIqQDj0tezbZnZCCYPVAgKGQO2fs8hPQuE87odYNPT7coHDdL1JeYo3Wu-SnqClteEBRAU2aJZ36q8JpGg3hYClKn5J3S0uV9CQ7YNkFBFZ05DvWYZrbMmecGWeNNipWkIfIjOvQx49pBU5i4">
+</div>
+</div>
+</section>
+<!-- Right Form Section -->
+<main class="flex-1 flex items-center justify-center p-gutter relative bg-[#151c27]">
+<div class="w-full max-w-md space-y-xl">
+<!-- Mobile Branding -->
+<div class="md:hidden flex flex-col items-center mb-2xl">
+<h1 class="font-display-lg text-headline-lg text-primary">SecureNominee</h1>
+<p class="font-body-md text-body-sm text-surface-variant">Create your admin account</p>
+</div>
+<div class="space-y-sm">
+<h2 class="font-headline-lg text-headline-lg text-white">Get Started</h2>
+<p class="font-body-md text-body-md text-surface-variant">Already have an account? <a class="text-primary-fixed-dim hover:text-primary transition-colors font-semibold" href="#">Sign in</a></p>
+</div>
+<form class="space-y-lg">
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-outline">First Name</label>
+<input class="w-full bg-surface-container-low/10 border border-outline/30 rounded-lg px-md py-sm text-white placeholder:text-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="John" type="text">
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-outline">Last Name</label>
+<input class="w-full bg-surface-container-low/10 border border-outline/30 rounded-lg px-md py-sm text-white placeholder:text-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="Doe" type="text">
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-outline">Work Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline text-xl">mail</span>
+<input class="w-full bg-surface-container-low/10 border border-outline/30 rounded-lg pl-xl pr-md py-sm text-white placeholder:text-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="john.doe@enterprise.com" type="email">
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-outline">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline text-xl">lock</span>
+<input class="w-full bg-surface-container-low/10 border border-outline/30 rounded-lg pl-xl pr-md py-sm text-white placeholder:text-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="••••••••" type="password">
+</div>
+<div class="flex gap-xs items-center mt-xs">
+<div class="h-1 flex-1 bg-primary rounded-full"></div>
+<div class="h-1 flex-1 bg-primary rounded-full"></div>
+<div class="h-1 flex-1 bg-outline/20 rounded-full"></div>
+<span class="font-label-md text-[10px] text-surface-variant ml-sm">Medium strength</span>
+</div>
+</div>
+<div class="flex items-start gap-md pt-sm">
+<div class="relative flex items-center">
+<input class="peer h-5 w-5 rounded border-outline/30 bg-surface-container-low/10 text-primary focus:ring-primary/20 cursor-pointer appearance-none checked:bg-primary checked:border-primary" id="terms" type="checkbox">
+<span class="material-symbols-outlined absolute text-white text-sm pointer-events-none opacity-0 peer-checked:opacity-100 left-1/2 -translate-x-1/2">check</span>
+</div>
+<label class="font-body-sm text-body-sm text-surface-variant cursor-pointer" for="terms">
+                            I agree to the <a class="text-primary-fixed-dim hover:underline" href="#">Terms of Service</a> and <a class="text-primary-fixed-dim hover:underline" href="#">Privacy Policy</a>.
+                        </label>
+</div>
+<button class="w-full bg-primary-container text-white font-title-md py-md rounded-lg hover:bg-primary-container/90 active:scale-[0.98] transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-sm" type="submit">
+                        Create Account
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</form>
+<div class="relative py-md">
+<div class="absolute inset-0 flex items-center"><div class="w-full border-t border-outline/10"></div></div>
+<div class="relative flex justify-center text-label-md"><span class="bg-[#151c27] px-md text-outline">Or register with</span></div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<button class="flex items-center justify-center gap-sm py-sm border border-outline/20 rounded-lg hover:bg-white/5 transition-all font-body-md text-white">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOd7O0B2ovOv46BvOIh_leXRfMW9mRSeHdx_qVGq4rzyGkhX8s-bGkjbuvondPtm7OEpdtkc3CfTG1gvjFrsOBX0KABuboFbU13inqlwmZ4xyYPcA61XlUP6EY-CdziIotGXQ7UAGZuzyorKFW1PmWLF0DtMJQuwId12wYY4gCF9B2uVd0iowopaVYh66KGZCAwg2HBMuNxtjIPnCiljNbkWm0YuE6hlLKXpJBSkOVXJzEq7oNHyPaI4iXVPOHturL-s8BPTgsgXU">
+                        Google
+                    </button>
+<button class="flex items-center justify-center gap-sm py-sm border border-outline/20 rounded-lg hover:bg-white/5 transition-all font-body-md text-white">
+<span class="material-symbols-outlined text-white">fingerprint</span>
+                        SSO
+                    </button>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.style.transition = 'transform 0.2s ease-out';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // Atmospheric mouse glow effect on the form container
+        const main = document.querySelector('main');
+        main.addEventListener('mousemove', (e) => {
+            const rect = main.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            main.style.setProperty('--x', `${x}px`);
+            main.style.setProperty('--y', `${y}px`);
+        });
+    </script>
+<style>
+        main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle 400px at var(--x, 50%) var(--y, 50%), rgba(79, 70, 229, 0.05), transparent 80%);
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</body></html>

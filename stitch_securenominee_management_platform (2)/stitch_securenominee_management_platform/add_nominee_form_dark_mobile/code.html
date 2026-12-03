@@ -1,0 +1,267 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>SecureNominee - Add Nominee</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#3525cd",
+                        "surface-container-high": "#e2e8f8",
+                        "on-tertiary-fixed": "#001e2f",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "surface-container-low": "#f0f3ff",
+                        "primary-fixed": "#e2dfff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#dad7ff",
+                        "outline": "#777587",
+                        "surface-dim": "#121121", /* Overridden for "True Dark" request */
+                        "on-secondary-fixed": "#25005a",
+                        "on-primary-fixed": "#0f0069",
+                        "outline-variant": "#c7c4d8",
+                        "inverse-surface": "#2a313d",
+                        "primary-container": "#4f46e5",
+                        "on-surface": "#ffffff", /* High contrast white */
+                        "tertiary": "#004d70",
+                        "tertiary-fixed": "#c9e6ff",
+                        "surface-container": "#1e1d2e",
+                        "on-tertiary-container": "#b8e0ff",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-container-highest": "#dce2f3",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#712ae2",
+                        "on-surface-variant": "#c7c4d8",
+                        "surface-tint": "#4d44e3",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#eaddff",
+                        "background": "#121121", /* Deep charcoal */
+                        "surface-variant": "#1e1d2e",
+                        "on-background": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#8a4cfc",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#006693",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface": "#121121"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "3xl": "64px",
+                        "xs": "4px",
+                        "container-max": "1440px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-md": ["JetBrains Mono"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #121121;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+        .form-input-focus:focus {
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.4);
+        }
+        .glass-header {
+            background: rgba(18, 17, 33, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md">
+<!-- Top Navigation Bar (Mobile Focused) -->
+<header class="fixed top-0 left-0 w-full z-50 glass-header border-b border-outline/20">
+<div class="flex justify-between items-center h-16 px-md w-full">
+<button aria-label="Close" class="p-2 hover:bg-white/5 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface">close</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Add Nominee</h1>
+<button aria-label="Help" class="p-2 hover:bg-white/5 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-32 px-md min-h-screen bg-background">
+<!-- Progress Indicator -->
+<div class="mb-lg flex items-center gap-2">
+<div class="h-1.5 flex-1 rounded-full bg-primary-container"></div>
+<div class="h-1.5 flex-1 rounded-full bg-white/10"></div>
+<div class="h-1.5 flex-1 rounded-full bg-white/10"></div>
+<span class="font-label-md text-label-md text-outline ml-sm">1/3</span>
+</div>
+<section class="space-y-xl">
+<!-- Header Section -->
+<div class="space-y-sm">
+<h2 class="font-title-md text-title-md text-on-surface">Nominee Identity</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Provide the legal identification details for your chosen nominee to ensure secure access transfer.</p>
+</div>
+<!-- Profile Image Upload Component -->
+<div class="flex flex-col items-center justify-center p-xl rounded-xl bg-surface-container border border-dashed border-outline/30 text-center">
+<div class="relative group cursor-pointer">
+<div class="w-24 h-24 rounded-full bg-white/5 flex items-center justify-center border-2 border-primary/40 overflow-hidden">
+<span class="material-symbols-outlined text-3xl text-outline">person_add</span>
+</div>
+<div class="absolute bottom-0 right-0 bg-primary p-1.5 rounded-full border-2 border-background">
+<span class="material-symbols-outlined text-sm text-white">photo_camera</span>
+</div>
+</div>
+<span class="mt-md font-label-md text-label-md text-primary-fixed-dim">Upload Nominee Photo</span>
+</div>
+<!-- Form Fields -->
+<div class="space-y-lg">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-outline uppercase tracking-wider">Full Legal Name</label>
+<div class="relative">
+<input class="w-full h-14 bg-surface-container border border-outline/20 rounded-lg px-md text-on-surface placeholder:text-outline/50 focus:border-primary-container focus:ring-0 form-input-focus transition-all" placeholder="e.g. Alexander Vance" type="text">
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-outline uppercase tracking-wider">Relationship</label>
+<select class="w-full h-14 bg-surface-container border border-outline/20 rounded-lg px-md text-on-surface focus:border-primary-container focus:ring-0 form-input-focus appearance-none">
+<option>Spouse</option>
+<option>Child</option>
+<option>Parent</option>
+<option>Legal Heir</option>
+<option>Other</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-outline uppercase tracking-wider">Date of Birth</label>
+<input class="w-full h-14 bg-surface-container border border-outline/20 rounded-lg px-md text-on-surface focus:border-primary-container focus:ring-0 form-input-focus" type="date">
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-outline uppercase tracking-wider">National ID / SSN</label>
+<div class="relative flex items-center">
+<input class="w-full h-14 bg-surface-container border border-outline/20 rounded-lg px-md text-on-surface placeholder:text-outline/50 focus:border-primary-container focus:ring-0 form-input-focus transition-all" type="password" value="123456789">
+<button class="absolute right-md text-outline">
+<span class="material-symbols-outlined">visibility_off</span>
+</button>
+</div>
+<p class="font-label-md text-label-md text-outline-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                        Encrypted with AES-256
+                    </p>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-outline uppercase tracking-wider">Contact Email</label>
+<input class="w-full h-14 bg-surface-container border border-outline/20 rounded-lg px-md text-on-surface placeholder:text-outline/50 focus:border-primary-container focus:ring-0 form-input-focus transition-all" placeholder="nominee@secure-vault.com" type="email">
+</div>
+<!-- Toggle Card -->
+<div class="p-lg rounded-xl bg-primary-container/10 border border-primary/20 flex items-center justify-between">
+<div class="space-y-1">
+<h4 class="font-title-md text-title-md text-primary-fixed-dim">Instant Verification</h4>
+<p class="font-body-sm text-body-sm text-outline-variant">Send a secure link for identity KYC now.</p>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out bg-primary focus:outline-none" role="switch">
+<span aria-hidden="true" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-5"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Informational Banner -->
+<div class="mt-2xl p-lg rounded-xl bg-surface-container-high/5 border border-white/5 flex gap-md items-start">
+<span class="material-symbols-outlined text-primary-fixed-dim">info</span>
+<div class="space-y-sm">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Adding a nominee does not grant immediate access. Access is only triggered after verified non-responsiveness or a validated "Inactivity Protocol" period.</p>
+</div>
+</div>
+</main>
+<!-- Fixed Action Bar -->
+<footer class="fixed bottom-0 left-0 w-full glass-header p-md border-t border-outline/20 z-50">
+<div class="flex gap-md max-w-lg mx-auto">
+<button class="flex-1 h-14 rounded-lg font-title-md text-title-md border border-outline/30 text-on-surface hover:bg-white/5 transition-all active:scale-95">
+                Save Draft
+            </button>
+<button class="flex-[2] h-14 rounded-lg font-title-md text-title-md bg-primary text-white shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all active:scale-95 flex items-center justify-center gap-2">
+                Continue
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</footer>
+<!-- Background Atmospheric Effect (Vanilla JS for micro-interaction) -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none opacity-20 -z-10 overflow-hidden" id="ambient-glow">
+<div class="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-primary/30 blur-[120px] rounded-full"></div>
+<div class="absolute -bottom-[10%] -right-[10%] w-[50%] h-[50%] bg-secondary/20 blur-[100px] rounded-full"></div>
+</div>
+<script>
+        // Simple ambient cursor follow for dark mode flavor
+        const glow = document.getElementById('ambient-glow');
+        window.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 10;
+            const y = (e.clientY / window.innerHeight) * 10;
+            glow.style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        // Form feedback interaction
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.parentElement.style.transition = 'transform 0.2s ease-out';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - SecureNominee</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#d3daea",
+                    "secondary": "#712ae2",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#b8e0ff",
+                    "on-background": "#151c27",
+                    "on-surface": "#151c27",
+                    "on-secondary-fixed": "#25005a",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "outline-variant": "#c7c4d8",
+                    "tertiary": "#004d70",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "on-surface-variant": "#464555",
+                    "inverse-primary": "#c3c0ff",
+                    "outline": "#777587",
+                    "primary-fixed": "#e2dfff",
+                    "surface-container-highest": "#dce2f3",
+                    "surface-container-low": "#f0f3ff",
+                    "on-tertiary-fixed-variant": "#004c6e",
+                    "surface-bright": "#f9f9ff",
+                    "tertiary-fixed-dim": "#89ceff",
+                    "tertiary-fixed": "#c9e6ff",
+                    "primary": "#3525cd",
+                    "inverse-surface": "#2a313d",
+                    "surface-container": "#e7eefe",
+                    "secondary-container": "#8a4cfc",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#006693",
+                    "secondary-fixed": "#eaddff",
+                    "inverse-on-surface": "#ebf1ff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "on-primary-fixed": "#0f0069",
+                    "on-primary-container": "#dad7ff",
+                    "surface-container-high": "#e2e8f8",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#4d44e3",
+                    "on-tertiary-fixed": "#001e2f",
+                    "background": "#f9f9ff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#dce2f3",
+                    "on-secondary-container": "#fffbff",
+                    "primary-container": "#4f46e5",
+                    "surface": "#f9f9ff",
+                    "on-secondary-fixed-variant": "#5a00c6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "2xl": "48px",
+                    "base": "4px",
+                    "3xl": "64px",
+                    "container-max": "1440px",
+                    "sm": "8px",
+                    "gutter": "24px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "title-md": ["Hanken Grotesk"],
+                    "label-md": ["JetBrains Mono"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #151c27; /* Force background for dark mode consistent with on-background */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background dark:bg-inverse-surface dark:text-inverse-on-surface">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="flex flex-col h-full w-72 border-r border-outline-variant dark:border-outline bg-surface-container dark:bg-surface-container-low h-screen left-0 fixed shadow-md z-50">
+<div class="px-lg py-xl">
+<div class="flex items-center gap-sm mb-3xl">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-inverse-primary leading-none">SecureNominee</h1>
+<p class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant opacity-70">Enterprise Admin</p>
+</div>
+</div>
+<nav class="space-y-base">
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-lg py-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-lg py-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">Nominees</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-lg py-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+<span class="font-label-md text-label-md">Partner Access</span>
+</a>
+<!-- Active State: Settings -->
+<a class="flex items-center gap-md bg-secondary-fixed dark:bg-secondary-container text-primary dark:text-on-primary-container border-l-4 border-primary px-lg py-md transition-all duration-200 ease-in-out cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto px-lg py-xl border-t border-outline-variant dark:border-outline">
+<nav class="space-y-base">
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-lg py-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-lg py-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-72 min-h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 px-gutter w-full sticky top-0 z-40 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant dark:text-surface-variant">search</span>
+<input class="w-full bg-surface-container-low dark:bg-surface-container-highest border-none rounded-full pl-xl py-xs font-body-sm text-body-sm focus:ring-2 focus:ring-primary" placeholder="Search settings (⌘K)" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md ml-xl">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary-fixed dark:hover:bg-primary-container transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Account Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a corporate executive in a dark tailored suit, set against a blurred modern office background with cool blue and violet ambient lighting. The lighting is crisp and high-quality, emphasizing a look of authority and trustworthiness, fitting an enterprise SaaS platform aesthetic. The color palette is dominated by deep blues and subtle grays." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYzD4mX_A-usxBjO2eR-CWzyn2Sh6XJ_sT5GqkLfCMyl9s5VA6hROYGDdkoVGFJDHbQFBsUdoRBNB0WsXMBDBDGLNj1BRuQ4KZQ25A6Ml4jH6LgHpI7gyJnTvQe9xDH3FVOZJY-8dxM7w5P5f56MxwD2vtwdXZiZPZk-Q5EUnDuocmT_gmBo0EV9MiLqH8SwFIiUSol0mnMh3o56xZUpg3mmBDttCxti3IMKRakDVnHg5EfV5_3LITymlMQGHXQHp6QL0kUCdKLMY"/>
+</div>
+</div>
+</header>
+<!-- Settings Content -->
+<div class="p-xl max-w-6xl mx-auto">
+<div class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-background dark:text-inverse-on-surface">Account Settings</h2>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">Manage your personal information, security, and communication preferences.</p>
+</div>
+<!-- Bento Grid Layout for Settings -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Profile Section - Large Card -->
+<section class="lg:col-span-8 bg-surface-container-lowest dark:bg-surface-container-low border border-outline-variant dark:border-outline rounded-xl p-xl shadow-sm">
+<div class="flex items-center gap-lg mb-xl">
+<div class="relative group">
+<div class="w-24 h-24 rounded-full overflow-hidden ring-4 ring-primary-container/20">
+<img alt="Profile Avatar" class="w-full h-full object-cover" data-alt="A sophisticated professional profile picture of a male executive in a sleek dark business suit. The lighting is studio-quality with soft edge highlights and a deep neutral background that fits a dark-mode enterprise interface. The overall mood is confident and authoritative, emphasizing precision and trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxQR6wMpoftUMU-0KlJsgFkljDZiC7N5meRTFTAh0K5Ason1jfSWCFMSTK2T8xw08iTkPZ9q-ZfKWsw1vPBFAF78GMs0B1813aQdDIEV_LXL-vOpoX1XkmkE9TkbvhoT-w4cB_tBSutfc-3lyFJxrn2FgARp_oLLH-7LtcT692ew5v0iu3bOa41PBjBGUOj5GknFf0vAj3Nfy-yK7itDjB5pFJhxXjU1BV_RUYY6g24YZfdjjlVmjZkoNCO98d2ojDwmmq8yULZsY"/>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-on-primary p-xs rounded-full shadow-lg hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+</div>
+<div>
+<h3 class="font-title-md text-title-md">Alexander Sterling</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">Chief Operations Officer</p>
+<div class="mt-sm flex gap-sm">
+<span class="bg-primary-fixed dark:bg-primary-container text-on-primary-fixed-variant dark:text-on-primary-container font-label-md text-[10px] px-sm py-1 rounded-full uppercase">Enterprise Admin</span>
+<span class="bg-tertiary-fixed dark:bg-tertiary-container text-on-tertiary-fixed-variant dark:text-on-tertiary-container font-label-md text-[10px] px-sm py-1 rounded-full uppercase">Verified Account</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant">FULL NAME</label>
+<input class="w-full bg-surface dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg px-md py-sm font-body-md text-body-md focus:ring-2 focus:ring-primary outline-none transition-all" type="text" value="Alexander Sterling"/>
+</div>
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant">EMAIL ADDRESS</label>
+<input class="w-full bg-surface dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg px-md py-sm font-body-md text-body-md focus:ring-2 focus:ring-primary outline-none transition-all" type="email" value="a.sterling@securenominee.com"/>
+</div>
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant">JOB TITLE</label>
+<input class="w-full bg-surface dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg px-md py-sm font-body-md text-body-md focus:ring-2 focus:ring-primary outline-none transition-all" type="text" value="Chief Operations Officer"/>
+</div>
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant">ORGANIZATION</label>
+<input class="w-full bg-surface dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg px-md py-sm font-body-md text-body-md focus:ring-2 focus:ring-primary outline-none transition-all" type="text" value="Sterling Global Assets"/>
+</div>
+</div>
+<div class="mt-xl flex justify-end">
+<button class="bg-primary-container text-on-primary font-body-sm text-body-sm px-xl py-sm rounded-lg hover:brightness-110 active:scale-95 transition-all">
+                                Save Changes
+                            </button>
+</div>
+</section>
+<!-- Security Section - Small Card -->
+<section class="lg:col-span-4 bg-surface-container-lowest dark:bg-surface-container-low border border-outline-variant dark:border-outline rounded-xl p-xl shadow-sm flex flex-col">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">security</span>
+<h3 class="font-title-md text-title-md">Security</h3>
+</div>
+<div class="space-y-lg flex-1">
+<div class="p-md rounded-lg bg-surface dark:bg-inverse-surface border border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center mb-sm">
+<span class="font-body-md text-body-md font-semibold">Two-Factor Auth</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">Recommended for maximum account protection.</p>
+</div>
+<button class="w-full flex items-center justify-between p-md rounded-lg border border-outline-variant dark:border-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors group">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-surface-variant">lock_reset</span>
+<span class="font-body-md text-body-md">Change Password</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-md rounded-lg border border-outline-variant dark:border-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors group">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-surface-variant">devices</span>
+<span class="font-body-md text-body-md">Session Management</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+<div class="mt-xl pt-lg border-t border-outline-variant dark:border-outline">
+<p class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant text-center">Last login: 2 hours ago from London, UK</p>
+</div>
+</section>
+<!-- Notifications Preference - Full Width Bottom -->
+<section class="lg:col-span-12 bg-surface-container-lowest dark:bg-surface-container-low border border-outline-variant dark:border-outline rounded-xl p-xl shadow-sm">
+<div class="flex items-center gap-sm mb-xl">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<h3 class="font-title-md text-title-md">Notification Preferences</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-xl">
+<!-- Email Notifications -->
+<div class="space-y-md">
+<h4 class="font-label-md text-label-md font-bold uppercase tracking-wider text-primary">Email Digests</h4>
+<div class="space-y-sm">
+<label class="flex items-center gap-md cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary bg-surface dark:bg-inverse-surface" type="checkbox"/>
+<span class="font-body-md text-body-md group-hover:text-primary transition-colors">Daily Summary</span>
+</label>
+<label class="flex items-center gap-md cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary bg-surface dark:bg-inverse-surface" type="checkbox"/>
+<span class="font-body-md text-body-md group-hover:text-primary transition-colors">Nominee Updates</span>
+</label>
+<label class="flex items-center gap-md cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary bg-surface dark:bg-inverse-surface" type="checkbox"/>
+<span class="font-body-md text-body-md group-hover:text-primary transition-colors">Security Alerts</span>
+</label>
+</div>
+</div>
+<!-- Platform Push -->
+<div class="space-y-md">
+<h4 class="font-label-md text-label-md font-bold uppercase tracking-wider text-primary">Browser Push</h4>
+<div class="space-y-sm">
+<label class="flex items-center gap-md cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary bg-surface dark:bg-inverse-surface" type="checkbox"/>
+<span class="font-body-md text-body-md group-hover:text-primary transition-colors">New Messages</span>
+</label>
+<label class="flex items-center gap-md cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary bg-surface dark:bg-inverse-surface" type="checkbox"/>
+<span class="font-body-md text-body-md group-hover:text-primary transition-colors">Access Requests</span>
+</label>
+<label class="flex items-center gap-md cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary bg-surface dark:bg-inverse-surface" type="checkbox"/>
+<span class="font-body-md text-body-md group-hover:text-primary transition-colors">System Status</span>
+</label>
+</div>
+</div>
+<!-- Marketing & Legal -->
+<div class="space-y-md">
+<h4 class="font-label-md text-label-md font-bold uppercase tracking-wider text-primary">Compliance</h4>
+<div class="space-y-sm">
+<label class="flex items-center gap-md cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary bg-surface-container-high dark:bg-surface-container-highest opacity-50" disabled="" type="checkbox"/>
+<span class="font-body-md text-body-md opacity-70">Legal Notices (Mandatory)</span>
+</label>
+<label class="flex items-center gap-md cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary bg-surface dark:bg-inverse-surface" type="checkbox"/>
+<span class="font-body-md text-body-md group-hover:text-primary transition-colors">Product Newsletter</span>
+</label>
+<label class="flex items-center gap-md cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary bg-surface dark:bg-inverse-surface" type="checkbox"/>
+<span class="font-body-md text-body-md group-hover:text-primary transition-colors">Partner Announcements</span>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Advanced Actions - Utility Grid -->
+<div class="lg:col-span-12 flex flex-wrap gap-md justify-between items-center py-xl px-lg border-2 border-dashed border-outline-variant dark:border-outline rounded-2xl">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-surface-variant text-[32px]">database</span>
+<div>
+<h4 class="font-body-md text-body-md font-bold">Data Export</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">Download a complete archive of your nominee data and logs.</p>
+</div>
+</div>
+<div class="flex gap-md">
+<button class="bg-surface-container-high dark:bg-surface-container-highest font-body-sm text-body-sm px-xl py-sm rounded-lg hover:brightness-110 active:scale-95 transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                                Export JSON
+                            </button>
+<button class="bg-error text-on-error font-body-sm text-body-sm px-xl py-sm rounded-lg hover:brightness-110 active:scale-95 transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">delete_forever</span>
+                                Deactivate Account
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        // Micro-interaction for form inputs
+        const inputs = document.querySelectorAll('input[type="text"], input[type="email"]');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('label').classList.add('text-primary');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('label').classList.remove('text-primary');
+            });
+        });
+
+        // Toggle micro-interaction
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]:not([disabled])');
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                // Subtle pulse effect on change
+                checkbox.closest('.group, .bg-surface')?.classList.add('ring-2', 'ring-primary/20');
+                setTimeout(() => {
+                    checkbox.closest('.group, .bg-surface')?.classList.remove('ring-2', 'ring-primary/20');
+                }, 400);
+            });
+        });
+    </script>
+</body></html>

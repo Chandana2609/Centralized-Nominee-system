@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(42, 49, 61, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(199, 196, 216, 0.1);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#d3daea",
+                    "secondary": "#712ae2",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#b8e0ff",
+                    "on-background": "#151c27",
+                    "on-surface": "#151c27",
+                    "on-secondary-fixed": "#25005a",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "outline-variant": "#c7c4d8",
+                    "tertiary": "#004d70",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "on-surface-variant": "#464555",
+                    "inverse-primary": "#c3c0ff",
+                    "outline": "#777587",
+                    "primary-fixed": "#e2dfff",
+                    "surface-container-highest": "#dce2f3",
+                    "surface-container-low": "#f0f3ff",
+                    "on-tertiary-fixed-variant": "#004c6e",
+                    "surface-bright": "#f9f9ff",
+                    "tertiary-fixed-dim": "#89ceff",
+                    "tertiary-fixed": "#c9e6ff",
+                    "primary": "#3525cd",
+                    "inverse-surface": "#2a313d",
+                    "surface-container": "#e7eefe",
+                    "secondary-container": "#8a4cfc",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#006693",
+                    "secondary-fixed": "#eaddff",
+                    "inverse-on-surface": "#ebf1ff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "on-primary-fixed": "#0f0069",
+                    "on-primary-container": "#dad7ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#dce2f3",
+                    "on-secondary-container": "#fffbff",
+                    "primary-container": "#4f46e5",
+                    "surface": "#f9f9ff",
+                    "on-secondary-fixed-variant": "#5a00c6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "2xl": "48px",
+                    "base": "4px",
+                    "3xl": "64px",
+                    "container-max": "1440px",
+                    "sm": "8px",
+                    "gutter": "24px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "title-md": ["Hanken Grotesk"],
+                    "label-md": ["JetBrains Mono"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="text-on-primary-container font-body-md overflow-hidden" style="background-color: #0a0a0c;">
+<!-- Sidebar Navigation (Mandatory Anchor) -->
+<aside class="flex flex-col h-full w-72 border-r border-outline fixed left-0 top-0 z-10" style="background-color: #111114; border-color: #1e1e24;">
+<div class="px-lg py-xl">
+<h1 class="font-headline-lg text-headline-lg font-bold text-white">SecureNominee</h1>
+<p class="font-label-md text-label-md text-surface-variant opacity-70">Enterprise Admin</p>
+</div>
+<nav class="flex-1 px-sm space-y-base">
+<div class="flex items-center gap-md text-surface-variant px-lg py-md hover:bg-surface-container-highest transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex items-center gap-md text-surface-variant px-lg py-md hover:bg-surface-container-highest transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md text-label-md">Nominees</span>
+</div>
+<!-- Active State: Partner Access -->
+<div class="flex items-center gap-md bg-secondary-container text-on-primary-container border-l-4 border-primary px-lg py-md rounded-r-lg shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">handshake</span>
+<span class="font-label-md text-label-md">Partner Access</span>
+</div>
+<div class="flex items-center gap-md text-surface-variant px-lg py-md hover:bg-surface-container-highest transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+</nav>
+<div class="p-lg border-t border-outline">
+<div class="flex items-center gap-md text-surface-variant px-lg py-sm hover:bg-surface-container-highest rounded-lg cursor-pointer transition-all">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</div>
+<div class="flex items-center gap-md text-surface-variant px-lg py-sm hover:bg-surface-container-highest rounded-lg cursor-pointer transition-all">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas (Background for the Modal) -->
+<main class="ml-72 min-h-screen p-xl" style="background-color: #0a0a0c;">
+<header class="flex justify-between items-center mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-white">Partner Access</h2>
+<p class="font-body-md text-body-md text-slate-400">Manage external API integrations and third-party access rights.</p>
+</div>
+<button class="bg-primary-container text-white px-lg py-md rounded-lg font-title-md flex items-center gap-sm shadow-md hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+                Add New Partner
+            </button>
+</header>
+<!-- Mock Grid Background -->
+<div class="grid grid-cols-12 gap-lg opacity-20 pointer-events-none">
+<div class="col-span-4 h-48 bg-surface-container-high rounded-xl border border-outline"></div>
+<div class="col-span-8 h-48 bg-surface-container-high rounded-xl border border-outline"></div>
+<div class="col-span-12 h-96 bg-surface-container-high rounded-xl border border-outline"></div>
+</div>
+</main>
+<!-- MODAL OVERLAY -->
+<div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-md" id="modal-overlay">
+<!-- Modal Card -->
+<div class="bg-inverse-surface w-full max-w-[640px] rounded-xl shadow-2xl border border-outline-variant overflow-hidden flex flex-col transform scale-100 transition-transform duration-300" style="background-color: #16161a; border-color: #1e1e24;">
+<!-- Header -->
+<div class="p-lg border-b border-outline flex justify-between items-center" style="background-color: #111114; border-bottom-color: #1e1e24;">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white">handshake</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-white">Add New Partner</h3>
+<p class="font-body-sm text-body-sm text-outline-variant">Configure enterprise access credentials</p>
+</div>
+</div>
+<button class="text-outline-variant hover:text-inverse-primary transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Content -->
+<div class="p-lg space-y-xl overflow-y-auto max-h-[716px]">
+<!-- Partner Name -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md uppercase tracking-wider text-slate-400">Partner Entity Name</label>
+<div class="relative group">
+<input class="w-full border border-outline rounded-lg px-lg py-md text-on-primary-container focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline-variant/50" placeholder="e.g. Global Trust Corp" style="background-color: #0a0a0c; border-color: #1e1e24; color: #f8fafc;" type="text"/>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">business</span>
+</div>
+</div>
+<!-- Category Selection -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md uppercase tracking-wider text-slate-400">Partner Category</label>
+<div class="grid grid-cols-3 gap-sm">
+<button class="flex flex-col items-center gap-xs p-md rounded-lg border border-primary bg-primary/10 text-inverse-primary transition-all">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-md text-label-md">Banking</span>
+</button>
+<button class="flex flex-col items-center gap-xs p-md rounded-lg border border-outline text-outline-variant hover:border-outline-variant transition-all" style="background-color: #0a0a0c; border-color: #1e1e24;">
+<span class="material-symbols-outlined">gavel</span>
+<span class="font-label-md text-label-md">Legal</span>
+</button>
+<button class="flex flex-col items-center gap-xs p-md rounded-lg border border-outline text-outline-variant hover:border-outline-variant transition-all" style="background-color: #0a0a0c; border-color: #1e1e24;">
+<span class="material-symbols-outlined">security</span>
+<span class="font-label-md text-label-md">Insurance</span>
+</button>
+</div>
+</div>
+<!-- Environment & Toggle -->
+<div class="flex items-center justify-between p-lg rounded-xl border border-outline" style="background-color: #111114; border-color: #1e1e24;">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container">terminal</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-inverse-primary">Environment</p>
+<p class="font-body-sm text-body-sm text-outline-variant">Sandbox (Testing) vs Production</p>
+</div>
+</div>
+<div class="flex items-center p-xs rounded-full border border-outline" style="background-color: #0a0a0c; border-color: #1e1e24;">
+<button class="px-md py-xs rounded-full font-label-md text-label-md bg-secondary-container text-white shadow-sm transition-all" id="toggle-sandbox">Sandbox</button>
+<button class="px-md py-xs rounded-full font-label-md text-label-md text-outline-variant hover:text-inverse-primary transition-all" id="toggle-production">Production</button>
+</div>
+</div>
+<!-- API Key -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md uppercase tracking-wider text-slate-400">Generated API Key</label>
+<div class="flex gap-sm">
+<div class="flex-1 relative font-label-md">
+<input class="w-full border border-outline rounded-lg px-lg py-md text-secondary-container focus:outline-none font-mono text-[13px]" readonly="" style="background-color: #0a0a0c; border-color: #1e1e24; color: #f8fafc;" type="password" value="test_api_key_placeholder"/>
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-outline-variant hover:text-inverse-primary">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+<button class="p-md bg-surface-container-high border border-outline rounded-lg text-inverse-primary hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">content_copy</span>
+</button>
+</div>
+<p class="text-[11px] font-body-sm text-error flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                        Store this key securely. It will not be shown again.
+                    </p>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-lg border-t border-outline flex gap-md" style="background-color: #111114; border-top-color: #1e1e24;">
+<button class="flex-1 py-md border border-outline text-inverse-primary rounded-lg font-title-md hover:bg-surface-container-high transition-colors">
+                    Cancel
+                </button>
+<button class="flex-1 py-md bg-primary-container text-white rounded-lg font-title-md shadow-lg shadow-primary/20 hover:bg-primary transition-all active:scale-95">
+                    Authorize Partner
+                </button>
+</div>
+</div>
+</div>
+<script>
+        // Micro-interactions for toggle
+        const sandboxBtn = document.getElementById('toggle-sandbox');
+        const prodBtn = document.getElementById('toggle-production');
+
+        sandboxBtn.addEventListener('click', () => {
+            sandboxBtn.classList.add('bg-secondary-container', 'text-white');
+            sandboxBtn.classList.remove('text-outline-variant');
+            prodBtn.classList.remove('bg-secondary-container', 'text-white');
+            prodBtn.classList.add('text-outline-variant');
+        });
+
+        prodBtn.addEventListener('click', () => {
+            prodBtn.classList.add('bg-secondary-container', 'text-white');
+            prodBtn.classList.remove('text-outline-variant');
+            sandboxBtn.classList.remove('bg-secondary-container', 'text-white');
+            sandboxBtn.classList.add('text-outline-variant');
+        });
+    </script>
+</body></html>

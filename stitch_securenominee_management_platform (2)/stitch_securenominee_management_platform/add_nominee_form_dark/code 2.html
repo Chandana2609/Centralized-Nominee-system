@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#151c27",
+                        "outline": "#777587",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-tertiary-container": "#b8e0ff",
+                        "background": "#f9f9ff",
+                        "tertiary": "#004d70",
+                        "on-primary-fixed": "#0f0069",
+                        "primary": "#3525cd",
+                        "on-primary-container": "#dad7ff",
+                        "outline-variant": "#c7c4d8",
+                        "on-tertiary-fixed": "#001e2f",
+                        "secondary-fixed": "#eaddff",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-bright": "#f9f9ff",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#e7eefe",
+                        "surface-variant": "#dce2f3",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary-fixed": "#25005a",
+                        "inverse-surface": "#2a313d",
+                        "surface-tint": "#4d44e3",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "surface-dim": "#d3daea",
+                        "secondary-container": "#8a4cfc",
+                        "tertiary-container": "#006693",
+                        "surface-container-low": "#f0f3ff",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#c9e6ff",
+                        "surface-container-high": "#e2e8f8",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "surface-container-highest": "#dce2f3",
+                        "primary-container": "#4f46e5",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-surface": "#151c27",
+                        "on-surface-variant": "#464555",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#712ae2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "3xl": "64px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .modal-backdrop {
+            backdrop-filter: blur(12px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #464555;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-inverse-surface text-on-surface font-body-md overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-72 left-0 fixed flex flex-col h-full w-72 border-r border-outline bg-surface-container-low z-30">
+<div class="px-lg py-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-inverse-primary leading-none">SecureNominee</h1>
+<p class="font-label-md text-label-md text-surface-variant opacity-70">Enterprise Admin</p>
+</div>
+</div>
+<nav class="flex-1 px-sm space-y-xs mt-md">
+<a class="flex items-center gap-md text-surface-variant px-lg py-md hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md bg-secondary-container text-on-primary-container border-l-4 border-primary px-lg py-md transition-all duration-200 ease-in-out rounded-r-lg" href="#">
+<span class="material-symbols-outlined" data-icon="groups" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-md text-label-md">Nominees</span>
+</a>
+<a class="flex items-center gap-md text-surface-variant px-lg py-md hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+<span class="font-label-md text-label-md">Partner Access</span>
+</a>
+<a class="flex items-center gap-md text-surface-variant px-lg py-md hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="p-lg space-y-xs border-t border-outline">
+<a class="flex items-center gap-md text-surface-variant px-lg py-sm hover:bg-surface-container-highest transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-md text-surface-variant px-lg py-sm hover:bg-surface-container-highest transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area (Background) -->
+<main class="ml-72 min-h-screen p-gutter relative">
+<!-- Top Nav -->
+<header class="flex justify-between items-center h-16 px-gutter w-full sticky top-0 z-40 bg-inverse-surface border-b border-outline shadow-sm mb-lg">
+<div class="flex items-center bg-surface-container-low rounded-full px-md py-xs w-96">
+<span class="material-symbols-outlined text-surface-variant mr-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-on-surface w-full font-body-md" placeholder="Search nominees..." type="text"/>
+<span class="text-surface-variant font-label-md">⌘K</span>
+</div>
+<div class="flex items-center gap-lg">
+<button class="material-symbols-outlined text-surface-variant hover:text-inverse-primary transition-colors" data-icon="notifications">notifications</button>
+<div class="flex items-center gap-sm">
+<img alt="User Profile" class="w-8 h-8 rounded-full object-cover border border-outline" data-alt="A professional headshot of a middle-aged executive man with short hair and a confident expression. He is wearing a dark charcoal suit jacket over a crisp white shirt. The background is a soft, out-of-focus modern office environment with cool blue and grey tones, conveying a sense of corporate authority and trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCrpPohJen0TrQX9XSw2LKjKAXhVrpkchCwRzg0kzlb_7aPZgRL6I6qIZeDJqnLfQ6RnKB2XKROW_bNSVhAki1mrZUUPJ1p2L8-kn3vunKYDQLx70GVKevlfk0qyom00mt-Ek3Ug7RYNMO2xYNdG7iaXiBB_XfvjrhmQPLykPuSrli0OQuory4RVbJka8JDrq3YA-wz6TOlwmhV-8aOYPXVLVYFWMfhjQSSCXQzQDpBe0o3g0339npoo9lNzsq5nEmQyeE4HuCk8k"/>
+<span class="font-label-md text-inverse-primary">Admin User</span>
+</div>
+</div>
+</header>
+<!-- Dashboard Content Mockup -->
+<div class="grid grid-cols-12 gap-lg opacity-40 select-none">
+<div class="col-span-12 flex justify-between items-end mb-md">
+<h2 class="font-headline-lg text-headline-lg text-inverse-primary">Nominee Management</h2>
+<button class="bg-primary-container text-on-primary-container px-lg py-md rounded-lg font-title-md flex items-center gap-sm">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+                    Add New Nominee
+                </button>
+</div>
+<div class="col-span-4 bg-surface-container-low p-lg rounded-xl border border-outline">
+<p class="text-surface-variant font-label-md uppercase tracking-wider mb-xs">Active Nominees</p>
+<h3 class="font-display-lg text-display-lg text-inverse-primary">1,284</h3>
+<p class="text-secondary font-body-sm flex items-center gap-xs mt-sm">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                    +12% from last month
+                </p>
+</div>
+<div class="col-span-4 bg-surface-container-low p-lg rounded-xl border border-outline">
+<p class="text-surface-variant font-label-md uppercase tracking-wider mb-xs">Pending Approvals</p>
+<h3 class="font-display-lg text-display-lg text-inverse-primary">42</h3>
+<p class="text-error font-body-sm flex items-center gap-xs mt-sm">
+<span class="material-symbols-outlined text-sm" data-icon="priority_high">priority_high</span>
+                    Requires action
+                </p>
+</div>
+<div class="col-span-4 bg-surface-container-low p-lg rounded-xl border border-outline">
+<p class="text-surface-variant font-label-md uppercase tracking-wider mb-xs">Succession Rate</p>
+<h3 class="font-display-lg text-display-lg text-inverse-primary">98.2%</h3>
+<div class="w-full bg-outline-variant h-1 rounded-full mt-lg overflow-hidden">
+<div class="bg-primary h-full w-[98%]"></div>
+</div>
+</div>
+<div class="col-span-12 bg-surface-container-low rounded-xl border border-outline overflow-hidden">
+<div class="p-lg border-b border-outline flex justify-between items-center">
+<h4 class="font-title-md text-inverse-primary">Recent Nominee Records</h4>
+<span class="material-symbols-outlined text-surface-variant cursor-pointer" data-icon="filter_list">filter_list</span>
+</div>
+<table class="w-full text-left font-body-md">
+<thead class="bg-surface-container-high text-surface-variant font-label-md">
+<tr>
+<th class="px-lg py-md">NAME</th>
+<th class="px-lg py-md">STATUS</th>
+<th class="px-lg py-md">LAST ACTIVITY</th>
+<th class="px-lg py-md">TYPE</th>
+<th class="px-lg py-md text-right">ACTIONS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline">
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="px-lg py-md text-inverse-primary font-medium">Alex Thompson</td>
+<td class="px-lg py-md"><span class="bg-primary/20 text-primary-fixed-dim px-sm py-xs rounded-full text-xs font-bold">ACTIVE</span></td>
+<td class="px-lg py-md text-surface-variant">2 hours ago</td>
+<td class="px-lg py-md text-surface-variant">Standard</td>
+<td class="px-lg py-md text-right"><span class="material-symbols-outlined text-surface-variant" data-icon="more_vert">more_vert</span></td>
+</tr>
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="px-lg py-md text-inverse-primary font-medium">Elena Rodriguez</td>
+<td class="px-lg py-md"><span class="bg-error/20 text-error-container px-sm py-xs rounded-full text-xs font-bold">PENDING</span></td>
+<td class="px-lg py-md text-surface-variant">1 day ago</td>
+<td class="px-lg py-md text-surface-variant">Executor</td>
+<td class="px-lg py-md text-right"><span class="material-symbols-outlined text-surface-variant" data-icon="more_vert">more_vert</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- MODAL OVERLAY -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-md modal-backdrop bg-on-background/60">
+<!-- Add Nominee Form Modal -->
+<div class="w-full max-w-[640px] bg-surface-container shadow-md rounded-xl border border-outline overflow-hidden flex flex-col max-h-[921px] animate-in fade-in zoom-in duration-300">
+<!-- Modal Header -->
+<div class="p-lg border-b border-outline-variant bg-surface-container-high flex justify-between items-center">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm">
+<span class="material-symbols-outlined" data-icon="person_add" style="font-variation-settings: 'FILL' 1;">person_add</span>
+</div>
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background leading-tight">Add New Nominee</h3>
+<p class="font-body-sm text-on-surface-variant">Register a designated successor for asset management.</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant transition-colors" onclick="this.closest('.fixed').style.display='none'">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-lg overflow-y-auto custom-scrollbar">
+<form class="space-y-lg">
+<!-- Section: Personal Identity -->
+<div class="space-y-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="badge">badge</span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Personal Information</span>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant">FULL NAME</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-surface-variant/50" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant">DATE OF BIRTH</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" type="date"/>
+</div>
+</div>
+</div>
+<!-- Section: Contact Channels -->
+<div class="space-y-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="contact_mail">contact_mail</span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Contact Details</span>
+</div>
+<div class="space-y-md">
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant">EMAIL ADDRESS</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-surface-variant text-body-md" data-icon="mail">mail</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-md pl-12 pr-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-surface-variant/50" placeholder="nominee@enterprise.com" type="email"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant">PHONE NUMBER</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-surface-variant text-body-md" data-icon="call">call</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-md pl-12 pr-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-surface-variant/50" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Allocation & Type -->
+<div class="space-y-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Nomination Profile</span>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant">NOMINEE TYPE</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all appearance-none">
+<option>Standard Nominee</option>
+<option>Joint Successor</option>
+<option>Legal Executor</option>
+<option>Contingent Nominee</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant">SHARE ALLOCATION (%)</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" max="100" min="0" type="number" value="100"/>
+</div>
+</div>
+</div>
+<!-- Info Card -->
+<div class="bg-primary/5 border border-primary/20 p-md rounded-lg flex gap-md items-start">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="info">info</span>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+                                By saving this nominee, an automated verification email will be sent to the provided address for enterprise-level credentialing.
+                            </p>
+</div>
+</form>
+</div>
+<!-- Modal Footer -->
+<div class="p-lg bg-surface-container-high border-t border-outline-variant flex justify-end gap-md">
+<button class="px-xl py-md rounded-lg text-on-surface hover:bg-surface-container-highest transition-all font-title-md border border-outline-variant" onclick="this.closest('.fixed').style.display='none'">
+                        Cancel
+                    </button>
+<button class="bg-primary-container hover:bg-primary text-on-primary-container px-xl py-md rounded-lg font-title-md shadow-lg shadow-primary/20 transition-all active:scale-95 flex items-center gap-sm">
+<span class="material-symbols-outlined text-body-md" data-icon="save">save</span>
+                        Save Nominee
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interaction for keyboard shortcut
+        document.addEventListener('keydown', (e) => {
+            if (e.metaKey && e.key === 'k' || e.ctrlKey && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('input[placeholder="Search nominees..."]').focus();
+            }
+            if (e.key === 'Escape') {
+                const modal = document.querySelector('.modal-backdrop');
+                if (modal) modal.style.display = 'none';
+            }
+        });
+
+        // Add visual feedback on primary button click
+        const saveBtn = document.querySelector('.bg-primary-container');
+        if (saveBtn) {
+            saveBtn.addEventListener('click', function() {
+                this.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="autorenew">autorenew</span> Processing...';
+                setTimeout(() => {
+                    document.querySelector('.modal-backdrop').style.display = 'none';
+                }, 1200);
+            });
+        }
+    </script>
+</body></html>

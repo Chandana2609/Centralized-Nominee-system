@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SecureNominee | Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #0d0c18; /* Surface-Container-Lowest / True Dark */
+            color: #f9f9ff;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-pill {
+            font-variation-settings: 'FILL' 1;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#3525cd",
+                        "surface-container-high": "#1e1d2e",
+                        "on-tertiary-fixed": "#001e2f",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "surface-container-low": "#161526",
+                        "primary-fixed": "#e2dfff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#dad7ff",
+                        "outline": "#777587",
+                        "surface-dim": "#0d0c18",
+                        "on-secondary-fixed": "#25005a",
+                        "on-primary-fixed": "#0f0069",
+                        "outline-variant": "#3d3b4d",
+                        "inverse-surface": "#ebf1ff",
+                        "primary-container": "#4f46e5",
+                        "on-surface": "#f9f9ff",
+                        "tertiary": "#004d70",
+                        "tertiary-fixed": "#c9e6ff",
+                        "surface-container": "#1a192a",
+                        "on-tertiary-container": "#b8e0ff",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-container-highest": "#252438",
+                        "surface-bright": "#222135",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "surface-container-lowest": "#0d0c18",
+                        "secondary": "#712ae2",
+                        "on-surface-variant": "#c7c4d8",
+                        "surface-tint": "#4d44e3",
+                        "on-primary": "#ffffff",
+                        "error-container": "#410002",
+                        "secondary-fixed": "#eaddff",
+                        "background": "#0d0c18",
+                        "surface-variant": "#252438",
+                        "on-background": "#f9f9ff",
+                        "on-secondary-container": "#fffbff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#8a4cfc",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-on-surface": "#151c27",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-container": "#006693",
+                        "on-error": "#ffffff",
+                        "error": "#ffb4ab",
+                        "surface": "#121121"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-md": ["JetBrains Mono"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Hanken Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body-md text-on-surface selection:bg-primary-container/30 overflow-x-hidden min-h-screen">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-md flex justify-between items-center h-16 px-md border-b border-outline-variant/30">
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined text-on-surface-variant p-2 rounded-full hover:bg-surface-container transition-colors">arrow_back</button>
+<h1 class="font-headline-lg-mobile text-[20px] font-semibold text-on-surface">Settings</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined text-on-surface-variant p-2">help_outline</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-20 pb-28 px-md max-w-md mx-auto">
+<!-- Profile Header Section -->
+<section class="flex flex-col items-center mb-xl text-center">
+<div class="relative mb-md">
+<img alt="User Profile" class="w-24 h-24 rounded-full border-2 border-primary-container object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh4e775vJvlL7MjCXqnwkSxuuEiqW1cP4qMHlUV_NmlMXXCi6Qf6tcwfN3okxkx8pWQMdhtDaEU3RsX1ERmgJ3KuZdARrTBYdi9GGPGb-it3j60bikprwRafFotQQhJpxoCSB7q-CpFCwNlAc60jf7SV49jYz-jO4B0wSEnSOsSJ4VevT6D5htJ3svEl5zTsV_5YGlpmjB4W87N44AG8yKJBWngZIelkpAIl_kGddt-Nq7Ym9RGDcEMTs7wQt52ZRqT36u5dBZGBA"/>
+<button class="absolute bottom-0 right-0 w-8 h-8 bg-primary-container rounded-full flex items-center justify-center border-4 border-background shadow-lg">
+<span class="material-symbols-outlined text-[18px] text-white" style="font-variation-settings: 'FILL' 1;">edit</span>
+</button>
+</div>
+<h2 class="font-headline-lg text-[24px] text-on-surface mb-xs">Admin User</h2>
+<div class="inline-flex items-center gap-xs px-sm py-1 bg-primary-container/20 text-primary-fixed-dim rounded-full font-label-md text-[11px] uppercase tracking-wider">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                Enterprise Tier
+            </div>
+</section>
+<!-- ACCOUNT Section -->
+<div class="mb-sm px-xs">
+<span class="font-label-md text-[12px] text-outline uppercase tracking-widest font-semibold">Account</span>
+</div>
+<section class="bg-surface-container rounded-2xl overflow-hidden mb-lg border border-outline-variant/10 shadow-sm">
+<!-- Personal Info -->
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-container-high transition-colors text-left">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary-fixed-dim">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<div class="font-title-md text-[16px]">Personal Information</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Update your personal details</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<div class="h-[1px] bg-outline-variant/10 mx-md"></div>
+<!-- Email Prefs -->
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-container-high transition-colors text-left">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/10 flex items-center justify-center text-secondary-fixed-dim">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<div class="font-title-md text-[16px]">Email Preferences</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Manage your newsletter settings</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+</section>
+<!-- SECURITY Section -->
+<div class="mb-sm px-xs">
+<span class="font-label-md text-[12px] text-outline uppercase tracking-widest font-semibold">Security &amp; Privacy</span>
+</div>
+<section class="bg-surface-container rounded-2xl overflow-hidden mb-lg border border-outline-variant/10 shadow-sm">
+<!-- 2FA -->
+<div class="flex items-center justify-between p-md hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/10 flex items-center justify-center text-tertiary-fixed-dim">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<div>
+<div class="font-title-md text-[16px]">Two-Factor Auth</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Secure your access logs</div>
+</div>
+</div>
+<button class="w-12 h-6 bg-outline-variant/30 rounded-full relative transition-colors duration-200" onclick="this.classList.toggle('bg-primary-container'); this.querySelector('div').classList.toggle('translate-x-6')">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform duration-200 shadow-md"></div>
+</button>
+</div>
+<div class="h-[1px] bg-outline-variant/10 mx-md"></div>
+<!-- Biometrics -->
+<div class="flex items-center justify-between p-md hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary-fixed-dim">
+<span class="material-symbols-outlined">fingerprint</span>
+</div>
+<div>
+<div class="font-title-md text-[16px]">Biometric Login</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Use FaceID or Fingerprint</div>
+</div>
+</div>
+<button class="w-12 h-6 bg-primary-container rounded-full relative transition-colors duration-200" onclick="this.classList.toggle('bg-primary-container'); this.querySelector('div').classList.toggle('translate-x-6')">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full translate-x-6 transition-transform duration-200 shadow-md"></div>
+</button>
+</div>
+</section>
+<!-- PREFERENCES Section -->
+<div class="mb-sm px-xs">
+<span class="font-label-md text-[12px] text-outline uppercase tracking-widest font-semibold">Preferences</span>
+</div>
+<section class="bg-surface-container rounded-2xl overflow-hidden mb-lg border border-outline-variant/10 shadow-sm">
+<!-- Dark Mode -->
+<div class="flex items-center justify-between p-md hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/10 flex items-center justify-center text-secondary-fixed-dim">
+<span class="material-symbols-outlined">dark_mode</span>
+</div>
+<div>
+<div class="font-title-md text-[16px]">True Dark Mode</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Optimized for OLED</div>
+</div>
+</div>
+<button class="w-12 h-6 bg-primary-container rounded-full relative">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full translate-x-6 shadow-md"></div>
+</button>
+</div>
+<div class="h-[1px] bg-outline-variant/10 mx-md"></div>
+<!-- Language -->
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-container-high transition-colors text-left">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/10 flex items-center justify-center text-tertiary-fixed-dim">
+<span class="material-symbols-outlined">language</span>
+</div>
+<div>
+<div class="font-title-md text-[16px]">Language</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">English (US)</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+</section>
+<!-- Logout Button -->
+<button class="w-full mt-xl py-4 bg-error-container/10 border border-error/20 rounded-2xl flex items-center justify-center gap-md active:scale-[0.98] transition-all group">
+<span class="material-symbols-outlined text-error transition-transform group-hover:translate-x-1">logout</span>
+<span class="font-title-md text-[16px] text-error">Logout of SecureNominee</span>
+</button>
+<p class="mt-lg text-center font-label-md text-[12px] text-outline/60">
+            Version 1.2.0 • Security Patch Applied
+        </p>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container/95 backdrop-blur-md border-t border-outline-variant/30 flex justify-around items-center h-20 px-sm pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 gap-1" href="#">
+<span class="material-symbols-outlined text-[24px]">dashboard</span>
+<span class="font-label-md text-[11px]">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 gap-1" href="#">
+<span class="material-symbols-outlined text-[24px]">group</span>
+<span class="font-label-md text-[11px]">Nominees</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 gap-1" href="#">
+<span class="material-symbols-outlined text-[24px]">handshake</span>
+<span class="font-label-md text-[11px]">Partner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary-fixed-dim p-2 gap-1 relative" href="#">
+<div class="absolute -top-1 w-12 h-1 bg-primary-container rounded-full"></div>
+<span class="material-symbols-outlined text-[24px] active-pill" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-md text-[11px] font-semibold">Settings</span>
+</a>
+</nav>
+<script>
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('touchstart', () => { el.style.opacity = '0.7'; });
+            el.addEventListener('touchend', () => { el.style.opacity = '1'; });
+        });
+    </script>
+</body></html>

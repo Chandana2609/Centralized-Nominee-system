@@ -1,0 +1,397 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Access Requests Dashboard | SecureNominee</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#dad7ff",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "inverse-surface": "#2a313d",
+                    "secondary-fixed": "#eaddff",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-dim": "#d3daea",
+                    "on-error-container": "#93000a",
+                    "secondary": "#712ae2",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#c7c4d8",
+                    "on-surface": "#151c27",
+                    "secondary-container": "#8a4cfc",
+                    "on-surface-variant": "#464555",
+                    "surface": "#f9f9ff",
+                    "primary-container": "#4f46e5",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "tertiary-container": "#006693",
+                    "surface-tint": "#4d44e3",
+                    "surface-container-high": "#e2e8f8",
+                    "on-secondary-container": "#fffbff",
+                    "background": "#f9f9ff",
+                    "on-tertiary-fixed": "#001e2f",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#25005a",
+                    "surface-variant": "#dce2f3",
+                    "tertiary": "#004d70",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#c9e6ff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#777587",
+                    "on-tertiary-fixed-variant": "#004c6e",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#dce2f3",
+                    "surface-container-low": "#f0f3ff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#b8e0ff",
+                    "primary-fixed": "#e2dfff",
+                    "primary": "#3525cd",
+                    "on-primary-fixed": "#0f0069",
+                    "tertiary-fixed-dim": "#89ceff",
+                    "on-background": "#151c27",
+                    "inverse-primary": "#c3c0ff",
+                    "surface-bright": "#f9f9ff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "surface-container": "#e7eefe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "3xl": "64px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "2xl": "48px",
+                    "lg": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-md": ["Hanken Grotesk"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #0f1218; /* True Dark Base */
+        }
+        /* Custom scrollbar for a premium look */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #333945; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #464e5e; }
+    </style>
+</head>
+<body class="font-body-md text-on-surface dark:text-inverse-on-surface antialiased overflow-hidden">
+<!-- SideNavBar Anchor -->
+<aside class="w-[280px] h-full fixed left-0 top-0 bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col p-md z-50">
+<div class="mb-xl px-4">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed-dim leading-none">SecureNominee</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-80">Partner Portal</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span class="font-body-md">Registration</span>
+</a>
+<!-- Active State Logic: Access Requests is the current page -->
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 border-l-4 border-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+<span class="font-body-md font-semibold">Access Requests</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-body-md">Granted Access</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-body-md">Audit Logs</span>
+</a>
+</nav>
+<div class="mt-auto space-y-2 pt-md border-t border-outline-variant/20">
+<button class="w-full bg-primary-container text-on-primary font-semibold py-3 px-4 rounded-lg flex items-center justify-center gap-2 mb-md hover:opacity-90 transition-all scale-100 active:scale-95">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                New Request
+            </button>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-2 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-2 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-body-sm">Support</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Anchor -->
+<header class="h-16 fixed top-0 right-0 z-40 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center w-[calc(100%-280px)] ml-[280px] px-lg">
+<div class="flex items-center gap-md w-1/2">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low dark:bg-surface-dim/10 border border-outline-variant dark:border-outline rounded-full py-2 pl-10 pr-4 font-body-sm focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all" placeholder="Search requests, users, or IDs... (⌘K)" type="text">
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface dark:border-inverse-surface"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right">
+<p class="font-body-sm font-semibold leading-tight">Alex Sterling</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Lead Partner</p>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary-container p-0.5 overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover rounded-full" data-alt="A professional headshot of a middle-aged man with sharp features and a confident expression. He is wearing a charcoal business suit against a minimalist, dark studio background. The lighting is dramatic and directional, creating high-contrast shadows that fit a sophisticated dark-mode UI aesthetic. The overall mood is authoritative and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw2PoKzXshRcxYfXHmOEDPgDIZBAnQNVOJ5npq6XgMHb0gC8DukVwxg7ZCXHJVZlDDgYbLPigrbnOnNBHrFMcID9YuKFKzlPwsfvFJDGXGMUJCg1Z5Mnj1rhTVpKrigput-4I9MSU7XdKnZ9Ce1OMLB2k4m5T0LA5sOMEv2tlN7f8apt6V31r7dRGgbmrNXpflYryNPXiQy8ED2K1cIfRnyep5rzHsfdEUuvlvpk-xnbrk6ycpk7PnQi-Sp0rJHCOEJ7V_xWLbiDA">
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] mt-16 p-lg h-[calc(100vh-64px)] overflow-y-auto bg-background dark:bg-[#0f1218]">
+<div class="max-w-[1440px] mx-auto space-y-lg">
+<!-- Header Section -->
+<div class="flex items-end justify-between">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface dark:text-inverse-on-surface mb-xs">Access Requests</h2>
+<p class="font-body-md text-on-surface-variant">Review and manage pending nominee authorization requests.</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg border border-outline text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+<span class="font-label-md">Filter</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg border border-outline text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="file_download">file_download</span>
+<span class="font-label-md">Export</span>
+</button>
+</div>
+</div>
+<!-- Dashboard Stats Bento (Summary) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-surface dark:bg-inverse-surface border border-outline-variant dark:border-outline p-md rounded-xl">
+<p class="font-label-md text-on-surface-variant mb-xs">TOTAL PENDING</p>
+<div class="flex items-center justify-between">
+<span class="text-display-lg font-display-lg text-primary dark:text-primary-fixed-dim">24</span>
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="pending">pending</span>
+</div>
+</div>
+<div class="bg-surface dark:bg-inverse-surface border border-outline-variant dark:border-outline p-md rounded-xl">
+<p class="font-label-md text-on-surface-variant mb-xs">APPROVED TODAY</p>
+<div class="flex items-center justify-between">
+<span class="text-display-lg font-display-lg text-on-surface dark:text-inverse-on-surface">142</span>
+<span class="material-symbols-outlined text-green-500 text-3xl" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<div class="bg-surface dark:bg-inverse-surface border border-outline-variant dark:border-outline p-md rounded-xl">
+<p class="font-label-md text-on-surface-variant mb-xs">REJECTION RATE</p>
+<div class="flex items-center justify-between">
+<span class="text-display-lg font-display-lg text-on-surface dark:text-inverse-on-surface">3.2%</span>
+<span class="material-symbols-outlined text-error text-3xl" data-icon="analytics">analytics</span>
+</div>
+</div>
+<div class="bg-surface dark:bg-inverse-surface border border-outline-variant dark:border-outline p-md rounded-xl">
+<p class="font-label-md text-on-surface-variant mb-xs">AVG RESPONSE</p>
+<div class="flex items-center justify-between">
+<span class="text-display-lg font-display-lg text-on-surface dark:text-inverse-on-surface">1.4h</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-3xl" data-icon="timer">timer</span>
+</div>
+</div>
+</div>
+<!-- Main Data Table Container -->
+<div class="bg-surface dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low dark:bg-surface-dim/20 border-b border-outline-variant dark:border-outline">
+<th class="px-lg py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Request ID</th>
+<th class="px-lg py-4 font-label-md text-on-surface-variant uppercase tracking-wider">User Name</th>
+<th class="px-lg py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Request Date</th>
+<th class="px-lg py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-lg py-4 font-label-md text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant dark:divide-outline/30">
+<!-- Row 1: Pending -->
+<tr class="hover:bg-surface-container-high/40 dark:hover:bg-surface-container-high/10 transition-colors">
+<td class="px-lg py-4 font-label-md font-bold text-primary dark:text-primary-fixed-dim">#RQ-88219</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs">JD</div>
+<div>
+<p class="font-body-md font-semibold">Jonathan Doe</p>
+<p class="text-xs text-on-surface-variant">j.doe@enterprise.com</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-4 font-body-sm text-on-surface-variant">Oct 24, 2023 · 14:22</td>
+<td class="px-lg py-4">
+<span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-amber-500/10 text-amber-500 border border-amber-500/30">Pending</span>
+</td>
+<td class="px-lg py-4 text-right">
+<button class="bg-primary/10 hover:bg-primary/20 text-primary dark:text-primary-fixed-dim font-bold py-2 px-4 rounded-lg text-xs transition-all">View Request</button>
+</td>
+</tr>
+<!-- Row 2: Approved -->
+<tr class="hover:bg-surface-container-high/40 dark:hover:bg-surface-container-high/10 transition-colors">
+<td class="px-lg py-4 font-label-md font-bold text-primary dark:text-primary-fixed-dim">#RQ-88215</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold text-xs">SK</div>
+<div>
+<p class="font-body-md font-semibold">Sarah Kensley</p>
+<p class="text-xs text-on-surface-variant">s.kensley@fintech.io</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-4 font-body-sm text-on-surface-variant">Oct 24, 2023 · 11:05</td>
+<td class="px-lg py-4">
+<span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">Approved</span>
+</td>
+<td class="px-lg py-4 text-right">
+<button class="bg-primary/10 hover:bg-primary/20 text-primary dark:text-primary-fixed-dim font-bold py-2 px-4 rounded-lg text-xs transition-all">View Request</button>
+</td>
+</tr>
+<!-- Row 3: Rejected -->
+<tr class="hover:bg-surface-container-high/40 dark:hover:bg-surface-container-high/10 transition-colors">
+<td class="px-lg py-4 font-label-md font-bold text-primary dark:text-primary-fixed-dim">#RQ-88210</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-outline-variant flex items-center justify-center font-bold text-xs">ML</div>
+<div>
+<p class="font-body-md font-semibold">Marcus Low</p>
+<p class="text-xs text-on-surface-variant">m.low@security.net</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-4 font-body-sm text-on-surface-variant">Oct 23, 2023 · 16:45</td>
+<td class="px-lg py-4">
+<span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-error/10 text-error border border-error/30">Rejected</span>
+</td>
+<td class="px-lg py-4 text-right">
+<button class="bg-primary/10 hover:bg-primary/20 text-primary dark:text-primary-fixed-dim font-bold py-2 px-4 rounded-lg text-xs transition-all">View Request</button>
+</td>
+</tr>
+<!-- Row 4: Pending -->
+<tr class="hover:bg-surface-container-high/40 dark:hover:bg-surface-container-high/10 transition-colors">
+<td class="px-lg py-4 font-label-md font-bold text-primary dark:text-primary-fixed-dim">#RQ-88208</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold text-xs">EH</div>
+<div>
+<p class="font-body-md font-semibold">Elena Hernandez</p>
+<p class="text-xs text-on-surface-variant">elena.h@global.com</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-4 font-body-sm text-on-surface-variant">Oct 23, 2023 · 09:12</td>
+<td class="px-lg py-4">
+<span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-amber-500/10 text-amber-500 border border-amber-500/30">Pending</span>
+</td>
+<td class="px-lg py-4 text-right">
+<button class="bg-primary/10 hover:bg-primary/20 text-primary dark:text-primary-fixed-dim font-bold py-2 px-4 rounded-lg text-xs transition-all">View Request</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-lg py-4 flex items-center justify-between bg-surface-container-low dark:bg-surface-dim/20 border-t border-outline-variant dark:border-outline">
+<p class="font-body-sm text-on-surface-variant">Showing <span class="font-bold text-on-surface">1-10</span> of 24 requests</p>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg border border-outline hover:bg-surface-container-high transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-2 rounded-lg border border-outline hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions and UI enhancements
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('input[type="text"]').focus();
+            }
+        });
+
+        // Simulating some dynamic hover effect for neon badges
+        const badges = document.querySelectorAll('span.rounded-full');
+        badges.forEach(badge => {
+            badge.addEventListener('mouseenter', () => {
+                badge.style.boxShadow = '0 0 12px currentColor';
+                badge.style.transition = 'all 0.3s ease';
+            });
+            badge.addEventListener('mouseleave', () => {
+                badge.style.boxShadow = 'none';
+            });
+        });
+
+        // Add subtle parallax to stats cards
+        const statsCards = document.querySelectorAll('.grid > div');
+        statsCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                card.style.transition = 'none';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                card.style.transition = 'transform 0.5s ease';
+            });
+        });
+    </script>
+</body></html>

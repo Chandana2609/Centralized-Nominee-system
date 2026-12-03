@@ -1,0 +1,187 @@
+<!DOCTYPE html><html class="h-full" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>OTP Verification (True Dark) | SecureNominee</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#3b2fcf', // Indigo Brand Color
+              hover: '#2d23a3',
+            },
+            dark: {
+              bg: '#121121', // True Dark Background
+              card: '#1b1a2a', // Slightly lighter card background
+              border: '#2e2c44',
+              text: '#e2e8f0',
+              muted: '#94a3b8',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Background Texture & Animation -->
+<style data-purpose="background-styles">
+    body {
+      background-color: #121121;
+      background-image: 
+        radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+        radial-gradient(at 50% 0%, hsla(225,39%,30%,0.15) 0, transparent 50%),
+        radial-gradient(at 100% 0%, hsla(253,16%,7%,1) 0, transparent 50%);
+    }
+
+    /* Subtle glow behind the card */
+    .glow-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(59, 47, 207, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+<style data-purpose="form-elements">
+    /* Remove arrows from number input */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    .otp-input:focus {
+      border-color: #3b2fcf;
+      box-shadow: 0 0 0 2px rgba(59, 47, 207, 0.2);
+      outline: none;
+    }
+  </style>
+</head>
+<body class="h-full flex flex-col items-center justify-center font-sans text-dark-text p-4">
+<div class="glow-overlay"></div>
+<!-- BEGIN: MainContent -->
+<main class="w-full max-w-xl flex flex-col items-center relative z-10" data-purpose="verification-container">
+<!-- BEGIN: BrandHeader -->
+<header class="text-center mb-10" data-purpose="branding">
+<h1 class="text-3xl font-bold text-white tracking-tight">SecureNominee</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-dark-muted mt-1 font-semibold">Enterprise Trust Management</p>
+</header>
+<!-- END: BrandHeader -->
+<!-- BEGIN: VerificationCard -->
+<section class="bg-dark-card border border-dark-border rounded-2xl p-8 md:p-12 shadow-2xl w-full" data-purpose="otp-card">
+<!-- Top Illustration -->
+<div class="flex justify-center mb-8">
+<div class="w-32 h-32 rounded-full overflow-hidden border-2 border-dark-border shadow-lg">
+<img alt="Multi-factor authentication security illustration" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBlfXDlY2Up-7U-48AG9skhLH4-NWOPcQxJRxBgoGjq60vEx-2eFobY76hcKp32y5ubzyLvSSJqT1uf2xwxUTtX1QVwd4wOrSvPTfPIUrQwSF-QzJohWzn9O6Uq5t6y6xL1Q2ijQP7yf8LQCu5dEJ6_6H7rG1b-GgeGkAaCdpWmAlMdbPuArmbWbOdF52MI2TKjogJO8Vdco-eDgR5YkVm3bydAhrKWVZcTBgK-6CxzqHiyo7VWTM2ST301RCQ0wm8c90KNLvKne4">
+</div>
+</div>
+<!-- Text Content -->
+<div class="text-center mb-10">
+<h2 class="text-2xl font-bold text-white mb-3">Verify Identity</h2>
+<p class="text-dark-muted leading-relaxed">
+          We sent a code to your email. Please enter the 6-digit<br class="hidden md:block"> 
+          verification code below to secure your access.
+        </p>
+</div>
+<!-- OTP Form -->
+<form action="#" class="space-y-8" id="otp-form" method="POST">
+<!-- OTP Input Group -->
+<div class="flex justify-between gap-2 md:gap-4" data-purpose="otp-inputs">
+<input class="otp-input w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-dark-bg border border-dark-border text-white rounded-xl transition-all" maxlength="1" required="" type="text">
+<input class="otp-input w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-dark-bg border border-dark-border text-white rounded-xl transition-all" maxlength="1" required="" type="text">
+<input class="otp-input w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-dark-bg border border-dark-border text-white rounded-xl transition-all" maxlength="1" required="" type="text">
+<input class="otp-input w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-dark-bg border border-dark-border text-white rounded-xl transition-all" maxlength="1" required="" type="text">
+<input class="otp-input w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-dark-bg border border-dark-border text-white rounded-xl transition-all" maxlength="1" required="" type="text">
+<input class="otp-input w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-dark-bg border border-dark-border text-white rounded-xl transition-all" maxlength="1" required="" type="text">
+</div>
+<!-- Timer -->
+<div class="text-center">
+<p class="text-sm font-mono text-dark-muted">
+            Resend code in <span class="text-brand-primary font-bold" id="timer">00:43</span>
+</p>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-brand-primary hover:bg-brand-hover text-white font-semibold py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 group" type="submit">
+<span>Verify &amp; Continue</span>
+<svg class="h-5 w-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</form>
+<!-- Divider -->
+<div class="relative my-8">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-dark-border"></div>
+</div>
+</div>
+<!-- Support Footer -->
+<div class="text-center">
+<p class="text-sm text-dark-muted">
+          Having trouble? <a class="text-brand-primary hover:underline font-medium" href="#">Contact Support</a>
+</p>
+</div>
+</section>
+<!-- END: VerificationCard -->
+<!-- BEGIN: ComplianceFooter -->
+<footer class="mt-8 flex items-center gap-6 text-dark-muted" data-purpose="footer-compliance">
+<div class="flex items-center gap-2">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[11px] font-mono tracking-wider uppercase">256-bit AES</span>
+</div>
+<div class="flex items-center gap-2">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[11px] font-mono tracking-wider uppercase">GDPR Compliant</span>
+</div>
+</footer>
+<!-- END: ComplianceFooter -->
+</main>
+<!-- END: MainContent -->
+<script data-purpose="otp-interaction">
+    // Simple auto-focus logic for OTP inputs
+    const inputs = document.querySelectorAll('.otp-input');
+    inputs.forEach((input, index) => {
+      input.addEventListener('input', (e) => {
+        if (e.target.value.length === 1 && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && e.target.value.length === 0 && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+    });
+  </script>
+<script data-purpose="countdown-timer">
+    // Basic UI timer simulation
+    let seconds = 56;
+    const timerEl = document.getElementById('timer');
+    const interval = setInterval(() => {
+      seconds--;
+      if (seconds < 0) {
+        clearInterval(interval);
+        return;
+      }
+      const displaySecs = seconds < 10 ? `0${seconds}` : seconds;
+      timerEl.textContent = `00:${displaySecs}`;
+    }, 1000);
+  </script>
+</body></html>

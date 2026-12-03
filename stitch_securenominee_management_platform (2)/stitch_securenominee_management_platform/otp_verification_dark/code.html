@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SecureNominee - OTP Verification</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#151c27",
+                        "outline": "#777587",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-tertiary-container": "#b8e0ff",
+                        "background": "#f9f9ff",
+                        "tertiary": "#004d70",
+                        "on-primary-fixed": "#0f0069",
+                        "primary": "#3525cd",
+                        "on-primary-container": "#dad7ff",
+                        "outline-variant": "#c7c4d8",
+                        "on-tertiary-fixed": "#001e2f",
+                        "secondary-fixed": "#eaddff",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-bright": "#f9f9ff",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#e7eefe",
+                        "surface-variant": "#dce2f3",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary-fixed": "#25005a",
+                        "inverse-surface": "#2a313d",
+                        "surface-tint": "#4d44e3",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "surface-dim": "#d3daea",
+                        "secondary-container": "#8a4cfc",
+                        "tertiary-container": "#006693",
+                        "surface-container-low": "#f0f3ff",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#c9e6ff",
+                        "surface-container-high": "#e2e8f8",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "surface-container-highest": "#dce2f3",
+                        "primary-container": "#4f46e5",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-surface": "#151c27",
+                        "on-surface-variant": "#464555",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#712ae2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "3xl": "64px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .otp-input:focus {
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.4);
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            background: rgba(42, 49, 61, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-inverse-surface text-inverse-on-surface min-h-screen flex flex-col font-body-md selection:bg-primary-container selection:text-white">
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center p-gutter relative overflow-hidden">
+<!-- Atmospheric Background Elements -->
+<div class="absolute top-0 left-0 w-full h-full pointer-events-none opacity-20">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary rounded-full blur-[120px]"></div>
+</div>
+<!-- Verification Card -->
+<div class="relative z-10 w-full max-w-[480px] glass-effect border border-outline/20 rounded-xl shadow-2xl p-xl md:p-2xl flex flex-col items-center">
+<!-- Branding / Icon Header -->
+<div class="mb-xl flex flex-col items-center">
+<div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center mb-md border border-primary/30">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[32px]">shield_person</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-white text-center mb-sm">Verification Required</h1>
+<p class="font-body-md text-body-md text-surface-variant text-center max-w-[320px]">
+                    We've sent a 6-digit verification code to your registered email ending in <span class="text-primary-fixed-dim font-bold">****@enterprise.com</span>
+</p>
+</div>
+<!-- OTP Input Form -->
+<form class="w-full space-y-xl" id="otp-form">
+<div class="flex justify-between gap-sm md:gap-md" id="otp-container">
+<input class="otp-input w-12 h-14 md:w-16 md:h-20 bg-surface-container-lowest/5 border border-outline/30 rounded-lg text-center font-display-lg text-display-lg text-white focus:outline-none focus:border-primary-container transition-all" data-index="0" maxlength="1" type="text"/>
+<input class="otp-input w-12 h-14 md:w-16 md:h-20 bg-surface-container-lowest/5 border border-outline/30 rounded-lg text-center font-display-lg text-display-lg text-white focus:outline-none focus:border-primary-container transition-all" data-index="1" maxlength="1" type="text"/>
+<input class="otp-input w-12 h-14 md:w-16 md:h-20 bg-surface-container-lowest/5 border border-outline/30 rounded-lg text-center font-display-lg text-display-lg text-white focus:outline-none focus:border-primary-container transition-all" data-index="2" maxlength="1" type="text"/>
+<input class="otp-input w-12 h-14 md:w-16 md:h-20 bg-surface-container-lowest/5 border border-outline/30 rounded-lg text-center font-display-lg text-display-lg text-white focus:outline-none focus:border-primary-container transition-all" data-index="3" maxlength="1" type="text"/>
+<input class="otp-input w-12 h-14 md:w-16 md:h-20 bg-surface-container-lowest/5 border border-outline/30 rounded-lg text-center font-display-lg text-display-lg text-white focus:outline-none focus:border-primary-container transition-all" data-index="4" maxlength="1" type="text"/>
+<input class="otp-input w-12 h-14 md:w-16 md:h-20 bg-surface-container-lowest/5 border border-outline/30 rounded-lg text-center font-display-lg text-display-lg text-white focus:outline-none focus:border-primary-container transition-all" data-index="5" maxlength="1" type="text"/>
+</div>
+<div class="flex flex-col gap-md pt-md">
+<button class="w-full bg-primary-container hover:bg-primary-container/90 text-white font-title-md text-title-md py-md rounded-lg shadow-lg shadow-primary-container/20 transition-all active:scale-[0.98] flex items-center justify-center gap-sm" type="submit">
+                        Verify Identity
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="w-full bg-transparent border border-outline/30 hover:bg-surface-container-lowest/10 text-inverse-on-surface font-body-md text-body-md py-md rounded-lg transition-all" type="button">
+                        Resend Code
+                    </button>
+</div>
+</form>
+<!-- Footer Assistance -->
+<div class="mt-xl flex flex-col items-center gap-sm">
+<p class="font-body-sm text-body-sm text-surface-variant">
+                    Having trouble? <a class="text-primary-fixed-dim hover:underline underline-offset-4" href="#">Contact Security Support</a>
+</p>
+<div class="flex items-center gap-xs text-outline font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                    SECURE END-TO-END ENCRYPTED
+                </div>
+</div>
+</div>
+<!-- Decorative Illustration Element (Subtle) -->
+<div class="hidden lg:block absolute right-xl bottom-xl">
+<div class="w-64 h-64 rounded-xl overflow-hidden shadow-2xl border border-outline/10">
+<img alt="Security Concept" class="w-full h-full object-cover grayscale opacity-40" data-alt="A cinematic, low-key photograph of a high-tech server room at night. Rows of server racks glow with faint indigo and violet LED indicator lights, reflecting off polished dark floors. The atmosphere is quiet, professional, and implies immense computing power and data security. The visual style is modern corporate noir with a sophisticated deep slate and indigo color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcnyX1M9IYzAW1sRWJT6BGcf5lSBeu-4c80gEMiCsRzTWWbi7HEQMlmAsWYJCHlFBVjhj9nTbTwpiStgi-8qUaWhIL1ox6Q1U_hWWrsr1bqJNBsNNDF0qWZ7FB8E_wuZn6Bg9abyKsOWsSVnAhCCjqO_3HCD8ui53SE_sFHihTRGC7A4dloctwV7d4GL1Tg_N06Sy6tImQ_W8y2lc8Fl39MFCGqEBQjx6gNOK7PBlq22eMP7Q9oF2dGKxIuC_08m2oCvaEUUk05ko"/>
+</div>
+</div>
+</main>
+<!-- Micro-interactions Script -->
+<script>
+        const inputs = document.querySelectorAll('.otp-input');
+        
+        inputs.forEach((input, index) => {
+            // Handle typing
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length > 0 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+
+            // Handle backspace
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && e.target.value.length === 0 && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+
+            // Handle paste
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pasteData = e.clipboardData.getData('text').slice(0, inputs.length);
+                pasteData.split('').forEach((char, i) => {
+                    if (inputs[i]) {
+                        inputs[i].value = char;
+                    }
+                });
+                if (pasteData.length > 0) {
+                    inputs[Math.min(pasteData.length, inputs.length - 1)].focus();
+                }
+            });
+        });
+
+        document.getElementById('otp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const otp = Array.from(inputs).map(i => i.value).join('');
+            if(otp.length === 6) {
+                // Mimic success state
+                const btn = e.target.querySelector('button[type="submit"]');
+                btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Verifying...';
+                btn.classList.add('opacity-80', 'cursor-not-allowed');
+                setTimeout(() => {
+                    btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Verified';
+                    btn.classList.replace('bg-primary-container', 'bg-emerald-600');
+                }, 1500);
+            }
+        });
+    </script>
+</body></html>

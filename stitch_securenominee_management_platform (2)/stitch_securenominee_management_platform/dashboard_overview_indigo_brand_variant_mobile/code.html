@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard Overview | SecureNominee Soft Indigo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-duotone {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body { font-family: 'Lexend', sans-serif; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f9f9ff",
+                      "inverse-on-surface": "#ebf1ff",
+                      "surface-dim": "#d3daea",
+                      "outline": "#777587",
+                      "on-primary-fixed": "#0f0069",
+                      "on-surface-variant": "#464555",
+                      "tertiary": "#004d70",
+                      "on-secondary-fixed-variant": "#5a00c6",
+                      "on-secondary-fixed": "#25005a",
+                      "on-primary": "#ffffff",
+                      "tertiary-container": "#006693",
+                      "surface-variant": "#dce2f3",
+                      "surface-container-highest": "#dce2f3",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "surface-tint": "#4d44e3",
+                      "surface-container-high": "#e2e8f8",
+                      "surface-container-low": "#f0f3ff",
+                      "on-tertiary-container": "#b8e0ff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#c3c0ff",
+                      "primary": "#3525cd",
+                      "background": "#EEF2FF",
+                      "primary-container": "#4f46e5",
+                      "inverse-surface": "#2a313d",
+                      "secondary": "#712ae2",
+                      "tertiary-fixed-dim": "#89ceff",
+                      "on-tertiary-fixed-variant": "#004c6e",
+                      "on-secondary-container": "#fffbff",
+                      "on-tertiary-fixed": "#001e2f",
+                      "on-surface": "#151c27",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed-dim": "#d2bbff",
+                      "tertiary-fixed": "#c9e6ff",
+                      "on-primary-container": "#dad7ff",
+                      "secondary-fixed": "#eaddff",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#e7eefe",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#e2dfff",
+                      "outline-variant": "#c7c4d8",
+                      "surface-bright": "#f9f9ff",
+                      "secondary-container": "#8a4cfc",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "surface-container-lowest": "#ffffff",
+                      "on-background": "#151c27"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.5rem",
+                      "lg": "1rem",
+                      "xl": "1.5rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "32px",
+                      "lg": "24px",
+                      "gutter": "24px",
+                      "base": "4px",
+                      "container-max": "1440px",
+                      "2xl": "48px",
+                      "3xl": "64px",
+                      "xs": "4px",
+                      "sm": "8px",
+                      "md": "16px"
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-outline-variant flex justify-between items-center h-16 px-md">
+<div class="flex items-center gap-md">
+<button class="p-sm hover:bg-surface-container transition-colors rounded-full active:opacity-80">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-bold text-xl text-primary tracking-tight">SecureNominee</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-sm hover:bg-surface-container transition-colors rounded-full active:opacity-80">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<div class="w-9 h-9 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX-aPDPkbKGoH7DZqO5CTHSxZ1AkLuHCB0psFzI4lD0IE2KrLRcLzX1zT2a9S_0MTNoJMSmENu76v9f9FCqpZtKBir_smzL3mXG60r3MPGJ-hCl1IxbOsz3cfqJpDmrTHS8lI7cl3T_PDAiVoEpatkjNXsIZnSJwbyk9ThjCZO0vI79sEaOMovY8hdtMb1CJU7xnr1578NX1U_B6DhQbnpuv90fMoe1FMyg8twMZJlWlL-qREbA4RkCnLTPKlv2a9Ob9ojaFcpdpk"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-28 px-md">
+<!-- Header Section -->
+<section class="mb-lg">
+<h2 class="text-2xl font-bold text-on-surface tracking-tight">System Overview</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<p class="text-sm text-on-surface-variant">Live: Monitoring all encrypted pathways.</p>
+</div>
+<div class="flex flex-col gap-sm mt-lg">
+<button class="w-full bg-gradient-to-r from-primary to-secondary text-on-primary py-3.5 px-md rounded-xl font-semibold flex items-center justify-center gap-2 shadow-md shadow-primary/20 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined material-symbols-duotone text-[20px]">person_add</span>
+                Add New Nominee
+            </button>
+<button class="w-full bg-white border-2 border-primary/10 text-primary py-3.5 px-md rounded-xl font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined material-symbols-duotone text-[20px]">handshake</span>
+                Invite Partner
+            </button>
+</div>
+</section>
+<!-- Stats Carousel (Horizontal Scroll) -->
+<section class="mb-xl">
+<div class="flex overflow-x-auto gap-md no-scrollbar -mx-md px-md pb-2">
+<!-- Total Nominees -->
+<div class="min-w-[170px] bg-white rounded-2xl p-md shadow-sm border border-primary/5">
+<div class="flex items-center justify-between mb-md">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined material-symbols-duotone text-primary">group</span>
+</div>
+<span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">+12%</span>
+</div>
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-wider mb-1">Total Nominees</p>
+<p class="text-2xl font-bold text-on-surface">1,284</p>
+</div>
+<!-- Verified Identities -->
+<div class="min-w-[170px] bg-white rounded-2xl p-md shadow-sm border border-primary/5">
+<div class="flex items-center justify-between mb-md">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined material-symbols-duotone text-secondary">verified_user</span>
+</div>
+<span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">98%</span>
+</div>
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-wider mb-1">Verified</p>
+<p class="text-2xl font-bold text-on-surface">1,258</p>
+</div>
+<!-- Partner Integrations -->
+<div class="min-w-[170px] bg-white rounded-2xl p-md shadow-sm border border-primary/5">
+<div class="flex items-center justify-between mb-md">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined material-symbols-duotone text-tertiary">hub</span>
+</div>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-1 rounded-full">Active</span>
+</div>
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-wider mb-1">Partners</p>
+<p class="text-2xl font-bold text-on-surface">42</p>
+</div>
+<!-- Pending Requests -->
+<div class="min-w-[170px] bg-white rounded-2xl p-md shadow-sm border border-primary/5">
+<div class="flex items-center justify-between mb-md">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center">
+<span class="material-symbols-outlined material-symbols-duotone text-error">schedule</span>
+</div>
+<span class="text-[10px] font-bold text-error bg-error/10 px-2 py-1 rounded-full">High</span>
+</div>
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-wider mb-1">Pending</p>
+<p class="text-2xl font-bold text-on-surface">18</p>
+</div>
+</div>
+</section>
+<!-- Charts Section -->
+<section class="grid grid-cols-1 gap-lg mb-xl">
+<!-- Identity Health Circular Chart -->
+<div class="bg-white rounded-2xl p-lg shadow-sm border border-primary/5 text-center">
+<h3 class="font-bold text-on-surface mb-lg">Identity Health Score</h3>
+<div class="relative w-36 h-36 mx-auto mb-lg">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-slate-100" cx="72" cy="72" fill="transparent" r="64" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary transition-all duration-1000 ease-out" cx="72" cy="72" fill="transparent" r="64" stroke="currentColor" stroke-dasharray="402.12" stroke-dashoffset="32.17" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-bold text-on-surface">92</span>
+<span class="text-[10px] text-on-surface-variant uppercase font-semibold tracking-widest">Global</span>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                Security status is <span class="text-emerald-600 font-bold">Excellent</span>.<br/>
+                All data nodes are synchronized.
+            </p>
+</div>
+<!-- Status Distribution -->
+<div class="bg-white rounded-2xl p-lg shadow-sm border border-primary/5">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-bold text-on-surface">Status Distribution</h3>
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</div>
+<div class="space-y-lg">
+<div>
+<div class="flex justify-between text-xs font-semibold mb-2 text-on-surface-variant uppercase">
+<span>Fully Verified</span>
+<span class="text-primary">84%</span>
+</div>
+<div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[84%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-semibold mb-2 text-on-surface-variant uppercase">
+<span>Pending Docs</span>
+<span class="text-secondary">12%</span>
+</div>
+<div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[12%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-semibold mb-2 text-on-surface-variant uppercase">
+<span>Action Required</span>
+<span class="text-error">4%</span>
+</div>
+<div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-error w-[4%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Partner Integrations Table -->
+<section class="mb-xl">
+<div class="bg-white rounded-2xl shadow-sm border border-primary/5 overflow-hidden">
+<div class="p-lg border-b border-slate-50 flex justify-between items-center">
+<h3 class="font-bold text-on-surface">Active Integrations</h3>
+<button class="text-primary font-semibold text-sm">View All</button>
+</div>
+<div class="divide-y divide-slate-50">
+<!-- Row 1 -->
+<div class="p-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center">
+<span class="material-symbols-outlined material-symbols-duotone text-primary">account_balance</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface text-sm">SafeBank Corp</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-medium">Banking</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-600 text-[10px] font-bold">SYNCED</span>
+</div>
+<!-- Row 2 -->
+<div class="p-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-secondary/5 flex items-center justify-center">
+<span class="material-symbols-outlined material-symbols-duotone text-secondary">shield</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface text-sm">InsureGuard</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-medium">Life Policy</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-600 text-[10px] font-bold">SYNCED</span>
+</div>
+<!-- Row 3 -->
+<div class="p-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-tertiary/5 flex items-center justify-center">
+<span class="material-symbols-outlined material-symbols-duotone text-tertiary">gavel</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface text-sm">LexTrust Legal</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-medium">Probate</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded-lg bg-slate-100 text-on-surface-variant text-[10px] font-bold">PENDING</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Prominent Activity Feed -->
+<section>
+<h3 class="font-bold text-on-surface mb-md px-1">Recent Activity</h3>
+<div class="space-y-md">
+<!-- Activity Item 1 -->
+<div class="bg-white p-lg rounded-2xl shadow-sm border border-primary/5 flex gap-lg relative">
+<div class="flex-shrink-0">
+<div class="w-14 h-14 rounded-full bg-primary/10 border-4 border-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined material-symbols-duotone text-primary text-2xl">check_circle</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-on-surface font-medium leading-tight text-sm"><span class="font-bold">Sarah Jenkins</span> identity successfully verified by SafeBank Corp</p>
+<p class="text-[11px] font-semibold text-primary/60 mt-2 uppercase tracking-wide">2 hours ago • Verification</p>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="bg-white p-lg rounded-2xl shadow-sm border border-primary/5 flex gap-lg relative">
+<div class="flex-shrink-0">
+<div class="w-14 h-14 rounded-full bg-secondary/10 border-4 border-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined material-symbols-duotone text-secondary text-2xl">link</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-on-surface font-medium leading-tight text-sm">Secure partnership integration established with <span class="font-bold">LexTrust Legal</span></p>
+<p class="text-[11px] font-semibold text-secondary/60 mt-2 uppercase tracking-wide">5 hours ago • Integration</p>
+</div>
+</div>
+<!-- Activity Item 3 -->
+<div class="bg-white p-lg rounded-2xl shadow-sm border border-primary/5 flex gap-lg relative">
+<div class="flex-shrink-0">
+<div class="w-14 h-14 rounded-full bg-error/10 border-4 border-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined material-symbols-duotone text-error text-2xl">warning</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-on-surface font-medium leading-tight text-sm">Urgent: Document expiry warning for nominee <span class="font-bold">Marcus Webb</span></p>
+<p class="text-[11px] font-semibold text-error/60 mt-2 uppercase tracking-wide">Yesterday • Alert</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white border-t border-primary/5 shadow-[0_-4px_20px_rgba(79,70,229,0.08)] flex justify-around items-center h-20 px-sm pb-safe rounded-t-2xl">
+<a class="flex flex-col items-center justify-center text-primary font-bold p-2 transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined material-symbols-duotone">dashboard</span>
+<span class="text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 p-2 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] mt-1">Nominees</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 p-2 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">handshake</span>
+<span class="text-[10px] mt-1">Partners</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 p-2 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] mt-1">Settings</span>
+</a>
+</nav>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-gradient-to-br from-primary to-secondary text-on-primary rounded-2xl shadow-lg shadow-primary/30 flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const circle = document.querySelector('circle.text-primary');
+        if (circle) {
+            setTimeout(() => {
+                // 92% of 402.12 is 32.17 offset
+                circle.style.strokeDashoffset = "32.17";
+            }, 500);
+        }
+    });
+</script>
+</body></html>

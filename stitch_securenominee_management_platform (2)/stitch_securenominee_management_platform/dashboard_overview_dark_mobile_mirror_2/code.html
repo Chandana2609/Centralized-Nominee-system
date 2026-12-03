@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>SecureNominee Dashboard - Dark</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#006693",
+                        "on-secondary-fixed": "#25005a",
+                        "on-secondary-container": "#fffbff",
+                        "outline": "#777587",
+                        "inverse-surface": "#2a313d",
+                        "surface-bright": "#f9f9ff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#c9e6ff",
+                        "surface": "#f9f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-surface": "#151c27",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#dce2f3",
+                        "secondary": "#712ae2",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "on-primary-fixed": "#0f0069",
+                        "background": "#0a0c10", /* Overridden for True Dark Theme */
+                        "on-tertiary-fixed": "#001e2f",
+                        "surface-container": "#1c222c", /* Overridden for True Dark Theme */
+                        "primary-container": "#4f46e5",
+                        "outline-variant": "#c7c4d8",
+                        "primary": "#3525cd",
+                        "inverse-primary": "#c3c0ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#151c27", /* Overridden for True Dark Theme */
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "secondary-fixed": "#eaddff",
+                        "tertiary": "#004d70",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-primary-container": "#dad7ff",
+                        "secondary-container": "#8a4cfc",
+                        "on-surface-variant": "#a1a1aa", /* High contrast for dark mode */
+                        "surface-container-low": "#111827",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-background": "#f9f9ff",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#2d3748",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#1f2937",
+                        "primary-fixed": "#e2dfff",
+                        "on-tertiary-container": "#b8e0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "2xl": "48px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "container-max": "1440px",
+                        "3xl": "64px",
+                        "xl": "32px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0a0c10;
+            color: #f9f9ff;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(28, 34, 44, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .active-tab-glow {
+            box-shadow: 0 0 15px rgba(79, 70, 229, 0.3);
+        }
+        /* Custom hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-background dark:bg-background border-b border-outline-variant dark:border-outline/20 flex justify-between items-center h-16 px-md w-full">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer" data-icon="menu">menu</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed">SecureNominee</h1>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline/30">
+<img alt="User" class="w-full h-full object-cover" data-alt="A professional close-up of a high-tech security specialist with a focused expression. The image is set in a dimly lit, futuristic monitoring room with soft indigo and neon blue accents illuminating the subject's face. The aesthetic is clean, sharp, and highly secure, reflecting the enterprise nature of the platform in a dark mode environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAi__n0avBYGjHImjE7-4A5wzHF-mkEc3tIEEp3rBkQNr4w-zSJqNT8ecWf_ldrYk9-IgmtqdVBvuIJn-r8LmzIuB89Y1vUj04d-rqlEVu8iZWq0qr9eZOjWngoFF8W-0G_evgRO9JhbSBExyJWLhJ8NttBYU3L7_-mx3IMKGWLFMLCjSbHnNLbcydfpAJOkxfTAiks8f7zVLSFXLNXsBxok-RfWlCoW-WuR01OZaJUEvnzkzc2XK2usF1ghP9iR73fZYytjlt4IgU"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-md space-y-md">
+<!-- Identity Summary Hero Section -->
+<section class="glass-card rounded-xl p-lg space-y-md relative overflow-hidden">
+<div class="absolute top-0 right-0 p-lg opacity-10">
+<span class="material-symbols-outlined text-8xl" data-icon="verified_user">verified_user</span>
+</div>
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Identity Security Score</p>
+<div class="flex items-baseline gap-2 mt-sm">
+<span class="font-display-lg text-display-lg text-primary-fixed-dim">94</span>
+<span class="font-title-md text-title-md text-on-surface-variant">/100</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full mt-md overflow-hidden">
+<div class="w-[94%] h-full bg-primary-container"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-md">Your nominee security protocols are at an enterprise-grade level. <span class="text-primary-fixed-dim font-bold">Excellent.</span></p>
+</div>
+</section>
+<!-- Bento Grid Stats -->
+<div class="grid grid-cols-2 gap-md">
+<!-- Active Nominees -->
+<div class="glass-card rounded-xl p-md flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="group">group</span>
+<span class="text-[10px] font-label-md text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full">+2</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Active Nominees</p>
+<p class="font-title-md text-title-md font-bold text-on-background">12</p>
+</div>
+</div>
+<!-- Compliance -->
+<div class="glass-card rounded-xl p-md flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary-fixed-dim" data-icon="gavel">gavel</span>
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Compliance</p>
+<p class="font-title-md text-title-md font-bold text-on-background">100%</p>
+</div>
+</div>
+</div>
+<!-- Recent Access Logs - Custom Component -->
+<section class="space-y-sm">
+<div class="flex justify-between items-center">
+<h2 class="font-title-md text-title-md font-bold">Access Logs</h2>
+<button class="text-primary-fixed-dim font-label-md text-label-md">View All</button>
+</div>
+<div class="glass-card rounded-xl divide-y divide-outline/10">
+<div class="p-md flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="login">login</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md font-semibold">Nominee: Jane Doe</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Access from London, UK</p>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">2m ago</p>
+</div>
+<div class="p-md flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md font-semibold">Policy Updated</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Admin Action</p>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">1h ago</p>
+</div>
+</div>
+</section>
+<!-- Partner Metrics Chart Placeholder -->
+<section class="glass-card rounded-xl p-lg space-y-md">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-md text-title-md font-bold">Partner Engagement</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Monthly sync activity</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="more_vert">more_vert</span>
+</div>
+<!-- Mock Chart Layout -->
+<div class="flex items-end justify-between h-32 pt-md px-md">
+<div class="w-4 bg-primary-container/20 rounded-t h-[40%]"></div>
+<div class="w-4 bg-primary-container/20 rounded-t h-[60%]"></div>
+<div class="w-4 bg-primary-container rounded-t h-[90%] relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-on-background text-background text-[10px] px-1 rounded font-bold">High</div>
+</div>
+<div class="w-4 bg-primary-container/20 rounded-t h-[50%]"></div>
+<div class="w-4 bg-primary-container/20 rounded-t h-[75%]"></div>
+<div class="w-4 bg-primary-container/20 rounded-t h-[30%]"></div>
+<div class="w-4 bg-primary-container/20 rounded-t h-[45%]"></div>
+</div>
+</section>
+<!-- CTA Action -->
+<button class="w-full bg-primary-container text-white py-md rounded-xl font-title-md text-title-md flex items-center justify-center gap-sm active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+            Add New Nominee
+        </button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 rounded-t-xl bg-surface dark:bg-background border-t border-outline-variant dark:border-outline/20 flex justify-around items-center h-20 px-sm pb-safe w-full shadow-sm dark:shadow-none">
+<!-- Active Tab: Dashboard -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold bg-primary-container/10 rounded-xl p-2 active-tab-glow scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:text-primary dark:hover:text-primary-fixed transition-all scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Nominees</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:text-primary dark:hover:text-primary-fixed transition-all scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+<span class="font-label-md text-label-md">Partner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:text-primary dark:hover:text-primary-fixed transition-all scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<!-- Background Decoration for true dark depth -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 opacity-30">
+<div class="absolute top-[-10%] right-[-10%] w-[80%] h-[80%] rounded-full bg-primary-container/5 blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] rounded-full bg-secondary-container/5 blur-[100px]"></div>
+</div>
+<script>
+        // Micro-interactions for dashboard elements
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.style.transform = 'scale(0.98)';
+                card.style.transition = 'transform 0.1s ease';
+            });
+            card.addEventListener('touchend', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simple chart animation simulation
+        window.addEventListener('load', () => {
+            const bars = document.querySelectorAll('.w-4.bg-primary-container');
+            bars.forEach(bar => {
+                const height = bar.style.height;
+                bar.style.height = '0';
+                setTimeout(() => {
+                    bar.style.transition = 'height 1s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                    bar.style.height = height;
+                }, 100);
+            });
+        });
+    </script>
+</body></html>

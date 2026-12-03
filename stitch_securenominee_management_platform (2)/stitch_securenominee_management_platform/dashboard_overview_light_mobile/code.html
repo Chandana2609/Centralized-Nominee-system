@@ -1,0 +1,319 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>SecureNominee - Mobile Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#3525cd",
+                    "surface-container-high": "#e2e8f8",
+                    "on-tertiary-fixed": "#001e2f",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "surface-container-low": "#f0f3ff",
+                    "primary-fixed": "#e2dfff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-tertiary-fixed-variant": "#004c6e",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#dad7ff",
+                    "outline": "#777587",
+                    "surface-dim": "#d3daea",
+                    "on-secondary-fixed": "#25005a",
+                    "on-primary-fixed": "#0f0069",
+                    "outline-variant": "#c7c4d8",
+                    "inverse-surface": "#2a313d",
+                    "primary-container": "#4f46e5",
+                    "on-surface": "#151c27",
+                    "tertiary": "#004d70",
+                    "tertiary-fixed": "#c9e6ff",
+                    "surface-container": "#e7eefe",
+                    "on-tertiary-container": "#b8e0ff",
+                    "inverse-primary": "#c3c0ff",
+                    "surface-container-highest": "#dce2f3",
+                    "surface-bright": "#f9f9ff",
+                    "tertiary-fixed-dim": "#89ceff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#712ae2",
+                    "on-surface-variant": "#464555",
+                    "surface-tint": "#4d44e3",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#eaddff",
+                    "background": "#f9f9ff",
+                    "surface-variant": "#dce2f3",
+                    "on-background": "#151c27",
+                    "on-secondary-container": "#fffbff",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#8a4cfc",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "inverse-on-surface": "#ebf1ff",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#006693",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface": "#f9f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "3xl": "64px",
+                    "xs": "4px",
+                    "container-max": "1440px",
+                    "base": "4px",
+                    "2xl": "48px",
+                    "md": "16px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-md": ["JetBrains Mono"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "title-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .active-pill {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface dark:bg-background border-b border-outline-variant dark:border-outline flex justify-between items-center h-16 px-md w-full">
+<div class="flex items-center gap-sm">
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors active:opacity-80" data-icon="menu">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed">SecureNominee</h1>
+</div>
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full border-2 border-primary-container overflow-hidden">
+<img alt="User" data-alt="A professional close-up studio portrait of a corporate executive for a high-end fintech application profile. The lighting is soft and cinematic with a clean, light-mode background. The aesthetic is modern and trustworthy, utilizing a color palette of soft indigos and crisp whites to match a premium enterprise software environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuKy5RxIYKTQKVtJw10fae05N1YX-zKucErtYIbcMRpaELGWoOMtBS-rm7jR5lEXTMlJOxppZH1kOV8ysDKOe-bOwzXvX6vou1jZall8p4tBjo0Y6RTgRbdF6ZC02kp4lLRitrQlZm_4fvXnkxH6tx7M-L9RyEPVFMMyK9P7aaN-OQvWc1Ko80AngjQvp11rm3-IoqXT8Hx0X3rUEnKYWfQB2Y0xuUSRthr8TrRvm3nm9kn2F5jkJvrXye7lbFLd10pBuGJX2jSjI">
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-20 pb-24 px-md">
+<!-- Welcome Section -->
+<section class="mb-lg">
+<h2 class="font-title-md text-title-md text-on-surface mb-xs">Welcome back, Admin</h2>
+<p class="font-body-sm text-on-surface-variant">Your enterprise security is fully operational.</p>
+</section>
+<!-- Bento Grid Stat Cards -->
+<div class="grid grid-cols-2 gap-md mb-xl">
+<!-- Total Nominees -->
+<div class="col-span-1 bg-surface-container-lowest border border-outline-variant p-md rounded-xl shadow-sm active:scale-[0.98] transition-transform">
+<div class="flex flex-col gap-sm">
+<span class="material-symbols-outlined text-primary text-[28px]" data-icon="group">group</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Total Nominees</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">1,284</p>
+</div>
+<div class="flex items-center gap-1 text-emerald-600 font-label-md">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span>+12.5%</span>
+</div>
+</div>
+</div>
+<!-- Active Sessions -->
+<div class="col-span-1 bg-surface-container-lowest border border-outline-variant p-md rounded-xl shadow-sm active:scale-[0.98] transition-transform">
+<div class="flex flex-col gap-sm">
+<span class="material-symbols-outlined text-secondary text-[28px]" data-icon="bolt">bolt</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Active Sessions</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">42</p>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span>Real-time</span>
+</div>
+</div>
+</div>
+<!-- Security Rating Full Width -->
+<div class="col-span-2 bg-primary-container text-on-primary p-lg rounded-xl shadow-lg relative overflow-hidden">
+<div class="relative z-10 flex justify-between items-center">
+<div>
+<p class="font-label-md text-label-md opacity-80 uppercase tracking-widest">Security Health</p>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile font-bold">98/100</h3>
+<p class="font-body-sm mt-1 opacity-90">Enterprise Tier Shield Active</p>
+</div>
+<div class="bg-white/20 p-3 rounded-full backdrop-blur-md">
+<span class="material-symbols-outlined text-[32px]" data-icon="verified_user">verified_user</span>
+</div>
+</div>
+<!-- Abstract Decorative Background -->
+<div class="absolute -right-4 -bottom-4 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+</div>
+</div>
+<!-- Activity Feed -->
+<section>
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-title-md text-title-md text-on-surface">Recent Activity</h3>
+<button class="font-label-md text-label-md text-primary font-bold hover:underline">View All</button>
+</div>
+<div class="space-y-sm">
+<!-- Activity Item 1 -->
+<div class="flex items-center gap-md p-md bg-surface-container-low rounded-xl border border-outline-variant/30 active:bg-surface-container-high transition-colors">
+<div class="w-12 h-12 flex items-center justify-center bg-primary-container/10 rounded-full">
+<span class="material-symbols-outlined text-primary" data-icon="person_add">person_add</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md font-semibold text-on-surface">New Nominee Added</p>
+<p class="font-body-sm text-on-surface-variant">Sarah Jenkins via Partner Portal</p>
+</div>
+<p class="font-label-md text-label-md text-outline">2m ago</p>
+</div>
+<!-- Activity Item 2 -->
+<div class="flex items-center gap-md p-md bg-surface-container-low rounded-xl border border-outline-variant/30 active:bg-surface-container-high transition-colors">
+<div class="w-12 h-12 flex items-center justify-center bg-secondary-container/10 rounded-full">
+<span class="material-symbols-outlined text-secondary" data-icon="security">security</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md font-semibold text-on-surface">Access Policy Updated</p>
+<p class="font-body-sm text-on-surface-variant">Modified for Tier 2 Partners</p>
+</div>
+<p class="font-label-md text-label-md text-outline">15m ago</p>
+</div>
+<!-- Activity Item 3 -->
+<div class="flex items-center gap-md p-md bg-surface-container-low rounded-xl border border-outline-variant/30 active:bg-surface-container-high transition-colors">
+<div class="w-12 h-12 flex items-center justify-center bg-tertiary-container/10 rounded-full">
+<span class="material-symbols-outlined text-tertiary" data-icon="handshake">handshake</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md font-semibold text-on-surface">Partner Integration</p>
+<p class="font-body-sm text-on-surface-variant">Global Trust Bank verified</p>
+</div>
+<p class="font-label-md text-label-md text-outline">1h ago</p>
+</div>
+<!-- Activity Item 4 -->
+<div class="flex items-center gap-md p-md bg-surface-container-low rounded-xl border border-outline-variant/30 active:bg-surface-container-high transition-colors">
+<div class="w-12 h-12 flex items-center justify-center bg-error-container/20 rounded-full">
+<span class="material-symbols-outlined text-error" data-icon="history">history</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md font-semibold text-on-surface">Access Log Exported</p>
+<p class="font-body-sm text-on-surface-variant">Requested by Legal Admin</p>
+</div>
+<p class="font-label-md text-label-md text-outline">3h ago</p>
+</div>
+</div>
+</section>
+<!-- Contextual FAB -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary rounded-2xl shadow-xl flex items-center justify-center text-on-primary active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-[28px]" data-icon="add">add</span>
+</button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 rounded-t-xl bg-surface dark:bg-background border-t border-outline-variant dark:border-outline shadow-sm dark:shadow-none flex justify-around items-center h-20 px-sm pb-safe w-full">
+<!-- Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold bg-primary-container/10 rounded-xl p-2 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</a>
+<!-- Nominees -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:text-primary dark:hover:text-primary-fixed transition-all scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md mt-1">Nominees</span>
+</a>
+<!-- Partner -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:text-primary dark:hover:text-primary-fixed transition-all scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+<span class="font-label-md text-label-md mt-1">Partner</span>
+</a>
+<!-- Settings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:text-primary dark:hover:text-primary-fixed transition-all scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md mt-1">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interactions for active state feedback
+        document.querySelectorAll('nav a').forEach(item => {
+            item.addEventListener('click', function(e) {
+                // Remove active classes from all
+                document.querySelectorAll('nav a').forEach(nav => {
+                    nav.classList.remove('text-primary', 'dark:text-primary-fixed', 'font-bold', 'bg-primary-container/10');
+                    nav.classList.add('text-on-surface-variant', 'dark:text-outline');
+                    const icon = nav.querySelector('.material-symbols-outlined');
+                    if(icon) icon.style.fontVariationSettings = "'FILL' 0";
+                });
+                
+                // Add to clicked
+                this.classList.remove('text-on-surface-variant', 'dark:text-outline');
+                this.classList.add('text-primary', 'dark:text-primary-fixed', 'font-bold', 'bg-primary-container/10');
+                const icon = this.querySelector('.material-symbols-outlined');
+                if(icon) icon.style.fontVariationSettings = "'FILL' 1";
+            });
+        });
+
+        // Pull to refresh simulation
+        let touchstartY = 0;
+        let touchendY = 0;
+        
+        document.addEventListener('touchstart', e => {
+            touchstartY = e.changedTouches[0].screenY;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchendY = e.changedTouches[0].screenY;
+            if (touchendY > touchstartY + 150 && window.scrollY === 0) {
+                location.reload();
+            }
+        });
+    </script>
+</body></html>

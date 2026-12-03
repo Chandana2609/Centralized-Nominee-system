@@ -1,0 +1,293 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=390, initial-scale=1.0" name="viewport">
+<title>SecureNominee Dashboard - Dark Edition</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#4d44e3",
+                      "surface": "#f9f9ff",
+                      "surface-bright": "#f9f9ff",
+                      "on-tertiary-fixed": "#001e2f",
+                      "secondary": "#712ae2",
+                      "on-error-container": "#93000a",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "tertiary": "#004d70",
+                      "secondary-fixed-dim": "#d2bbff",
+                      "inverse-primary": "#c3c0ff",
+                      "primary-fixed": "#e2dfff",
+                      "outline-variant": "#c7c4d8",
+                      "error": "#ba1a1a",
+                      "surface-container-high": "#e2e8f8",
+                      "on-secondary-fixed": "#25005a",
+                      "error-container": "#ffdad6",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#b8e0ff",
+                      "on-background": "#151c27",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "primary-container": "#4f46e5",
+                      "outline": "#777587",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#dce2f3",
+                      "surface-container": "#e7eefe",
+                      "on-primary-fixed": "#0f0069",
+                      "inverse-on-surface": "#ebf1ff",
+                      "surface-dim": "#d3daea",
+                      "on-primary-container": "#dad7ff",
+                      "tertiary-fixed-dim": "#89ceff",
+                      "on-tertiary": "#ffffff",
+                      "background": "#f9f9ff",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed-variant": "#004c6e",
+                      "surface-container-low": "#f0f3ff",
+                      "secondary-fixed": "#eaddff",
+                      "inverse-surface": "#2a313d",
+                      "tertiary-container": "#006693",
+                      "on-surface-variant": "#464555",
+                      "surface-variant": "#dce2f3",
+                      "on-secondary-fixed-variant": "#5a00c6",
+                      "on-secondary-container": "#fffbff",
+                      "secondary-container": "#8a4cfc",
+                      "tertiary-fixed": "#c9e6ff",
+                      "primary": "#3525cd",
+                      "on-surface": "#151c27"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "base": "4px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "sm": "8px",
+                      "container-max": "1440px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "2xl": "48px",
+                      "3xl": "64px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Hanken Grotesk"],
+                      "display-lg": ["Hanken Grotesk"],
+                      "title-md": ["Hanken Grotesk"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["JetBrains Mono"],
+                      "headline-lg-mobile": ["Hanken Grotesk"],
+                      "body-sm": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #151c27; /* inverse-surface depth */
+            width: 390px;
+            margin: 0 auto;
+            overflow-x: hidden;
+            color: #ebf1ff;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .circular-progress {
+            background: conic-gradient(#4f46e5 94%, #2a313d 0);
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        ::-webkit-scrollbar {
+            width: 0;
+            background: transparent;
+        }
+    </style>
+</head>
+<body class="dark selection:bg-primary-container selection:text-white">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-50 bg-inverse-surface border-b border-outline shadow-sm flex items-center justify-between px-gutter py-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-inverse-primary" data-icon="security">security</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-inverse-primary">SecureNominee</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-base active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-surface-variant" data-icon="search">search</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate executive in her 30s with a confident expression, set against a blurred high-tech office background. The lighting is dramatic and cool-toned to match a sleek dark-mode UI aesthetic. The overall mood is authoritative, reliable, and sophisticated, featuring a palette of deep blues and subtle highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7k345OF_XJVZwcEJdJbFMk1XNbCzwk-LHtp-0B4veisLjnP37ytf_uSg0KzNEr9yZ5YHJZxRjN0uvTHaxG77M_6BCIaU2K5jnpB4w5nc7a5NZrAMp-PiZK_LUNaGDavTNlU6F-ng7l7Jnjj6J6BxO0jflPvCXMgH7KJReYB10vqbEvbBC8hDQ5Qz5PGpI6RFzjfHx5bL4P-q9ehpQ72P73D464VWaFt14ptmVmzbet94t4hXLqwh58UUpk-2gMC4751txzYGUjmU">
+</div>
+</div>
+</header>
+<main class="px-gutter pt-lg pb-32 space-y-lg">
+<!-- Welcome Section -->
+<section>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-primary-container">Dashboard</h2>
+<p class="font-body-sm text-body-sm text-surface-variant">System health and nominee oversight.</p>
+</section>
+<!-- Stats Grid (Stacked for Mobile) -->
+<section class="space-y-sm">
+<div class="bg-inverse-surface border border-outline rounded-xl p-md shadow-sm active:bg-surface-container-highest transition-colors">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="group">group</span>
+<span class="font-label-md text-label-md text-emerald-400 bg-emerald-400/10 px-sm py-xs rounded-full">+2.4%</span>
+</div>
+<p class="font-label-md text-label-md text-surface-variant">Total Nominees</p>
+<p class="font-headline-lg text-headline-lg text-on-surface-variant mt-xs">14,284</p>
+</div>
+<div class="bg-inverse-surface border border-outline rounded-xl p-md shadow-sm active:bg-surface-container-highest transition-colors">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="verified_user">verified_user</span>
+<span class="font-label-md text-label-md text-emerald-400 bg-emerald-400/10 px-sm py-xs rounded-full">Optimal</span>
+</div>
+<p class="font-label-md text-label-md text-surface-variant">Verified Identities</p>
+<p class="font-headline-lg text-headline-lg text-on-surface-variant mt-xs">13,902</p>
+</div>
+<div class="bg-inverse-surface border border-outline rounded-xl p-md shadow-sm active:bg-surface-container-highest transition-colors">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-secondary-fixed-dim" data-icon="handshake">handshake</span>
+</div>
+<p class="font-label-md text-label-md text-surface-variant">Partner Integrations</p>
+<p class="font-headline-lg text-headline-lg text-on-surface-variant mt-xs">86</p>
+</div>
+<div class="bg-inverse-surface border border-outline rounded-xl p-md shadow-sm active:bg-surface-container-highest transition-colors">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-error" data-icon="pending_actions">pending_actions</span>
+<span class="font-label-md text-label-md text-error bg-error/10 px-sm py-xs rounded-full">Attention</span>
+</div>
+<p class="font-label-md text-label-md text-surface-variant">Pending Requests</p>
+<p class="font-headline-lg text-headline-lg text-on-surface-variant mt-xs">24</p>
+</div>
+</section>
+<!-- Charts Section -->
+<section class="bg-inverse-surface border border-outline rounded-xl p-md shadow-sm">
+<h3 class="font-title-md text-title-md mb-md">Identity Status Distribution</h3>
+<div class="flex items-end justify-between h-40 gap-sm mt-lg"><div class="flex flex-col items-center gap-xs w-full"><div class="bg-primary w-10 rounded-t-sm transition-all duration-700 shadow-[0_0_8px_rgba(79,70,229,0.5)]" style="height: 45%;"></div><span class="font-label-md text-label-md text-surface-variant">WK 1</span></div><div class="flex flex-col items-center gap-xs w-full"><div class="bg-primary w-10 rounded-t-sm transition-all duration-700 shadow-[0_0_8px_rgba(79,70,229,0.5)]" style="height: 70%;"></div><span class="font-label-md text-label-md text-surface-variant">WK 2</span></div><div class="flex flex-col items-center gap-xs w-full"><div class="bg-primary w-10 rounded-t-sm transition-all duration-700 shadow-[0_0_8px_rgba(79,70,229,0.5)]" style="height: 55%;"></div><span class="font-label-md text-label-md text-surface-variant">WK 3</span></div><div class="flex flex-col items-center gap-xs w-full"><div class="bg-primary w-10 rounded-t-sm transition-all duration-700 shadow-[0_0_8px_rgba(79,70,229,0.5)]" style="height: 90%;"></div><span class="font-label-md text-label-md text-surface-variant">WK 4</span></div><div class="flex flex-col items-center gap-xs w-full"><div class="bg-primary w-10 rounded-t-sm transition-all duration-700 shadow-[0_0_8px_rgba(79,70,229,0.5)]" style="height: 65%;"></div><span class="font-label-md text-label-md text-surface-variant">WK 5</span></div></div>
+</section>
+<!-- Identity Health -->
+<section class="bg-inverse-surface border border-outline rounded-xl p-md shadow-sm flex items-center gap-lg">
+<div class="relative w-24 h-24 flex items-center justify-center shrink-0">
+<div class="circular-progress w-24 h-24 rounded-full flex items-center justify-center">
+<div class="bg-inverse-surface w-[80%] h-[80%] rounded-full flex items-center justify-center">
+<span class="font-title-md text-title-md text-on-primary-container">94%</span>
+</div>
+</div>
+</div>
+<div>
+<h3 class="font-title-md text-title-md">Identity Health Score</h3>
+<p class="font-body-sm text-body-sm text-surface-variant mt-xs">System-wide integrity is within enterprise threshold.</p>
+</div>
+</section>
+<!-- Partner Integrations -->
+<section class="space-y-sm">
+<div class="flex justify-between items-center px-xs">
+<h3 class="font-title-md text-title-md">Active Partners</h3>
+<button class="text-primary-fixed-dim font-label-md text-label-md">View All</button>
+</div>
+<div class="bg-inverse-surface border border-outline rounded-xl p-md flex items-center gap-md shadow-sm">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance">account_balance</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md font-semibold text-on-surface-variant">Apex Financial</p>
+<p class="font-body-sm text-body-sm text-surface-variant">Full API Sync • Stable</p>
+</div>
+<span class="material-symbols-outlined text-emerald-400" data-icon="check_circle" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+</div>
+</section>
+<!-- Activity Feed -->
+<section class="space-y-md">
+<h3 class="font-title-md text-title-md px-xs">Recent Activity</h3>
+<div class="space-y-0 border-l border-outline ml-3 pl-6 space-y-6">
+<div class="relative">
+<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-full bg-primary-container shadow-[0_0_8px_rgba(79,70,229,0.5)]"></div>
+<p class="font-body-sm text-body-sm font-medium">New Nominee Added</p>
+<p class="font-body-sm text-body-sm text-surface-variant mt-xs">Sarah Jenkins (ID: #4482) was successfully onboarded by Apex Financial.</p>
+<p class="font-label-md text-label-md text-outline mt-sm">2 minutes ago</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-full bg-tertiary shadow-[0_0_8px_rgba(0,102,147,0.5)]"></div>
+<p class="font-body-sm text-body-sm font-medium">System Audit Completed</p>
+<p class="font-body-sm text-body-sm text-surface-variant mt-xs">Bi-weekly security sync finished with 0 critical failures detected.</p>
+<p class="font-label-md text-label-md text-outline mt-sm">1 hour ago</p>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full mt-auto mb-16 border-t border-outline flex flex-col items-center gap-base py-lg px-gutter text-center bg-surface-dim">
+<p class="font-label-md text-label-md font-semibold text-on-surface">SecureNominee v2.4.0</p>
+<div class="flex gap-md mt-sm">
+<button class="font-body-sm text-body-sm text-on-surface-variant hover:underline hover:text-primary transition-opacity duration-200">Help Center</button>
+<span class="text-outline">|</span>
+<button class="font-body-sm text-body-sm text-on-surface-variant hover:underline hover:text-primary transition-opacity duration-200">Logout</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-md">© 2024 SecureNominee. All rights reserved.</p>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-inverse-surface border-t border-outline shadow-lg">
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: &quot;FILL&quot; 1;">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-surface-variant hover:bg-surface-container-highest active:scale-90 transition-transform p-1">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md mt-1">Nominees</span>
+</button>
+<button class="flex flex-col items-center justify-center text-surface-variant hover:bg-surface-container-highest active:scale-90 transition-transform p-1">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+<span class="font-label-md text-label-md mt-1">Partners</span>
+</button>
+<button class="flex flex-col items-center justify-center text-surface-variant hover:bg-surface-container-highest active:scale-90 transition-transform p-1">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md mt-1">Settings</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for cards
+        document.querySelectorAll('section > div').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.classList.add('scale-[0.98]');
+            });
+            card.addEventListener('touchend', () => {
+                card.classList.remove('scale-[0.98]');
+            });
+        });
+
+        // Simple animation trigger for chart bars
+        window.addEventListener('load', () => {
+            const bars = document.querySelectorAll('.bg-primary-container, .bg-secondary-container, .bg-tertiary-container, .bg-primary');
+            bars.forEach(bar => {
+                const height = bar.style.height;
+                bar.style.height = '0%';
+                setTimeout(() => {
+                    bar.style.height = height;
+                }, 100);
+            });
+        });
+    </script>
+
+
+</body></html>

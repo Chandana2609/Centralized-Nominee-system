@@ -1,0 +1,284 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SecureNominee | Partner Registration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#dad7ff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "inverse-surface": "#121121", /* Overridden for True Dark Foundation */
+                        "secondary-fixed": "#eaddff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "surface-dim": "#1a192b",
+                        "on-error-container": "#93000a",
+                        "secondary": "#712ae2",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#3f3e4d",
+                        "on-surface": "#f9f9ff",
+                        "secondary-container": "#8a4cfc",
+                        "on-surface-variant": "#c7c4d8",
+                        "surface": "#121121", /* Deep charcoal background */
+                        "primary-container": "#4f46e5",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "tertiary-container": "#006693",
+                        "surface-tint": "#4d44e3",
+                        "surface-container-high": "#1e1d2e",
+                        "on-secondary-container": "#fffbff",
+                        "background": "#121121",
+                        "on-tertiary-fixed": "#001e2f",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-variant": "#2a293d",
+                        "tertiary": "#004d70",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#c9e6ff",
+                        "surface-container-lowest": "#0a0a0f",
+                        "outline": "#777587",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#2a293d",
+                        "surface-container-low": "#181726",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#b8e0ff",
+                        "primary-fixed": "#e2dfff",
+                        "primary": "#4f46e5", /* Adjusted for Dark indigo visibility */
+                        "on-primary-fixed": "#0f0069",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "on-background": "#f9f9ff",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-bright": "#1e1d2e",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container": "#151424"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "3xl": "64px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "2xl": "48px",
+                        "lg": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Hanken Grotesk"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #121121;
+            color: #f9f9ff;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(30, 29, 46, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- SideNavBar -->
+<aside class="w-[280px] h-full fixed left-0 top-0 bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col p-md z-50">
+<div class="mb-xl px-4">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed-dim">SecureNominee</h1>
+<p class="font-body-sm text-on-surface-variant opacity-70">Partner Portal</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Registration is Active -->
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 border-l-4 border-primary transition-all opacity-90" href="#">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span class="font-body-md">Registration</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+<span class="font-body-md">Access Requests</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-body-md">Granted Access</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-body-md">Audit Logs</span>
+</a>
+</nav>
+<div class="mt-auto pt-md border-t border-outline-variant space-y-2">
+<button class="w-full bg-primary-container text-on-primary py-3 rounded-lg font-title-md hover:brightness-110 transition-all flex items-center justify-center gap-2 mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+                New Request
+            </button>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-2 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-2 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-body-sm">Support</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="h-16 fixed top-0 right-0 z-40 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center w-[calc(100%-280px)] ml-[280px] px-lg">
+<div class="flex items-center bg-surface-container-low px-4 py-2 rounded-full w-96">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full placeholder:text-outline" placeholder="Search partners or requests..." type="text">
+<span class="font-label-md text-outline ml-2">⌘K</span>
+</div>
+<div class="flex items-center gap-lg">
+<button class="text-on-surface-variant hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="flex items-center gap-3 pl-lg border-l border-outline-variant">
+<div class="text-right">
+<p class="font-body-sm font-semibold">Alex Rivera</p>
+<p class="text-[10px] uppercase tracking-wider text-outline">Partner Admin</p>
+</div>
+<img alt="User Profile" class="w-10 h-10 rounded-full border-2 border-primary-container" data-alt="A professional headshot of a corporate administrator in a dark, high-end office setting. The lighting is moody and sophisticated, highlighting sharp facial features and professional attire. The background features blurred architectural elements of a modern enterprise building at night, consistent with a deep charcoal and indigo color palette. The overall mood is one of authority and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW3BPt56HDcsmWJzRbogrQk0Ax546AaEN24ygGZ6ldI0Btr5xkV3Fhn2FxMThNXR9xFb8ySGvjf29kRpAsNadKqx0dM_vOQJD5cQ7Jo49ZE1TMYMu97jZwjtNvzRZFvPBmuKtK3VgBn7MoWPYdnybcB015lg7HIaWg0WSl-lRZuYn-wjD3Vq5pJVWKSdc3OLZeRhwQoWda89cjChIxlMRUlAN2K3j2N6EGLr_DtgNkG3RGWTfWhFp0yxNmhsEUr4NnQkAWMi-5Cck">
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-[280px] pt-24 pb-xl px-xl min-h-screen flex items-center justify-center">
+<!-- Background decorative elements -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none overflow-hidden -z-10">
+<div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[5%] left-[30%] w-[400px] h-[400px] bg-secondary/5 rounded-full blur-[100px]"></div>
+</div>
+<div class="max-w-4xl w-full grid md:grid-cols-12 gap-gutter items-center">
+<!-- Branding/Info Column -->
+<div class="md:col-span-5 space-y-md pr-lg">
+<span class="font-label-md text-primary bg-primary/10 px-3 py-1 rounded-full uppercase tracking-widest">Onboarding Phase I</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface leading-tight">Empower your clients with SecureNominee.</h2>
+<p class="font-body-lg text-on-surface-variant">Join our ecosystem of trusted financial partners. Our streamlined registration process ensures regulatory compliance while maximizing administrative efficiency.</p>
+<div class="flex flex-col gap-sm pt-md">
+<div class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">Enterprise-grade security protocols</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">Real-time nominee tracking</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">Seamless API integration</span>
+</div>
+</div>
+</div>
+<!-- Form Card -->
+<div class="md:col-span-7">
+<div class="glass-card p-xl rounded-2xl shadow-2xl">
+<div class="mb-lg">
+<h3 class="font-title-md text-title-md text-on-surface mb-2">Partner Registration</h3>
+<p class="font-body-sm text-on-surface-variant">Complete the details below to initialize your partner account.</p>
+</div>
+<form class="space-y-md" id="registrationForm" onsubmit="event.preventDefault();">
+<div class="grid grid-cols-2 gap-md">
+<div class="col-span-2">
+<label class="font-label-md text-outline block mb-xs">Organization Name</label>
+<input class="w-full bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-lg px-4 py-3 text-on-surface transition-all outline-none" placeholder="e.g. Global Assets Corp" type="text">
+</div>
+<div class="col-span-2 md:col-span-1">
+<label class="font-label-md text-outline block mb-xs">Contact Person</label>
+<input class="w-full bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-lg px-4 py-3 text-on-surface transition-all outline-none" placeholder="Full Name" type="text">
+</div>
+<div class="col-span-2 md:col-span-1">
+<label class="font-label-md text-outline block mb-xs">Organization Type</label>
+<select class="w-full bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-lg px-4 py-3 text-on-surface transition-all outline-none appearance-none">
+<option>Investment Bank</option>
+<option>Asset Management</option>
+<option>Family Office</option>
+<option>Fintech Platform</option>
+<option>Legal Advisory</option>
+</select>
+</div>
+<div class="col-span-2 md:col-span-1">
+<label class="font-label-md text-outline block mb-xs">Email Address</label>
+<input class="w-full bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-lg px-4 py-3 text-on-surface transition-all outline-none" placeholder="name@organization.com" type="email">
+</div>
+<div class="col-span-2 md:col-span-1">
+<label class="font-label-md text-outline block mb-xs">Phone Number</label>
+<input class="w-full bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-lg px-4 py-3 text-on-surface transition-all outline-none" placeholder="+1 (555) 000-0000" type="tel">
+</div>
+</div>
+<div class="pt-md">
+<label class="flex items-start gap-3 cursor-pointer group">
+<input class="mt-1 rounded border-outline-variant bg-surface-container-low text-primary focus:ring-primary" type="checkbox">
+<span class="font-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">
+                                    I agree to the <a class="text-primary hover:underline" href="#">Terms of Service</a> and <a class="text-primary hover:underline" href="#">Privacy Policy</a> regarding partner data handling and compliance.
+                                </span>
+</label>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-title-md hover:brightness-110 active:scale-[0.98] transition-all shadow-lg shadow-primary/20 mt-lg" type="submit">
+                            Register Organization
+                        </button>
+</form>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.parentElement.classList.add('scale-[1.01]');
+                el.parentElement.style.transition = 'transform 0.2s ease';
+            });
+            el.addEventListener('blur', () => {
+                el.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // Search shortcut hint interaction
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('input[type="text"]').focus();
+            }
+        });
+    </script>
+</body></html>

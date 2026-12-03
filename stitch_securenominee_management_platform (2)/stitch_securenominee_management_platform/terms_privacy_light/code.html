@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SecureNominee - Terms &amp; Privacy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#151c27",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container": "#e7eefe",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#4d44e3",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-container-high": "#e2e8f8",
+                        "surface-bright": "#f9f9ff",
+                        "primary-fixed": "#e2dfff",
+                        "on-tertiary-fixed": "#001e2f",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "secondary": "#712ae2",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "primary-container": "#4f46e5",
+                        "tertiary-fixed": "#c9e6ff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "outline": "#777587",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2a313d",
+                        "on-background": "#151c27",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#dce2f3",
+                        "secondary-fixed": "#eaddff",
+                        "inverse-primary": "#c3c0ff",
+                        "on-primary-container": "#dad7ff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "background": "#f9f9ff",
+                        "surface-variant": "#dce2f3",
+                        "outline-variant": "#c7c4d8",
+                        "secondary-container": "#8a4cfc",
+                        "tertiary-container": "#006693",
+                        "surface": "#f9f9ff",
+                        "on-surface-variant": "#464555",
+                        "primary": "#3525cd",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-tertiary-container": "#b8e0ff",
+                        "tertiary": "#004d70",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-container-low": "#f0f3ff",
+                        "surface-dim": "#d3daea",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "2xl": "48px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "3xl": "64px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+            color: #151c27;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0f3ff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c7c4d8;
+            border-radius: 4px;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 px-gutter w-full sticky top-0 z-40 bg-surface border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-md">
+<span class="font-display-lg text-headline-lg font-black text-primary">SecureNominee</span>
+<div class="hidden md:flex ml-lg gap-lg">
+<nav class="flex gap-md h-full items-center">
+<a class="text-on-surface-variant hover:bg-primary-fixed transition-colors px-md py-sm rounded-lg font-body-md text-body-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:bg-primary-fixed transition-colors px-md py-sm rounded-lg font-body-md text-body-md" href="#">Nominees</a>
+<a class="text-on-surface-variant hover:bg-primary-fixed transition-colors px-md py-sm rounded-lg font-body-md text-body-md" href="#">Vaults</a>
+<a class="text-primary font-bold border-b-2 border-primary px-md py-sm font-body-md text-body-md" href="#">Privacy</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-full border-none focus:ring-2 focus:ring-primary w-64 text-body-sm font-body-sm" placeholder="Search legal docs..." type="text"/>
+</div>
+<button class="material-symbols-outlined p-2 rounded-full hover:bg-primary-fixed text-on-surface-variant transition-colors">notifications</button>
+<img alt="User" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A professional close-up headshot of a user for a profile avatar. The individual is smiling warmly against a soft, out-of-focus office background. The lighting is clean and bright, reflecting a high-trust corporate environment. The overall aesthetic is modern and professional, using a clean light-mode palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdIxJXpSx76q3LBnILXBvwbRGSqBX3Lvm-jGwXbloq_5s9UgvivA8wQurypJzck_llmntni2EWe7QISVEK4cXv2YdZoWEBuzUDHJuYZ2H0SWAqYUK46sr8jxOZB4bO6yX0hpZOJ3tr1NFaqmmyKWQlYdnAqaRnNf2JFmEr04R6eVXtmdJ4Cra-66xmXOjbLvYA1mmr7GGNH1JBgS-5CUfQUKxDOTGwYyQf75Rwh-dI5PTTBPxjmAPvZS70FRt5pFi8O3q4rq2UKbA"/>
+</div>
+</header>
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] w-72 border-r border-outline-variant bg-surface-container-low sticky top-16">
+<div class="p-lg flex flex-col gap-sm">
+<div class="flex items-center gap-md p-md bg-secondary-fixed text-primary border-l-4 border-primary rounded-r-lg">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md text-label-md">Nominees</span>
+</div>
+<div class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">handshake</span>
+<span class="font-label-md text-label-md">Partner Access</span>
+</div>
+<div class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+</div>
+<div class="mt-auto p-lg border-t border-outline-variant">
+<!-- Legal Inquiry Contact Card -->
+<div class="bg-surface-container-highest p-md rounded-xl mb-lg border border-outline-variant">
+<p class="font-title-md text-on-surface mb-xs">Legal Inquiry</p>
+<p class="font-body-sm text-on-surface-variant mb-md">Need clarification on our terms?</p>
+<button class="w-full py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">Contact Legal Team</button>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</div>
+<div class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-error">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-xl max-w-container-max mx-auto overflow-y-auto">
+<header class="mb-2xl flex justify-between items-end">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-sm">Terms &amp; Privacy</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Last updated: October 24, 2023. This agreement outlines your rights and responsibilities when using SecureNominee’s enterprise suite.</p>
+</div>
+<button class="flex items-center gap-sm bg-primary-container text-on-primary-container px-lg py-md rounded-xl font-title-md hover:bg-primary transition-colors shadow-md active:scale-95">
+<span class="material-symbols-outlined">download</span>
+                    Download PDF
+                </button>
+</header>
+<!-- Executive Summary -->
+<section class="mb-3xl p-lg bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-sm">
+<div class="flex items-center gap-md mb-md">
+<span class="p-sm bg-primary-fixed text-primary rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+</span>
+<h2 class="font-headline-lg text-title-md">Executive Summary</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="p-md bg-surface rounded-xl border border-outline-variant">
+<h3 class="font-title-md text-primary mb-xs">Ownership</h3>
+<p class="font-body-sm text-on-surface-variant">You maintain 100% ownership of your nominee data. SecureNominee acts only as a secure vault.</p>
+</div>
+<div class="p-md bg-surface rounded-xl border border-outline-variant">
+<h3 class="font-title-md text-primary mb-xs">Privacy</h3>
+<p class="font-body-sm text-on-surface-variant">We never sell your data to third parties. Encryption keys are client-managed for maximum security.</p>
+</div>
+<div class="p-md bg-surface rounded-xl border border-outline-variant">
+<h3 class="font-title-md text-primary mb-xs">Compliance</h3>
+<p class="font-body-sm text-on-surface-variant">Fully GDPR, SOC 2, and HIPAA compliant. Regular third-party audits ensure persistent safety.</p>
+</div>
+</div>
+</section>
+<!-- Introduction -->
+<section class="mb-3xl">
+<h2 class="font-headline-lg text-headline-lg mb-lg">1. Introduction</h2>
+<div class="prose max-w-none text-on-surface-variant font-body-md space-y-md">
+<p>Welcome to SecureNominee. By accessing or using our services, you agree to be bound by these Terms of Service. If you disagree with any part of the terms, you may not access the service.</p>
+<p>Our service provides enterprise-level nominee management, including secure document storage, automated transition protocols, and legal compliance tracking for high-net-worth individuals and corporate entities.</p>
+</div>
+</section>
+<!-- Data Collection -->
+<section class="mb-3xl">
+<h2 class="font-headline-lg text-headline-lg mb-lg">2. Data Collection &amp; Privacy</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+<div class="p-xl bg-surface-container border border-outline-variant rounded-2xl">
+<div class="flex items-center gap-md mb-lg">
+<span class="material-symbols-outlined text-primary text-3xl">person</span>
+<h3 class="font-headline-lg text-title-md">Personal Data</h3>
+</div>
+<ul class="space-y-md text-on-surface-variant font-body-md">
+<li class="flex gap-md"><span class="text-primary">•</span> Name, email, and professional credentials of account holders.</li>
+<li class="flex gap-md"><span class="text-primary">•</span> Government-issued identification for KYC compliance.</li>
+<li class="flex gap-md"><span class="text-primary">•</span> Contact information for designated nominees and legal representatives.</li>
+</ul>
+</div>
+<div class="p-xl bg-surface-container border border-outline-variant rounded-2xl">
+<div class="flex items-center gap-md mb-lg">
+<span class="material-symbols-outlined text-primary text-3xl">bar_chart</span>
+<h3 class="font-headline-lg text-title-md">Usage Data</h3>
+</div>
+<ul class="space-y-md text-on-surface-variant font-body-md">
+<li class="flex gap-md"><span class="text-primary">•</span> IP addresses and session durations for security audit logs.</li>
+<li class="flex gap-md"><span class="text-primary">•</span> Metadata related to document uploads (timestamps, file sizes).</li>
+<li class="flex gap-md"><span class="text-primary">•</span> Frequency of access by partner entities or legal agents.</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Acceptable Use Policy -->
+<section class="mb-3xl">
+<h2 class="font-headline-lg text-headline-lg mb-lg">3. Acceptable Use Policy</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+<div class="p-lg bg-surface-bright border border-outline-variant rounded-xl flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-error mb-sm">block</span>
+<p class="font-title-md">No Unlawful Use</p>
+</div>
+<div class="p-lg bg-surface-bright border border-outline-variant rounded-xl flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-error mb-sm">shield_person</span>
+<p class="font-title-md">No Impersonation</p>
+</div>
+<div class="p-lg bg-surface-bright border border-outline-variant rounded-xl flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-error mb-sm">security_update_warning</span>
+<p class="font-title-md">No Reverse Engineering</p>
+</div>
+<div class="p-lg bg-surface-bright border border-outline-variant rounded-xl flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-error mb-sm">bolt</span>
+<p class="font-title-md">No Automated Scraping</p>
+</div>
+</div>
+</section>
+<!-- Compliance Standards Table -->
+<section class="mb-3xl">
+<h2 class="font-headline-lg text-headline-lg mb-lg">4. Compliance Standards</h2>
+<div class="overflow-hidden border border-outline-variant rounded-2xl bg-surface">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high">
+<th class="px-lg py-md font-label-md text-label-md uppercase tracking-wider text-on-surface-variant border-b border-outline-variant">Standard</th>
+<th class="px-lg py-md font-label-md text-label-md uppercase tracking-wider text-on-surface-variant border-b border-outline-variant">Status</th>
+<th class="px-lg py-md font-label-md text-label-md uppercase tracking-wider text-on-surface-variant border-b border-outline-variant">Last Audited</th>
+<th class="px-lg py-md font-label-md text-label-md uppercase tracking-wider text-on-surface-variant border-b border-outline-variant">Coverage</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-lg py-lg font-title-md">GDPR</td>
+<td class="px-lg py-lg">
+<span class="px-3 py-1 bg-green-100 text-green-800 rounded-full font-label-md text-xs">Compliant</span>
+</td>
+<td class="px-lg py-lg font-label-md text-on-surface-variant">Sept 2023</td>
+<td class="px-lg py-lg font-body-sm text-on-surface-variant">EU Data Privacy Rights</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-lg py-lg font-title-md">SOC 2 Type II</td>
+<td class="px-lg py-lg">
+<span class="px-3 py-1 bg-green-100 text-green-800 rounded-full font-label-md text-xs">Certified</span>
+</td>
+<td class="px-lg py-lg font-label-md text-on-surface-variant">Aug 2023</td>
+<td class="px-lg py-lg font-body-sm text-on-surface-variant">Security &amp; Confidentiality</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-lg py-lg font-title-md">HIPAA</td>
+<td class="px-lg py-lg">
+<span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full font-label-md text-xs">Aligned</span>
+</td>
+<td class="px-lg py-lg font-label-md text-on-surface-variant">July 2023</td>
+<td class="px-lg py-lg font-body-sm text-on-surface-variant">Health Data Management</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Termination -->
+<section class="mb-3xl p-2xl bg-on-surface text-surface-container-lowest rounded-3xl relative overflow-hidden">
+<div class="relative z-10">
+<h2 class="font-headline-lg text-headline-lg mb-lg">5. Termination &amp; Data Portability</h2>
+<p class="font-body-lg mb-xl max-w-3xl opacity-90">You may close your account at any time. Upon termination, we provide a 30-day "Portability Window" during which you can export all stored nominee data in a standardized encrypted format. After this period, data is permanently scrubbed from our active servers according to our zero-retention policy.</p>
+<div class="flex gap-lg">
+<button class="px-lg py-md border border-outline-variant rounded-xl font-title-md hover:bg-white/10 transition-colors">Request Account Closure</button>
+<button class="px-lg py-md bg-primary-container text-white rounded-xl font-title-md hover:bg-primary transition-colors">Export All Data</button>
+</div>
+</div>
+<!-- Decorative background pattern -->
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-primary opacity-20 blur-3xl rounded-full"></div>
+</section>
+<footer class="mt-2xl py-xl border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-lg">
+<p class="font-body-sm text-on-surface-variant">© 2023 SecureNominee Enterprise Solutions. All rights reserved.</p>
+<div class="flex gap-xl text-on-surface-variant font-label-md">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Cookie Settings</a>
+<a class="hover:text-primary transition-colors" href="#">Global SLA</a>
+</div>
+</footer>
+</main>
+</div>
+<!-- Mobile Navigation (hidden on desktop) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant flex justify-around items-center h-16 z-50">
+<button class="flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-[10px]">Home</span>
+</button>
+<button class="flex flex-col items-center gap-xs text-primary font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">privacy_tip</span>
+<span class="font-label-md text-[10px]">Privacy</span>
+</button>
+<button class="flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-[10px]">Settings</span>
+</button>
+</nav>
+<script>
+        // Simple scroll reveal or micro-interactions
+        document.querySelectorAll('.hover\\:bg-surface-container-low').forEach(row => {
+            row.addEventListener('click', () => {
+                row.classList.add('scale-[0.99]');
+                setTimeout(() => row.classList.remove('scale-[0.99]'), 100);
+            });
+        });
+
+        // Search bar interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary');
+        });
+    </script>
+</body></html>
