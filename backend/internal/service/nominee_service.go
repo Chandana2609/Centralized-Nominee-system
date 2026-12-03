@@ -6,8 +6,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/jadalachandana/SecureNominee/backend/internal/model"
-	"github.com/jadalachandana/SecureNominee/backend/internal/repository"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/model"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/repository"
 )
 
 type NomineeService struct {

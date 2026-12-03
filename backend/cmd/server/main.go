@@ -7,9 +7,9 @@ import (
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
-	"github.com/jadalachandana/SecureNominee/backend/internal/config"
-	"github.com/jadalachandana/SecureNominee/backend/internal/database"
-	"github.com/jadalachandana/SecureNominee/backend/internal/routes"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/config"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/database"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/routes"
 )
 
 func main() {

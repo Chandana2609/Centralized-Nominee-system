@@ -6,11 +6,11 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/jadalachandana/SecureNominee/backend/internal/config"
-	"github.com/jadalachandana/SecureNominee/backend/internal/handler"
-	"github.com/jadalachandana/SecureNominee/backend/internal/middleware"
-	"github.com/jadalachandana/SecureNominee/backend/internal/repository"
-	"github.com/jadalachandana/SecureNominee/backend/internal/service"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/config"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/handler"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/middleware"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/repository"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/service"
 )
 
 func Register(router *gin.Engine, db *pgxpool.Pool, cfg *config.Config) {

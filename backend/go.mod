@@ -1,4 +1,4 @@
-module github.com/jadalachandana/SecureNominee/backend
+module github.com/jadalachandana/centralized-nominee-system/backend
 
 go 1.25.0
 

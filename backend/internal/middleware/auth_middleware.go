@@ -6,8 +6,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/jadalachandana/SecureNominee/backend/internal/config"
-	"github.com/jadalachandana/SecureNominee/backend/internal/utils"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/config"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/utils"
 )
 
 // AuthMiddleware validates JWT tokens and stores authenticated user details

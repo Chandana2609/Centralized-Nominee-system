@@ -7,10 +7,10 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/jadalachandana/SecureNominee/backend/internal/config"
-	"github.com/jadalachandana/SecureNominee/backend/internal/model"
-	"github.com/jadalachandana/SecureNominee/backend/internal/repository"
-	"github.com/jadalachandana/SecureNominee/backend/internal/utils"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/config"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/model"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/repository"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/utils"
 )
 
 type AuthService struct {

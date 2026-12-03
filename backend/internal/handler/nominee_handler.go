@@ -6,9 +6,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 
-	"github.com/jadalachandana/SecureNominee/backend/internal/dto"
-	"github.com/jadalachandana/SecureNominee/backend/internal/model"
-	"github.com/jadalachandana/SecureNominee/backend/internal/service"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/dto"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/model"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/service"
 )
 
 type NomineeHandler struct {

@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/jadalachandana/SecureNominee/backend/internal/model"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/model"
 )
 
 type UserRepository struct {

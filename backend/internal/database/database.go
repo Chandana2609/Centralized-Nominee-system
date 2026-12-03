@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/jadalachandana/SecureNominee/backend/internal/config"
+	"github.com/jadalachandana/centralized-nominee-system/backend/internal/config"
 )
 
 // Connect builds a PostgreSQL connection pool from the supplied configuration,
